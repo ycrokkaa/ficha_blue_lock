@@ -21,6 +21,7 @@ Cada classe tem número, emoji, imagem, bônus em atributos, bônus em perícias
 
 ## Regras do Discord que o site aplica (canal #sistema)
 
+- **Criação:** todo atributo começa em +1 e o jogador distribui 3 pontos (Selvagem: +3 pela passiva). A ficha conta os pontos usados.
 - **Dados do atributo:** 1–3 pontos = 1 dado, 4–7 = 2, 8–11 = 3, 12–15 = 4… O campo “Dado” fica vazio = automático; escreva nele para trocar (ex.: +1d de uma passiva).
 - **Ego:** Extremo 3#d20+3 · Alto 2#d20+3 · Médio 1d20+3 · Baixo 1d20.
 - **Fôlego:** inicial 1d20 (mínimo 12). Pode ficar **negativo**: o site mostra a faixa de exaustão/lesão (−2 a 0, −5 a −3, −8 a −6, −12 a −9, −13 ou menos). Gol = +5, intervalo = enche.

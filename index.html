@@ -313,6 +313,7 @@ function exaustao(f) {
   if (f >= -12) return '🔴 Rode 1d100, DT 80+. Passou: cai 4 rodadas e volta a 1. Falhou: lesão forte.';
   return '⚫ Fratura grave.';
 }
+const PONTOS_CRIACAO = 3;  // pontos livres de atributo na criação da ficha (todos começam em +1)
 const sg = n => (n >= 0 ? '+' : '') + n;
 const num = v => (v === '' || v == null || isNaN(+v)) ? 0 : +v;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -434,7 +435,11 @@ function calc(s) {
   }
   for (const o of [...Object.values(A), ...Object.values(P), ...Object.values(X)]) o.t = o.parts.reduce((x, y) => x + y.v, 0);
   for (const a of ATRS) { A[a.k].auto = dadosDe(A[a.k].t); A[a.k].dado = String(s.atr[a.k].dado || '').trim() || A[a.k].auto; }
-  return {A, P, X, avisos};
+  // Criação: todo atributo começa em +1 e o jogador distribui 3 pontos (Selvagem: +3 extras pela passiva).
+  const extra = c ? num((String(c.passiva.d || '').match(/recebe\s*\+?(\d+)\s*pontos? de atributos? extras?/i) || [])[1]) : 0;
+  const pc = {usados: ATRS.reduce((x, a) => x + Math.max(0, num(s.atr[a.k].base) - 1), 0), total: PONTOS_CRIACAO + extra, extra};
+  if (pc.usados > pc.total) avisos.push(`Você distribuiu ${pc.usados} pontos de atributo, mas a criação dá ${pc.total}${extra ? ` (3 + ${extra} da passiva)` : ''}. Se os pontos extras vieram de treino ou despertar, ignore este aviso.`);
+  return {A, P, X, pc, avisos};
 }
 function calcOf(f) { try { const s = migrate(f); return {s, c: calc(s)}; } catch (e) { console.warn(e); return null; } }
 /* ================= UTIL ================= */
@@ -641,6 +646,7 @@ function flat() {
   for (const p of ALLPER) { m['p' + p.k] = sg(C.P[p.k].t); m['ps' + p.k] = partsTxt(C.P[p.k].parts); }
   for (const [k, x] of Object.entries(C.X || {})) { m['px' + k] = sg(x.t); m['pxs' + k] = partsTxt(x.parts); }
   for (const a of ATRS) m['ad' + a.k] = C.A[a.k].auto;
+  m.pc = `${C.pc.usados} de ${C.pc.total}`;
   m.folego = `${S.folego.atual === '' ? '—' : S.folego.atual} / ${S.folego.max === '' ? '—' : S.folego.max}`;
   return m;
 }
@@ -704,6 +710,7 @@ function vFicha() {
     ${S.folego.max !== '' ? bar(num(S.folego.atual), num(S.folego.max)) : ''}<p class="note">Fôlego inicial: role 1d20, mínimo 12. Gaste pelos botões “Usar” na aba Habilidades.</p>${exaustao(num(S.folego.atual)) && S.folego.atual !== '' ? `<p class="warn">${exaustao(num(S.folego.atual))}</p>` : ''}
   </section>
   <section class="p c12"><h2>Atributos <small>base + classe = total · 1 dado a cada 4 pontos</small></h2>
+    <p class="note">Criação: todo atributo começa em +1 e você distribui <b>${C.pc.total}</b> pontos${C.pc.extra ? ` (3 + ${C.pc.extra} da passiva)` : ''} onde quiser. Usados: <b data-k="pc">${C.pc.usados} de ${C.pc.total}</b>.</p>
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>

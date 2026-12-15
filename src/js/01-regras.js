@@ -41,6 +41,7 @@ function exaustao(f) {
   if (f >= -12) return '🔴 Rode 1d100, DT 80+. Passou: cai 4 rodadas e volta a 1. Falhou: lesão forte.';
   return '⚫ Fratura grave.';
 }
+const PONTOS_CRIACAO = 3;  // pontos livres de atributo na criação da ficha (todos começam em +1)
 const sg = n => (n >= 0 ? '+' : '') + n;
 const num = v => (v === '' || v == null || isNaN(+v)) ? 0 : +v;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();

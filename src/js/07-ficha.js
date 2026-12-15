@@ -54,6 +54,7 @@ function vFicha() {
     ${S.folego.max !== '' ? bar(num(S.folego.atual), num(S.folego.max)) : ''}<p class="note">Fôlego inicial: role 1d20, mínimo 12. Gaste pelos botões “Usar” na aba Habilidades.</p>${exaustao(num(S.folego.atual)) && S.folego.atual !== '' ? `<p class="warn">${exaustao(num(S.folego.atual))}</p>` : ''}
   </section>
   <section class="p c12"><h2>Atributos <small>base + classe = total · 1 dado a cada 4 pontos</small></h2>
+    <p class="note">Criação: todo atributo começa em +1 e você distribui <b>${C.pc.total}</b> pontos${C.pc.extra ? ` (3 + ${C.pc.extra} da passiva)` : ''} onde quiser. Usados: <b data-k="pc">${C.pc.usados} de ${C.pc.total}</b>.</p>
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>

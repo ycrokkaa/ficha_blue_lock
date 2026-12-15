@@ -49,6 +49,10 @@ function calc(s) {
   }
   for (const o of [...Object.values(A), ...Object.values(P), ...Object.values(X)]) o.t = o.parts.reduce((x, y) => x + y.v, 0);
   for (const a of ATRS) { A[a.k].auto = dadosDe(A[a.k].t); A[a.k].dado = String(s.atr[a.k].dado || '').trim() || A[a.k].auto; }
-  return {A, P, X, avisos};
+  // Criação: todo atributo começa em +1 e o jogador distribui 3 pontos (Selvagem: +3 extras pela passiva).
+  const extra = c ? num((String(c.passiva.d || '').match(/recebe\s*\+?(\d+)\s*pontos? de atributos? extras?/i) || [])[1]) : 0;
+  const pc = {usados: ATRS.reduce((x, a) => x + Math.max(0, num(s.atr[a.k].base) - 1), 0), total: PONTOS_CRIACAO + extra, extra};
+  if (pc.usados > pc.total) avisos.push(`Você distribuiu ${pc.usados} pontos de atributo, mas a criação dá ${pc.total}${extra ? ` (3 + ${extra} da passiva)` : ''}. Se os pontos extras vieram de treino ou despertar, ignore este aviso.`);
+  return {A, P, X, pc, avisos};
 }
 function calcOf(f) { try { const s = migrate(f); return {s, c: calc(s)}; } catch (e) { console.warn(e); return null; } }
