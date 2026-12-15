@@ -1,0 +1,49 @@
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header>
+  <div class="top">
+    <a class="brand" href="#inicio" aria-label="Início">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 24 6 40 40" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="31" r="5.5" fill="var(--ink)"/></svg>
+      <div><h1>FICHA <span>BL</span></h1><p>sistema de futebol</p></div>
+    </a>
+    <div class="chars">
+      <select id="charSel" aria-label="Jogador aberto"></select>
+      <button class="sm" id="bNew">Nova</button>
+      <button class="sm" id="bDup">Duplicar</button>
+      <button class="sm" id="bIO">Exportar / importar</button>
+      <button class="sm" id="bDelTop" title="Excluir a ficha aberta">Excluir</button>
+      <span id="status">carregando…</span>
+      <span id="acct" class="hidden"></span>
+    </div>
+  </div>
+  <nav id="nav" aria-label="Seções">
+    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#classes">Classes</a><a href="#campanhas">Campanhas</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><p class="muted">Carregando…</p></main>
+
+<dialog id="dlgLogin">
+  <h2>Entre para salvar suas fichas</h2>
+  <p>Com a conta Google, suas fichas ficam guardadas no banco e aparecem em qualquer aparelho em que você entrar.</p>
+  <div class="row" style="margin-top:14px"><button class="pri" id="bIn2">Entrar com Google</button><button class="ghost" id="bSem">Usar sem conta</button></div>
+  <p class="note" style="margin-top:10px">Sem conta, a ficha fica só neste navegador. Você pode entrar depois: o que já estiver aqui vai junto para a conta.</p>
+</dialog>
+<dialog id="dlgConv"></dialog>
+<dialog id="dlgDiscord" class="wide"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlgIO">
+  <h2>Exportar ou importar</h2>
+  <p class="note">A ficha já salva sozinha a cada mudança. Use isto para guardar uma cópia, mandar a ficha para o mestre ou levar para outro aparelho.</p>
+  <div class="row" style="margin-bottom:10px">
+    <button id="bCopyTxt">Copiar no formato do Discord</button>
+    <button id="bCopy">Copiar ficha (JSON)</button>
+    <button id="bDown">Baixar arquivo .json</button>
+    <label style="flex:1 1 200px">Importar arquivo .json<input type="file" id="fImp" accept=".json,application/json"></label>
+  </div>
+  <label>Ou cole o texto de uma ficha (JSON)<textarea id="tImp" placeholder="{ ... }"></textarea></label>
+  <div class="row" style="margin-top:10px;justify-content:space-between">
+    <button class="ghost" id="bDel">Excluir esta ficha</button>
+    <span class="row"><button class="ghost" id="bClose">Fechar</button><button class="pri" id="bImp">Importar texto</button></span>
+  </div>
+  <p id="ioMsg" class="note" role="status"></p>
+</dialog>
