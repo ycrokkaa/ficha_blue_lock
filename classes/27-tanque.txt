@@ -1,0 +1,28 @@
+TANQUE:
+CLASSE: 27
+ATRIBUTOS:
++3 em Físico
++2 em Finalização
++2 em Velocidade
++2 em Presença
+PERÍCIAS:
++3 em Força
++3 em Investida
++3 em Salto
++3 em Cabeceio
++3 em Corrida
++3 em Intimidação
++3 em Precisão, Equilíbrio ou Posicionamento
+====================
+v1- PASSIVA [PRESENÇA BÉLICA]:
+Pode usar Intimidação como se fosse um Percepção
+Seus oponentes recebem -3 em testes físicos contra você [Contato físico direto com você]
+v1- CARGA EXPLOSIVA [10/12 FOL]:
++5 em Força ou Investida
+Se passar, recebe +1d e +3 na próxima ação
+Se gastar Fôlego, recebe +5 em Intimidação
+v1- BAZOOKA! [11/13 FOL]:
++5 em Salto [Força/Investida]
+Se for disputar pelo alto com alguém, pode usar Força ou Investida no lugar de Salto
++7 em Cabeceio
+Se gastar Fôlego, seus oponentes recebem -3 em Interceptação

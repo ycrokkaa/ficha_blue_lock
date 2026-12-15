@@ -22,6 +22,12 @@ function vFicha() {
         <b>${cv('p' + p.k, sg(C.P[p.k].t))}</b>
         <small class="src" data-k="ps${p.k}">${esc(partsTxt(C.P[p.k].parts))}</small></div>
         ${p.star ? `<label class="star"><span aria-hidden="true">⭐</span>${inp('esp.' + p.k, 'text', `placeholder="${p.n} especial?" aria-label="${p.n} especial"`)}</label>` : ''}`).join('')}</div>`).join('');
+  const esc1 = escolhasDe(cl);
+  const escolhas = esc1.length ? `<section class="p c12"><h2>Escolhas da classe <small>a classe deixa você escolher onde vai o bônus</small></h2><div class="row">${esc1.map(e => `<label>${sg(e.v)} em ${e.tipo === 'atr' ? 'atributo' : 'perícia'}${sel('escolhas.' + e.key, [['', '— escolha —'], ...e.ops.map(o => [o, o])], 'data-r')}</label>`).join('')}</div></section>` : '';
+  const xs = Object.entries(C.X || {});
+  const extras = xs.length ? `<div class="pgrp"><h3><span aria-hidden="true">${esc(cl.emoji || '🏆')}</span> Da classe</h3>${xs.map(([k, x]) => `<div class="per"><span>${esc(x.n)}</span>
+        <input type="number" data-p="perX.${k}" value="${esc((S.perX || {})[k] ?? '')}" aria-label="${esc(x.n)} (da classe): base">
+        <b>${cv('px' + k, sg(x.t))}</b><small class="src" data-k="pxs${k}">${esc(partsTxt(x.parts))}</small></div>`).join('')}</div>` : '';
   return `<div class="grid">${avisosHtml()}
   <section class="p c8"><h2>Personagem</h2>
     <div class="pers">${retrato(S.imagem, 'ficha', 'Retrato de ' + (S.nome || 'jogador'))}
@@ -51,7 +57,8 @@ function vFicha() {
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>
-  <section class="p c12"><h2>Perícias <small>o total não soma o atributo: regra em aberto</small></h2><div class="pgrid">${pers}</div></section>
+  <section class="p c12"><h2>Perícias <small>o total não soma o atributo: regra em aberto</small></h2><div class="pgrid">${pers}${extras}</div></section>
+  ${escolhas}
   <section class="p c6"><h2>👕 Posição</h2>${ta('posicaoTxt', 'Como joga, onde fica em campo…')}</section>
   <section class="p c6"><h2>⭐ Especialidades</h2><p class="note">Chute, passe ou cabeceio especial.</p>${ta('especialidades')}</section>
   </div>`;

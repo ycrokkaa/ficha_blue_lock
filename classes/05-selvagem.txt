@@ -1,0 +1,26 @@
+SELVAGEM:
+CLASSE: 05
+ATRIBUTOS:
++3 em Agilidade
++2 em Físico
++2 em Velocidade
++2 em Finalização ou Presença
+PERÍCIAS:
++3 em Reflexo
++3 em Interceptação
++3 em Investida ou Roubo de Bola
++3 em Força
++3 em Salto
++3 em Cabeceio, Chute ou Intuição
++3 em Precisão, Equilíbrio ou Posicionamento
+====================
+v1- PASSIVA [SELVAGEM]:
+Na criação de Ficha, recebe +3 pontos de Atributos extras
+Antes de iniciar o jogo, +3 em duas perícias extras, pode chegar no limite e distribuir
+v1- ESCORPIÃO [10/12 FOL]:
++5 em Reflexos ou Salto
++5 em Chute ou Interceptação
+Se gastar +2 de Fôlego, recebe +3 nas primeiras ou nas segundas perícias
+v1- MULTIFUNCIONAL [07/09 FOL]:
++5 em qualquer teste físico
+Se usar para Chute ou Interceptação, gasta apenas 7

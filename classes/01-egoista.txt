@@ -1,0 +1,26 @@
+EGOÍSTA:
+CLASSE: 01
+ATRIBUTOS:
++3 em Visão de Jogo ou Presença
++2 em Finalização
++2 em Velocidade
++2 em Técnica
+PERÍCIAS:
++3 em Visão de Jogo ou Percepção
++3 em Enganação ou Intuição
++3 em Diplomacia ou Intimidação
++3 em Chute
++3 em Corrida
++3 em Passe
++3 em Precisão
+====================
+v1- PASSIVA [ADAPTÁVEL]:
++3 em Visão de Jogo
+Pode rodar teste de Visão de Jogo contra qualquer jogador em campo, se passar, recebe +4 na próxima ação contra ele, se critar +6 [Pode usar no Goleiro]
+v1- CHUTE DIRETO [10 FOL]:
++7 em Chute ou Visão de Jogo
+Não precisa dominar a bola se o passe for 13+
+v1- VISÃO ESPACIAL [03/11/12 FOL]:
++5 em Visão de Jogo
+Se passar, substitui seu próximo teste físico por Visão de Jogo
+Se gastar mais Fôlego, pode usar na reação

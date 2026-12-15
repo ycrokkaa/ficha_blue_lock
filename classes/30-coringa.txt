@@ -1,0 +1,26 @@
+CORINGA:
+CLASSE: 30
+ATRIBUTOS:
++3 em ???
++2 em ???
++2 em ???
++2 em ???
+PERÍCIAS:
++3 em ???
++3 em ???
++3 em ???
++3 em ???
++3 em ???
++3 em ???
++3 em Precisão, Equilíbrio, ou Posicionamento
+====================
+v1- PASSIVA [CARTA NA MANGA]:
+Antes da partida, escolha um atributo e receba +3 pontos nele
+Em 4 momentos da partida, pode receber +3 em um teste
+v1- ALL IN [10 FOL]:
++5 em qualquer teste físico
+Se usar para Chute ou Interceptação, o valor vira +7
+v1- GREEN OR RED [03/10 FOL]:
+Faça uma disputa de 1d20 x 1d20 contra um adversário.
+Se vencer, recebe +5 na próxima ação contra esse adversário.
+Caso gaste +7 de Fôlego, escolha uma outra Perícia e receba +5 nela até o início do seu próximo turno.

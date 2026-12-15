@@ -1,0 +1,28 @@
+TREM-BALA:
+CLASSE: 12
+ATRIBUTOS:
++3 em Velocidade
++2 em Agilidade
++2 em Técnica
++2 em Finalização
+PERÍCIAS:
++3 em Corrida
++3 em Carrinho
++3 em Drible
++3 em Passe
++3 em Domínio
++3 em Chute
++3 em Precisão
+====================
+v1- PASSIVA [IMPULSIONISTA]:
+Oponentes recebem -3 em Reflexos e Força ao tentar acompanhar sua movimentação
+Pode usar Corrida no lugar de Reflexos
+Não recebe -5m de correr diagonal
+v1- TREM-BOOM! [10/12 FOL]:
++7 em Chute ou Passe
+Recebe +5m
+v1- NÃO POSSO PARAR! [10/12/13 FOL]:
++5 em Corrida
++5 em Carrinho ou Drible
+Pode usar Carrinho no lugar de Interceptação
+Se gastar Fôlego, seu alcance vira 10m, e recebe +3 na próxima ação se recuperar a bola

@@ -1,0 +1,26 @@
+MOTORZINHO:
+CLASSE: 51
+ATRIBUTOS:
++3 em Velocidade
++2 em Técnica
++2 em Agilidade
++2 em Presença
+PERÍCIAS:
++3 em Corrida
++3 em Roubo de Bola
++3 em Passe
++3 em Drible
++3 em Reflexos
++3 em Intuição
++3 em Posicionamento, Equilíbrio ou Precisão
+====================
+v1- PASSIVA [INCINERAR]:
++3 em Roubo de Bola
+Pode usar Roubo de Bola com Velocidade
+v1- COMBUSTÃO [10/11 FOL]:
++5 em Roubo de Bola
+Após roubar a bola, derruba seu oponente
+v1- ACELERADOR EXPLOSIVO [07/10 FOL]:
++5 em Drible
+Pode usar drible com Velocidade
+Após driblar recebe +1d e +3 na sua próxima ação

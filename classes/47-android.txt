@@ -1,0 +1,28 @@
+ANDROID:
+CLASSE: 47
+ATRIBUTOS:
++3 em Físico
++2 em Finalização
++2 em Velocidade
++2 em Técnica
+PERÍCIAS:
++3 em Chute
++3 em Corrida
++3 em Força
++3 em Domínio
++3 em Salto
++3 em Investida
++3 em Precisão
+====================
+v1- PASSIVA [PERFECT PHYSICALITY]:
++3 em uma perícia de Físico
+Na perícia escolhida na passiva, você não pode receber debuffs [Apenas se o debuff vier de algum oponente]
+Se empatar em qualquer teste físico, você vence
+v1- ILLOGICAL SHOT [10/13 FOL]:
++7 em Chute
+Você e o Oponente devem escolher um Lado, direita ou esquerda
+Se o Oponente acertar o lado, ele recebe +3 em Interceptação
+Se o Oponente errar, ele recebe -1d e -5 em Interceptação
+v1- TOP ONE [10/12 FOL]:
+Sua passiva se torna +5 e você recebe +5 em outra perícia de Físico, Velocidade ou Finalização
+Se gastar fôlego, pode manter por mais um turno

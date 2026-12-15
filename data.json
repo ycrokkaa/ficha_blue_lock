@@ -2,10 +2,3959 @@
  "gerado": "2026-12-15",
  "classes": [
   {
-   "id": "gladiador",
+   "id": "01-egoista",
+   "nome": "Egoísta",
+   "numero": "01",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo ou Presença"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo ou Percepção"
+    },
+    {
+     "v": 3,
+     "alvo": "Enganação ou Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Diplomacia ou Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Adaptável",
+    "custo": "",
+    "d": "+3 em Visão de Jogo\nPode rodar teste de Visão de Jogo contra qualquer jogador em campo, se passar, recebe +4 na próxima ação contra ele, se critar +6 [Pode usar no Goleiro]"
+   },
+   "habs": [
+    {
+     "n": "Chute Direto",
+     "custo": "10 FOL",
+     "d": "+7 em Chute ou Visão de Jogo\nNão precisa dominar a bola se o passe for 13+"
+    },
+    {
+     "n": "Visão Espacial",
+     "custo": "03/11/12 FOL",
+     "d": "+5 em Visão de Jogo\nSe passar, substitui seu próximo teste físico por Visão de Jogo\nSe gastar mais Fôlego, pode usar na reação"
+    }
+   ],
+   "imagem": "classes/img/01-egoista.jpg"
+  },
+  {
+   "id": "02-monstro",
+   "nome": "Monstro",
+   "numero": "02",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Monstro",
+    "custo": "",
+    "d": "Antes do teste de Drible, roda 1d6.\n1 e 6: Roda o teste de novo com +3\n2 e 4: Roda o teste de novo com +1d\n3 e 5: Roda o teste de novo com -3"
+   },
+   "habs": [
+    {
+     "n": "1, 2, 3 And Kaboom!",
+     "custo": "07/10/13 FOL",
+     "d": "+5 no primeiro Drible, +6 no segundo, +7 no terceiro\nApós qualquer drible da sequência, converte o bônus em Chute\nIntervalo de no máximo 1 rodada entre os dribles [Até seu turno]\nPode escolher qual fase usar"
+    },
+    {
+     "n": "My Monster",
+     "custo": "07/10 FOL",
+     "d": "+5 em Drible\nEscolhe qual parte da passiva quer\nSe você passar, recebe +5 em Chute ou Passe"
+    }
+   ],
+   "imagem": "classes/img/02-monstro.jpg"
+  },
+  {
+   "id": "03-justiceiro",
+   "nome": "Justiceiro",
+   "numero": "03",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Cabeceio"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Canhão Humano",
+    "custo": "",
+    "d": "+3 em Força\nNão pode ser desequilibrado\nPode chutar estando na sua área de Finalização em até 20m da grande área, tendo de um limite de até onde pode chutar\nEm +15m de fora da área não pode usar Precisão"
+   },
+   "habs": [
+    {
+     "n": "Cannon Shot",
+     "custo": "10/13 FOL",
+     "d": "+7 em Chute\nO limite de Precisão a distância aumenta pra 20m\nSe gastar Fôlego, adicione +5m de longa distância e seus oponentes não podem rodar posicionamento"
+    },
+    {
+     "n": "Bala de Canhão",
+     "custo": "07/10 FOL",
+     "d": "+5 em Força ou Investida\nApós passar, recebe +5 em Chute ou Corrida se gastar +3 de Fôlego"
+    }
+   ],
+   "imagem": "classes/img/03-justiceiro.jpg"
+  },
+  {
+   "id": "04-pantera",
+   "nome": "Pantera",
+   "numero": "04",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Red Panther",
+    "custo": "",
+    "d": "+3 em Corrida\nPode rodar Drible com o atributo de Velocidade\nSempre que tirar 30+ ou critar em um teste de Corrida, recebe +3 no seu próximo teste"
+   },
+   "habs": [
+    {
+     "n": "44° Zone",
+     "custo": "Custo: 11/X",
+     "d": "+5 em Corrida\nAdiciona 25% do valor do seu teste de Corrida em Chute [Arredondar para baixo]"
+    },
+    {
+     "n": "Red Line",
+     "custo": "10/12 FOL",
+     "d": "+5 em Corrida\n+5 em Drible ou Roubo de Bola\nSe passar, recebe +5 em Chute ou Passe"
+    }
+   ],
+   "imagem": "classes/img/04-pantera.jpg"
+  },
+  {
+   "id": "05-selvagem",
+   "nome": "Selvagem",
+   "numero": "05",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização ou Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Reflexo"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida ou Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Cabeceio, Chute ou Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Equilíbrio ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Selvagem",
+    "custo": "",
+    "d": "Na criação de Ficha, recebe +3 pontos de Atributos extras\nAntes de iniciar o jogo, +3 em duas perícias extras, pode chegar no limite e distribuir"
+   },
+   "habs": [
+    {
+     "n": "Escorpião",
+     "custo": "10/12 FOL",
+     "d": "+5 em Reflexos ou Salto\n+5 em Chute ou Interceptação\nSe gastar +2 de Fôlego, recebe +3 nas primeiras ou nas segundas perícias"
+    },
+    {
+     "n": "Multifuncional",
+     "custo": "07/09 FOL",
+     "d": "+5 em qualquer teste físico\nSe usar para Chute ou Interceptação, gasta apenas 7"
+    }
+   ],
+   "imagem": "classes/img/05-selvagem.jpg"
+  },
+  {
+   "id": "06-pitbull",
+   "nome": "Pitbull",
+   "numero": "06",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexo"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Peg X Peg",
+    "custo": "",
+    "d": "Pode correr com o atributo de Agilidade\nUma vez por rodada pode rodar o teste de Reflexo ou Marcação de novo se falhar\nSua primeira habilidade da partida custa metade do Fôlego"
+   },
+   "habs": [
+    {
+     "n": "Modo Sexy",
+     "custo": "10 FOL",
+     "d": "+7 em Investida ou Força\nCaso seu oponente queira usar uma habilidade contra seu teste, ele gasta +3 de Fôlego"
+    },
+    {
+     "n": "Trashtalk",
+     "custo": "FOL 03/10/12",
+     "d": "+5 em Intimidação\nSeu intimidação aplica -6\nPode usar na reação\nSe gastar +2 de Folego pode usar em mais uma pessoa ou fazer o efeito durar 1 rodada"
+    }
+   ],
+   "imagem": "classes/img/06-pitbull.jpg"
+  },
+  {
+   "id": "07-rato",
+   "nome": "Rato",
+   "numero": "07",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Carrinho"
+    },
+    {
+     "v": 3,
+     "alvo": "Furtividade"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Enganação"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Equilíbrio ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Rataria",
+    "custo": "",
+    "d": "Pode rodar Enganação com Técnica\nSempre que realizar um teste de Furtividade contra outro jogador, ele só pode responder utilizando Intuição"
+   },
+   "habs": [
+    {
+     "n": "Cavar Falta",
+     "custo": "08/12 FOL",
+     "d": "+5 em Drible ou Carrinho\nSe quiser pode tentar cavar uma falta após o teste\n+5 em Enganação"
+    },
+    {
+     "n": "Jogo Sujo",
+     "custo": "10 FOL",
+     "d": "+5 em Furtividade ou Corrida\n+5 em Carrinho\nSe vencer o teste de Carrinho, o alvo fica Marcado, sendo tratado como se tivesse sofrido uma falta"
+    }
+   ],
+   "imagem": "classes/img/07-rato.jpg"
+  },
+  {
+   "id": "08-rei-leao",
+   "nome": "Rei Leão",
+   "numero": "08",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Percepção"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Devorar",
+    "custo": "",
+    "d": "Não é afetado por testes de Intimidação e pode usar Força contra carrinho\nUma vez por rodada, ao vencer uma disputa, recebe +1d4 na próxima ação [Não acumula]"
+   },
+   "habs": [
+    {
+     "n": "King's Shot",
+     "custo": "10/12 FOL",
+     "d": "+7 em Chute\nPode chutar estando na sua área de Finalização em até 20m da grande área [Apenas rente a área da meia lua e em +15m da grande área não pode usar precisão]"
+    },
+    {
+     "n": "King Hunter",
+     "custo": "07/10 FOL",
+     "d": "+5 em Força ou Investida\nSe conseguir manter a bola, pode avançar no próximo oponente mantendo o bônus se ele estiver em até 15m\nVocê usa Força como se fosse um Drible"
+    }
+   ],
+   "imagem": "classes/img/08-rei-leao.jpg"
+  },
+  {
+   "id": "09-vigia",
+   "nome": "Vigia",
+   "numero": "09",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Watch Tower",
+    "custo": "",
+    "d": "+3 em Visão de jogo para anular Furtividade ou achar alguém furtivo\nVocê pode rodar um teste de Visão de Jogo contra qualquer jogador que tentar ficar furtivo,  anulando a Furtividade dele\nSe você passar em um teste de Reflexos contra alguém, recebe +3 em Roubo de Bola ou +3 em Interceptação"
+   },
+   "habs": [
+    {
+     "n": "Radar",
+     "custo": "03/10 FOL",
+     "d": "+5 em Visão de Jogo\nSe você achar algum oponente usando essa habilidade, ele não poderá ficar furtivo por 3 rodadas e recebe -3 nas suas 2 primeiras ações de movimento\nPode usar Visão de Jogo como Interceptação ou Roubo de Bola"
+    },
+    {
+     "n": "Clear",
+     "custo": "10/12 FOL",
+     "d": "+5 em Corrida\n+5 em Roubo de Bola\nPode usar fora do turno para correr e dar o bote, porém no mínimo 1 turno após o seu"
+    }
+   ],
+   "imagem": "classes/img/09-vigia.jpg"
+  },
+  {
+   "id": "10-genio",
+   "nome": "Gênio",
+   "numero": "10",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Trapping",
+    "custo": "",
+    "d": "Pode driblar com a perícia Domínio\nApós dominar recebe +3 na próxima ação física [Conta pro Drible]\nApós dominar, avança 5m para qualquer direção [Dominar]"
+   },
+   "habs": [
+    {
+     "n": "Fake Volley",
+     "custo": "10 FOL",
+     "d": "+5 em Salto\n+5 em Chute\nPode rodar um domínio para levantar a bola pra si mesmo e depois fazer um voleio"
+    },
+    {
+     "n": "Black Hole",
+     "custo": "07/10 FOL",
+     "d": "+5 em Domínio\nSua passiva vira +6\nAnda +10m para qualquer direção após dominar ou driblar"
+    }
+   ],
+   "imagem": "classes/img/10-genio.jpg"
+  },
+  {
+   "id": "11-camaleao",
+   "nome": "Camaleão",
+   "numero": "11",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Equilíbrio ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Copycat",
+    "custo": "",
+    "d": "Você pode copiar as passivas dos outros jogadores caso passe em um teste de Visão de Jogo contra eles"
+   },
+   "habs": [
+    {
+     "n": "Chameleon Style",
+     "custo": "02/?? FOL",
+     "d": "+5 em Visão de Jogo\nVocê pode copiar uma habilidade de algum jogador em campo caso passe no Visão de Jogo e tenha visto ela\nA habilidade fica até ser usada [Limite: 1]"
+    },
+    {
+     "n": "[1 Despertar] Copy 99%",
+     "custo": "12 FOL",
+     "d": "+5 em Visão de Jogo\nVocê pode copiar uma habilidade de algum jogador em campo caso passe no Visão de Jogo e tenha visto ela\nA habilidade fica na sua ficha\nLimite: 2 Habilidades, 1 por jogo e jogador e +1 habilidade por despertar"
+    }
+   ],
+   "imagem": "classes/img/11-camaleao.jpg"
+  },
+  {
+   "id": "12-trem-bala",
+   "nome": "Trem-bala",
+   "numero": "12",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Carrinho"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Impulsionista",
+    "custo": "",
+    "d": "Oponentes recebem -3 em Reflexos e Força ao tentar acompanhar sua movimentação\nPode usar Corrida no lugar de Reflexos\nNão recebe -5m de correr diagonal"
+   },
+   "habs": [
+    {
+     "n": "Trem-boom!",
+     "custo": "10/12 FOL",
+     "d": "+7 em Chute ou Passe\nRecebe +5m"
+    },
+    {
+     "n": "Não Posso Parar!",
+     "custo": "10/12/13 FOL",
+     "d": "+5 em Corrida\n+5 em Carrinho ou Drible\nPode usar Carrinho no lugar de Interceptação\nSe gastar Fôlego, seu alcance vira 10m, e recebe +3 na próxima ação se recuperar a bola"
+    }
+   ],
+   "imagem": "classes/img/12-trem-bala.jpg"
+  },
+  {
+   "id": "13-controlador",
+   "nome": "Controlador",
+   "numero": "13",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Enganação"
+    },
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Maré Silenciosa",
+    "custo": "",
+    "d": "Caso passe em um teste de Enganação contra alguém, pode rodar seu próximo teste com o atributo de conhecimento e com a perícia Enganação\nSua passiva não funciona em testes de recuperar a bola ou para correr"
+   },
+   "habs": [
+    {
+     "n": "Maré Devastadora",
+     "custo": "10/14 FOL",
+     "d": "+5 em Enganação [Mental]\n+5 em Enganação [Chute]\nSe passar no Enganação, recebe +6 e sua área passa a ser medida com Conhecimento, deve gastar +4 de Fôlego [Apenas para essa habilidade]"
+    },
+    {
+     "n": "Fluxo da Correnteza",
+     "custo": "03/11 FOL",
+     "d": "+5 em Enganação [Mental]\n+5 em Enganação [Física]\nEssa habilidade também pode ser usada para recuperar a bola"
+    }
+   ],
+   "imagem": "classes/img/13-controlador.jpg"
+  },
+  {
+   "id": "14-saltador",
+   "nome": "Saltador",
+   "numero": "14",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Cabeceio"
+    },
+    {
+     "v": 3,
+     "alvo": "Equilíbrio, Precisão ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Long Legs",
+    "custo": "",
+    "d": "Pode correr com a perícia Salto e com o atributo Físico\nSeu alcance de reação aumenta em 3m"
+   },
+   "habs": [
+    {
+     "n": "Glam Spider",
+     "custo": "10/12 FOL",
+     "d": "+5 em Interceptação ou Cabeceio\n+5 em Reflexo ou Salto\nSe passar no Salto ou Reflexos recebe +3 em Interceptação ou Cabeceio"
+    },
+    {
+     "n": "Glam Power",
+     "custo": "10/12 FOL",
+     "d": "+5 em Investida ou Salto\nSeu alcance muda para 10m\nSe seu oponente passar no seu alcance, pode rodar Investida direto\nSe gastar Fôlego, recebe +5 em Cabeceio ou Interceptação"
+    }
+   ],
+   "imagem": "classes/img/14-saltador.jpg"
+  },
+  {
+   "id": "15-incansavel",
+   "nome": "Incansável",
+   "numero": "15",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Equilíbrio, Posicionamento ou Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Incansável",
+    "custo": "",
+    "d": "+5 em Fôlego\nGanha +5 de fôlego na sua ficha a cada despertar\nSe você perder uma disputa física contra algum jogador, recebe +3 no próximo teste de Força e Investida contra ele\nSe seu time estiver perdendo, você recebe +1d e +3 em Força e Investida [Não comba com a primeira parte]"
+   },
+   "habs": [
+    {
+     "n": "Desculpa!",
+     "custo": "10 FOL",
+     "d": "+5 em Corrida\n+5 em Investida ou Força\nSe passar, derruba seu oponente"
+    },
+    {
+     "n": "Sobrecarga",
+     "custo": "07-14 FOL",
+     "d": "+5 em Chute\nPode converter Fôlego em bônus de Chute [Limite: 7 de Fôlego]"
+    }
+   ],
+   "imagem": "classes/img/15-incansavel.jpg"
+  },
+  {
+   "id": "16-sombrio",
+   "nome": "Sombrio",
+   "numero": "16",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Carrinho"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Equilíbrio ou Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Justiça",
+    "custo": "",
+    "d": "Ao passar em um teste de Drible, você recebe +1 em Drible, podendo acumular até +5, esse bônus fica até você perder a bola\n3 Stacks [+3]: Recebe +1d em Técnica e Finalização e não é afetado por debuffs causados por oponentes"
+   },
+   "habs": [
+    {
+     "n": "Concessão",
+     "custo": "10/12 FOL",
+     "d": "+5 em Passe\nOponentes tem -3 em Interceptação\n+3 na próxima ação do seu aliado"
+    },
+    {
+     "n": "Sentença",
+     "custo": "07/10/12 FOL",
+     "d": "+5 em Drible ou Chute\nSe gastar Fôlego, pode converter o valor acumulado da passiva em bônus para a próxima ação [Aumenta o valor de folego por Stack]\n[Se você usar a segunda parte, perde os stacks]"
+    }
+   ],
+   "imagem": "classes/img/16-sombrio.jpg"
+  },
+  {
+   "id": "17-corvo",
+   "nome": "Corvo",
+   "numero": "17",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Percepção"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento, Equilíbrio ou Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Crow Hunt",
+    "custo": "",
+    "d": "+3 em Percepção\nRode Percepção contra um alvo, caso passe, marcará, esse alvo, e ele terá -3 em testes físicos contra você\nPode rodar Interceptação com Roubo de Bola"
+   },
+   "habs": [
+    {
+     "n": "Predador Algoz",
+     "custo": "03/10 FOL",
+     "d": "+5 em Percepção\nSe passar, recebe +3\nPode usar Percepção na reação"
+    },
+    {
+     "n": "Anular Arma",
+     "custo": "X+2 FOL",
+     "d": "Quando o adversário marcado pela passiva usar uma habilidade contra você ou no seu alcance, você pode anular a arma dele\nEle perde todos os bônus da habilidade e não pode usar ela até sair um gol\nVocê gasta o mesmo Fôlego do oponente + 2"
+    }
+   ],
+   "imagem": "classes/img/17-corvo.jpg"
+  },
+  {
+   "id": "18-ninja",
+   "nome": "Ninja",
+   "numero": "18",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Furtividade"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Enganação"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Folha Seca",
+    "custo": "",
+    "d": "Pode realizar testes de Furtividade mesmo que os adversários estejam olhando diretamente pra você [Se estiver em até 10m de um oponente, essa parte não ativa]\nAo sair do estado furtivo, recebe +3 em Chute, Passe ou Drible [O Bônus deve ser utilizado em até 1 rodada]"
+   },
+   "habs": [
+    {
+     "n": "Shinobi Shot",
+     "custo": "07/12 FOL",
+     "d": "+5 em Furtividade\nAo sair do Furtividade, você recebe +1d e +7 em Chute"
+    },
+    {
+     "n": "Kage Step",
+     "custo": "10 FOL",
+     "d": "Se estiver em Furtividade, você pode andar 10m pra qualquer direção\nAo sair do Furtividade, seu aliado recebe +5 em Passe, e você recebe +5 na próxima ação"
+    }
+   ],
+   "imagem": "classes/img/18-ninja.jpg"
+  },
+  {
+   "id": "19-duelista",
+   "nome": "Duelista",
+   "numero": "19",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Equilíbrio ou Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Street 1V1",
+    "custo": "",
+    "d": "Avança 7m após um drible\nSe houver apenas um adversário a até 20m de você (sem outro adversário dentro desse raio), recebe +1d e +3 em Drible."
+   },
+   "habs": [
+    {
+     "n": "Gyro Shot",
+     "custo": "10/12 FOL",
+     "d": "Recebe +7 em Chute\nPode gastar fôlego para rodar 1d6\n2 e 4: Todos recebem -3 em Interceptação e Reflexo/Salto\n3 e 5: +1d em Precisão e +1 dado em Finalização\n1 e 6: Pode rodar o teste novamente"
+    },
+    {
+     "n": "Street Steps",
+     "custo": "10/12 FOL",
+     "d": "+5 em Drible\nAnula os efeitos de flanqueamento, e de testes mentais contra você\nDura por uma rodada, e pode gastar Fôlego para durar por mais uma"
+    }
+   ],
+   "imagem": "classes/img/19-duelista.jpg"
+  },
+  {
+   "id": "20-escudeiro",
+   "nome": "Escudeiro",
+   "numero": "20",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Diplomacia"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Equilíbrio, Precisão ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Ambidestro",
+    "custo": "",
+    "d": "Recebe uma ambidestria natural própria\nEscolhe um aliado e ambos recebem +1d e +3 em Passes entre si [Pode mudar a cada gol]"
+   },
+   "habs": [
+    {
+     "n": "Left Right",
+     "custo": "07/13 FOL",
+     "d": "+5 em Roubo de Bola ou Drible\nCaso consiga roubar ou driblar, recebe +5 em Passe e seu Aliado recebe +5 na próxima ação"
+    },
+    {
+     "n": "Aliança",
+     "custo": "12 FOL",
+     "d": "Você e até 2 aliados recebem +5 em uma ação de movimento ou uma ação padrão para recuperar a bola [Limite 2 Rodadas sem usar os testes]"
+    }
+   ],
+   "imagem": "classes/img/20-escudeiro.jpg"
+  },
+  {
+   "id": "21-sub-zero",
+   "nome": "Sub-zero",
+   "numero": "21",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Carrinho"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Ice Thread",
+    "custo": "",
+    "d": "+3 em Passe\nSeus passes concedem +3 na próxima ação dos seus aliados, 30+: +4, Crítico +6"
+   },
+   "habs": [
+    {
+     "n": "Ice Breaker",
+     "custo": "10/12 FOL",
+     "d": "+5 em Passe ou Drible\nSe gastar Fôlego, sua passiva se torna +5, +6 e +8. Ou após driblar, recebe +1d e +3 na próxima ação"
+    },
+    {
+     "n": "Frost Call",
+     "custo": "10 FOL",
+     "d": "Se seu aliado aceitar seguir sua call, você e ele recebem +3 em duas perícias escolhidas por você\nSe qualquer parte da call for quebrada, os efeitos terminam"
+    }
+   ],
+   "imagem": "classes/img/21-sub-zero.jpg"
+  },
+  {
+   "id": "22-satelite",
+   "nome": "Satélite",
+   "numero": "22",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Furtividade"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Equilíbrio ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Meteorito",
+    "custo": "",
+    "d": "Não recebe -5m de correr na diagonal\nAo passar a bola recebe +3 no próximo teste de Corrida\nAntes de começar o jogo, e uma vez por gol, escolha um jogador, e você receberá +3 em Passes para ele"
+   },
+   "habs": [
+    {
+     "n": "Sincronia Lunar",
+     "custo": "10/12 FOL",
+     "d": "Escolha um jogador, e ambos recebem +1d e +3 em passes entre si\nAmbos recebem +3 para manter a bola\nVocê pode gastar Fôlego para ambos andarem +7m após dominarem a bola e +3 em Chute/Cabeceio para quem for finalizar a jogada\nOs efeitos ficam até perderem a posse da bola"
+    },
+    {
+     "n": "Caçador Lunar",
+     "custo": "07/10 FOL",
+     "d": "+5 em Roubo de Bola\nSe alguém passar em até 5m de você, pode tentar roubar direto\nSe gastar Fôlego, recebe +5 em Drible ou Passe após roubar a bola"
+    }
+   ],
+   "imagem": "classes/img/22-satelite.jpg"
+  },
+  {
+   "id": "23-demonio",
+   "nome": "Demônio",
+   "numero": "23",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Células de Gol",
+    "custo": "",
+    "d": "Sua área de finalização é a grande área inteira\nO Valor da sua área se torna +5\nPode usar todos os tipos de chute"
+   },
+   "habs": [
+    {
+     "n": "Big Bang Drive",
+     "custo": "10/13 FOL",
+     "d": "+5 em Salto\n+5 em Chute\nPode usar bicicleta se gastar Fôlego"
+    },
+    {
+     "n": "Dragon Drive",
+     "custo": "10/12 FOL",
+     "d": "+5 em Corrida\n+5 em Chute\nExpande sua área de gol em até 5m de fora da grande área"
+    }
+   ],
+   "imagem": "classes/img/23-demonio.jpg"
+  },
+  {
+   "id": "24-lunario",
+   "nome": "Lunário",
+   "numero": "24",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Carrinho"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Miragem Lunar",
+    "custo": "",
+    "d": "Seus oponentes tem -3 em Visão de Jogo ou Percepção  contra você\nVocê pode rodar testes de Drible e Técnica no Lugar de Enganação contra seu oponente, antes de Driblar\nApenas uma vez por rodada, após passar em um teste de Drible, você recebe +3 em Corrida"
+   },
+   "habs": [
+    {
+     "n": "Eclipse",
+     "custo": "10/12 FOL",
+     "d": "+7 em Chute\nVocê converte todo o debuff vindo de qualquer jogador em bônus no Chute"
+    },
+    {
+     "n": "Raio de Luz",
+     "custo": "10/12 FOL",
+     "d": "+5 em Drible [Enganação]\n+5 em Drible\nApós driblar, você anda 10m para qualquer direção [O oponente pode rodar Reflexos contra o Drible para acompanhar esses 10m]"
+    }
+   ],
+   "imagem": "classes/img/24-lunario.jpg"
+  },
+  {
+   "id": "25-gentleman",
+   "nome": "Gentleman",
+   "numero": "25",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Percepção"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Perfect Shape",
+    "custo": "",
+    "d": "+1d em Físico\nPode chutar com o atributo de Físico [Sua área é medida com Físico]"
+   },
+   "habs": [
+    {
+     "n": "Royal Impact",
+     "custo": "07/X FOL",
+     "d": "+5 em Chute\nPode adicionar o número de dados dos seu Físico no teste\nO custo de Folego aumenta de acordo com o bônus"
+    },
+    {
+     "n": "Armored Body",
+     "custo": "07/X FOL",
+     "d": "+5 em Força ou Investida\nPode adicionar o número de dados dos seu Físico no teste\nO custo de Folego aumenta de acordo com o bônus"
+    }
+   ],
+   "imagem": "classes/img/25-gentleman.jpg"
+  },
+  {
+   "id": "26-divindade",
+   "nome": "Divindade",
+   "numero": "26",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Enganação"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Celestial",
+    "custo": "",
+    "d": "Pode usar Chute com o atributo de Técnica [Sua área é medida com Técnica]\nRecebe +5 em Pênaltis, Faltas e Escanteios, e não recebe penalidades"
+   },
+   "habs": [
+    {
+     "n": "Arte Divina",
+     "custo": "07/12/15 FOL",
+     "d": "+5 em Chute\nPode usar sua passiva no chute\nPode manter os bônus da habilidade se a bola for espalmada, ocorrer um Tiro Livre ou Escanteio após o Chute"
+    },
+    {
+     "n": "Benção Divina",
+     "custo": "10 FOL",
+     "d": "+5 em Enganação\n+5 em Drible ou Passe\nSeu aliado não precisa saltar/dominar a bola se o passe for 10+"
+    }
+   ],
+   "imagem": "classes/img/26-divindade.jpg"
+  },
+  {
+   "id": "27-tanque",
+   "nome": "Tanque",
+   "numero": "27",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Cabeceio"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Equilíbrio ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Presença Bélica",
+    "custo": "",
+    "d": "Pode usar Intimidação como se fosse um Percepção\nSeus oponentes recebem -3 em testes físicos contra você [Contato físico direto com você]"
+   },
+   "habs": [
+    {
+     "n": "Carga Explosiva",
+     "custo": "10/12 FOL",
+     "d": "+5 em Força ou Investida\nSe passar, recebe +1d e +3 na próxima ação\nSe gastar Fôlego, recebe +5 em Intimidação"
+    },
+    {
+     "n": "Bazooka!",
+     "custo": "11/13 FOL",
+     "d": "+5 em Salto [Força/Investida]\nSe for disputar pelo alto com alguém, pode usar Força ou Investida no lugar de Salto\n+7 em Cabeceio\nSe gastar Fôlego, seus oponentes recebem -3 em Interceptação"
+    }
+   ],
+   "imagem": "classes/img/27-tanque.jpg"
+  },
+  {
+   "id": "28-playmaker",
+   "nome": "Playmaker",
+   "numero": "28",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Painel de Controle",
+    "custo": "",
+    "d": "Pode usar Visão de Jogo na reação como Enganação\nVocê pode usar Passe para chutar [Pode usar um tipo de Passe como se fosse um tipo de Chute]\nPode ter 2 tipos de Passe"
+   },
+   "habs": [
+    {
+     "n": "Rainbow Flick",
+     "custo": "10/13 FOL",
+     "d": "+5 em Visão de Jogo\n+5 em Drible\nSe passar, recebe +5 em Passe\nAo receber o passe, seu aliado recebe +3 na sua próxima ação ao"
+    },
+    {
+     "n": "Beautiful Destruction",
+     "custo": "10/13 FOL",
+     "d": "+7 em Passe\nSe gastar Fôlego, pode escolher entre: Sua área ser medida com Técnica, ou seu Passe dar +3 no chute do seu Aliado"
+    }
+   ],
+   "imagem": "classes/img/28-playmaker.jpg"
+  },
+  {
+   "id": "29-serpente",
+   "nome": "Serpente",
+   "numero": "29",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Snake Flash",
+    "custo": "",
+    "d": "+3 em Reflexos e +3 em Interceptação\nOs valores da sua área defensiva se tornam +1d e +5 [Reflexos/Interceptação viram +5, não +8]"
+   },
+   "habs": [
+    {
+     "n": "Snake",
+     "custo": "12/13 FOL",
+     "d": "+7 em Reflexos ou Salto\n+7 em Interceptação\nPode usar Interceptação como Cabeceio se quiser"
+    },
+    {
+     "n": "Segurança",
+     "custo": "10/12 FOL",
+     "d": "+5 em Reflexos ou Salto\n+5 em Roubo de Bola ou Interceptação\nPode correr com Reflexos"
+    }
+   ],
+   "imagem": "classes/img/29-serpente.jpg"
+  },
+  {
+   "id": "30-coringa",
+   "nome": "Coringa",
+   "numero": "30",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Equilíbrio, ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Carta na Manga",
+    "custo": "",
+    "d": "Antes da partida, escolha um atributo e receba +3 pontos nele\nEm 4 momentos da partida, pode receber +3 em um teste"
+   },
+   "habs": [
+    {
+     "n": "All In",
+     "custo": "10 FOL",
+     "d": "+5 em qualquer teste físico\nSe usar para Chute ou Interceptação, o valor vira +7"
+    },
+    {
+     "n": "Green Or Red",
+     "custo": "03/10 FOL",
+     "d": "Faça uma disputa de 1d20 x 1d20 contra um adversário.\nSe vencer, recebe +5 na próxima ação contra esse adversário.\nCaso gaste +7 de Fôlego, escolha uma outra Perícia e receba +5 nela até o início do seu próximo turno."
+    }
+   ],
+   "imagem": "classes/img/30-coringa.jpg"
+  },
+  {
+   "id": "31-dobermann",
+   "nome": "Dobermann",
+   "numero": "31",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Cão de Guarda",
+    "custo": "",
+    "d": "+3 em Força\nSe estiver marcando alguém, recebe +1d para manter a Marcação\nPode usar Interceptação com Força e Físico"
+   },
+   "habs": [
+    {
+     "n": "Sarrada",
+     "custo": "10/13 FOL",
+     "d": "+5 em Força\nSe passar, prende seu oponente por 1 rodada, fazendo ele perder suas ações\nPode tentar manter por mais uma rodada mantendo o bônus, se gastar Fôlego"
+    },
+    {
+     "n": "Cachorrão",
+     "custo": "10 FOL",
+     "d": "+5 em Corrida\n+5 em Investida ou Força\nSe passar, derruba seu oponente"
+    }
+   ],
+   "imagem": "classes/img/31-dobermann.jpg"
+  },
+  {
+   "id": "32-aranha",
+   "nome": "Aranha",
+   "numero": "32",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Tarântula",
+    "custo": "",
+    "d": "Anula o primeiro teste crítico contra você\nSempre que alguém critar contra você, ou você critar contra, essa pessoa recebe -2 em qualquer teste físico contra você, ao chegar em -5, ela também recebe -1d [Limite -1d e -5. Reseta quando o debuff estiver em até -4 e sair um gol]"
+   },
+   "habs": [
+    {
+     "n": "Preso na Teia",
+     "custo": "10/13 FOL",
+     "d": "+5 em Roubo de Bola\nSe você não passar no teste, o oponente recebe -5 na próxima ação padrão ou de movimento\nPode gastar Fôlego para esse efeito durar 1 rodada, ou a pessoa andar 10m a menos"
+    },
+    {
+     "n": "Envenenar",
+     "custo": "10/12 FOL",
+     "d": "+5 em Reflexos ou Salto\n+5 em Roubo de Bola ou Interceptação\nSe você passar ou não, seu oponente recebe um Stack da sua passiva"
+    }
+   ],
+   "imagem": "classes/img/32-aranha.jpg"
+  },
+  {
+   "id": "33-reacionista",
+   "nome": "Reacionista",
+   "numero": "33",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Marcação Predatória",
+    "custo": "",
+    "d": "+3 em Reflexos\nUma vez por gol, você escolhe um Oponente para marcar com sua passiva\nVocê recebe +1d em testes de Reflexos e Salto e +3 em Salto, e pode rodar Reflexos duas vezes contra ele"
+   },
+   "habs": [
+    {
+     "n": "Duelo Pessoal",
+     "custo": "10/12 FOL",
+     "d": "+5 em Reflexos ou Corrida\n+5 em Roubo de Bola\nSe gastar Fôlego, pode tentar roubar a bola duas vezes [Mantém os bônus, no Reflexos ou no Roubo de Bola]"
+    },
+    {
+     "n": "Chumbo Trocado",
+     "custo": "10/12 FOL",
+     "d": "+5 em Drible\nPode rodar o teste de Drible duas vezes [Mantém os Bônus]\nSe passar, recebe +5 em Passe"
+    }
+   ],
+   "imagem": "classes/img/33-reacionista.jpg"
+  },
+  {
+   "id": "34-oportunista",
+   "nome": "Oportunista",
+   "numero": "34",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Segunda Chance",
+    "custo": "",
+    "d": "Se o goleiro ou um defensor der rebote de um chute dentro da grande área e você estiver em até 20m da grande área, você corre automaticamente até a bola e poderá finalizar, recebendo +5 em Chute\nQuando um jogador receber um passe seu, ele andará 5m após dominar"
+   },
+   "habs": [
+    {
+     "n": "Chute Criativo",
+     "custo": "10/13/16 FOL",
+     "d": "+7 em Chute\nPode chutar de até 10m de fora da grande área estando na sua área\nPode gastar Fôlego para manter o bônus se ocorrer um rebote"
+    },
+    {
+     "n": "Suporte Perigoso",
+     "custo": "10/12 FOL",
+     "d": "A sequência a seguir vale para você ou para seu aliado:\n+5 em Passe [Você ou Ele]\n+5 em Chute [Você ou Ele]\nAo dominar, anda 5m [Você ou Ele]"
+    }
+   ],
+   "imagem": "classes/img/34-oportunista.jpg"
+  },
+  {
+   "id": "35-fantasma",
+   "nome": "Fantasma",
+   "numero": "35",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Furtividade"
+    },
+    {
+     "v": 3,
+     "alvo": "Percepção"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Fantasmagórico",
+    "custo": "",
+    "d": "Antes do jogo, pode escolher um aliado para sempre te ver Furtivo\nOponentes tem -3 em testes de Visão de Jogo ou Percepção para te achar\nAo sair da Furtividade para agir contra um oponente, recebe +5 ao invés de +3 contra ele, caso tenha sucesso no teste de Furtividade"
+   },
+   "habs": [
+    {
+     "n": "Assombrar",
+     "custo": "10/12 FOL",
+     "d": "+5 em Furtividade\n+5 em Roubo de Bola [Ou Furtividade]\nSe você estiver Furtivo, pode rodar Reflexos ou Interceptação com Furtividade e Velocidade"
+    },
+    {
+     "n": "Desvanecer",
+     "custo": "08/10 FOL",
+     "d": "+5 em Furtividade\nVocê pode ficar Furtivo mesmo com alguém te olhando\nAo entrar no estado furtivo, seu limite de reação aumenta pra 10m, e recebe +3 na sua próxima ação"
+    }
+   ],
+   "imagem": "classes/img/35-fantasma.jpg"
+  },
+  {
+   "id": "36-esguio",
+   "nome": "Esguio",
+   "numero": "36",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Alcance Sobrenatural",
+    "custo": "",
+    "d": "+3 em Interceptação e +3 em Salto\nRecebe +1d nesses testes"
+   },
+   "habs": [
+    {
+     "n": "Amplitude Máxima",
+     "custo": "10/12 FOL",
+     "d": "+5 em Salto ou Reflexos\n+5 em Interceptação\nApós interceptar, você pode escolher a direção que a bola irá"
+    },
+    {
+     "n": "Raio de Alcance",
+     "custo": "07/10 FOL",
+     "d": "+5 em Roubo de Bola, Interceptação ou Domínio\nSe passar recebe +1d e +3 na sua próxima ação"
+    }
+   ],
+   "imagem": "classes/img/36-esguio.jpg"
+  },
+  {
+   "id": "37-muralha",
+   "nome": "Muralha",
+   "numero": "37",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Diplomacia ou Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação ou Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Defesa",
+    "custo": "",
+    "d": "Se passar no teste de Reflexos/Salto recebe +3 em Interceptação, se critar, +5"
+   },
+   "habs": [
+    {
+     "n": "Iron Wall",
+     "custo": "10/13 FOL",
+     "d": "+7 em Reflexos/Salto\n+7 em Interceptação\nCaso gaste +3 de Fôlego, recebe +2 em Reflexos/Salto e +2 em Interceptação"
+    },
+    {
+     "n": "Dash",
+     "custo": "10 FOL",
+     "d": "+5 em Reflexos\n+5 em Interceptação\nPode usar reflexos para correr até a bola e defender"
+    }
+   ],
+   "imagem": "classes/img/37-muralha.jpg"
+  },
+  {
+   "id": "38-cyborg",
+   "nome": "Cyborg",
+   "numero": "38",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Perfect Prototype",
+    "custo": "",
+    "d": "Recebe a perícia Finalização\nCom a perícia Finalização, você pode chutar e cabecear\n+3 em Finalização\nRecebe Ambidestria Natural própria"
+   },
+   "habs": [
+    {
+     "n": "The Egoist",
+     "custo": "10/12 FOL",
+     "d": "+5 em Finalização\nPode chutar estando em até 5m da bola, ou chutar do pé de algum jogador, se estiver em até 20m da grande área adversária."
+    },
+    {
+     "n": "Overdrive",
+     "custo": "10/12 FOL",
+     "d": "+5 em Finalização ou perícias de Físico\nFinalização: Pode usar qualquer tipo menos Bicicleta\nFísico: Recebe +3 ou +1d no próximo teste caso passe"
+    }
+   ],
+   "imagem": "classes/img/38-cyborg.jpg"
+  },
+  {
+   "id": "39-imperador",
+   "nome": "Imperador",
+   "numero": "39",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Percepção"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Divine Impact",
+    "custo": "",
+    "d": "Seus oponentes recebem -3 em Reflexos contra seus chutes\nPode chutar rápido, sem precisar dominar, se o valor do passe for 13+"
+   },
+   "habs": [
+    {
+     "n": "Kaiser Impact",
+     "custo": "10/13 FOL",
+     "d": "+5 em Chute\nSua passiva se torna -5 em Reflexos\nSeus oponentes recebem -3 em Interceptação, se gastar fôlego"
+    },
+    {
+     "n": "Emperor's Eyes",
+     "custo": "03/10 FOL",
+     "d": "+5 em Percepção\nSe passar em Percepção, seu oponente recebe -3\n+3 na próxima ação\nPode ser usada na sua reação ou no Goleiro e pode usar Precisão junto"
+    }
+   ],
+   "imagem": "classes/img/39-imperador.jpg"
+  },
+  {
+   "id": "40-mago",
+   "nome": "Mago",
+   "numero": "40",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Enganação"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    }
+   ],
+   "passiva": {
+    "n": "Ilusionista",
+    "custo": "",
+    "d": "+3 em Enganação\nPode usar Enganação no lugar de Precisão, e se passar recebe +3\nSeus passes dão +1d no próximo teste dos aliados"
+   },
+   "habs": [
+    {
+     "n": "Magia Proibida",
+     "custo": "10/12 FOL",
+     "d": "+5 em Enganação\n+5 em Passe\nApós o passe, seu aliado recebe +5 na próxima ação"
+    },
+    {
+     "n": "Truque Arcano",
+     "custo": "10/12 FOL",
+     "d": "+5 em Enganação\n+5 em Drible\nApós driblar, recebe +5 em Passe"
+    }
+   ],
+   "imagem": "classes/img/40-mago.jpg"
+  },
+  {
+   "id": "41-dramaturgo",
+   "nome": "Dramaturgo",
+   "numero": "41",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Ator Coadjuvante",
+    "custo": "",
+    "d": "Pode usar Drible com o atributo de Físico\nAo marcar um gol, recupera +3 de Fôlego"
+   },
+   "habs": [
+    {
+     "n": "Gran Finale",
+     "custo": "11/13 FOL",
+     "d": "+5 em Corrida ou Drible/Força\n+7 em Chute\nSeus oponentes recebem -3 em Interceptação"
+    },
+    {
+     "n": "Clímax",
+     "custo": "07/10 FOL",
+     "d": "+5 em Drible ou Passe\nApós driblar ou passar, recebe +1d e +3 em sua próxima ação"
+    }
+   ],
+   "imagem": "classes/img/41-dramaturgo.jpg"
+  },
+  {
+   "id": "42-godspeed",
+   "nome": "Godspeed",
+   "numero": "42",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Carrinho"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Vitesse Incarnée",
+    "custo": "",
+    "d": "+3 em Corrida\nUma vez por rodada, se alguém tentar te acompanhar e falhar, você anda metade do seu teste de Corrida"
+   },
+   "habs": [
+    {
+     "n": "Éclair Noir",
+     "custo": "10/12/X FOL",
+     "d": "+7 em Chute\nPode adicionar o número de dados da sua Velocidade no teste\nO custo de Folego aumenta de acordo com o bônus"
+    },
+    {
+     "n": "Au Revoir",
+     "custo": "10/12",
+     "d": "+5 em Corrida\n+5 em Drible\nSe gastar Fôlego, recebe +5 em Chute ou +7m após driblar ou roubar a bola"
+    }
+   ],
+   "imagem": "classes/img/42-godspeed.jpg"
+  },
+  {
+   "id": "43-diabrete",
+   "nome": "Diabrete",
+   "numero": "43",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola ou Carrinho"
+    },
+    {
+     "v": 3,
+     "alvo": "Malícia"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Diabinho",
+    "custo": "",
+    "d": "+3 em Passe\nGanha acesso a uma nova perícia mental chamada Malícia\nAção: Pode usar como um Percepção\nReação: Pode usar em sua reação, se passar, seu oponente recebe -3, ou -5 se você critar"
+   },
+   "habs": [
+    {
+     "n": "Travessura",
+     "custo": "10/13 FOL",
+     "d": "+5 em Passe\nPode usar Malícia no seu oponente, no lugar de Precisão\nSeu aliado recebe +3 na próxima ação ao receber seu passe"
+    },
+    {
+     "n": "Brincadeirinha",
+     "custo": "10 FOL",
+     "d": "+5 em Malícia\n+5 em Drible ou Roubo de Bola/Carrinho\nVocê avança 7m após driblar ou roubar"
+    }
+   ],
+   "imagem": "classes/img/43-diabrete.jpg"
+  },
+  {
+   "id": "44-comandante",
+   "nome": "Comandante",
+   "numero": "44",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    },
+    {
+     "v": 2,
+     "alvo": "???"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "???"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Equilíbrio ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Autoridade",
+    "custo": "",
+    "d": "Antes da partida, escolha dois atributos diferentes para receber +1d cada, respeitando o limite máximo de dados\nSempre que o jogo parar, você pode trocar os atributos que recebem esses bônus, redistribuindo os dados conforme sua estratégia"
+   },
+   "habs": [
+    {
+     "n": "Leitura Tática",
+     "custo": "03/10 FOL",
+     "d": "+5 em perícias de Conhecimento ou Presença\nOs efeitos recebem +3 ou -3"
+    },
+    {
+     "n": "Execução",
+     "custo": "12 FOL",
+     "d": "+7 em perícias de Finalização, Físico ou Técnica"
+    }
+   ],
+   "imagem": "classes/img/44-comandante.jpg"
+  },
+  {
+   "id": "45-zumbi",
+   "nome": "Zumbi",
+   "numero": "45",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Interceptação"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Morto-vivo",
+    "custo": "",
+    "d": "Testes que envolvam ações mentais não funcionam contra você\nPode usar Drible com o atributo de Agilidade"
+   },
+   "habs": [
+    {
+     "n": "Ace Eater",
+     "custo": "13 FOL",
+     "d": "+5 em um teste físico contra seu oponente\nSe você estiver em até 5m da bola, ou do seu oponente, pode reduzir o valor do bônus dele pela metade [Apenas o valor do bônus dele total com 1 habilidade, se ele usar 2 a segunda não é reduzida]"
+    },
+    {
+     "n": "Banquete",
+     "custo": "10 FOL",
+     "d": "+5 em qualquer teste físico contra seu oponente\nSe usar para driblar, e passar no teste, seu oponente cairá no chão"
+    }
+   ],
+   "imagem": "classes/img/45-zumbi.jpg"
+  },
+  {
+   "id": "46-dancarino",
+   "nome": "Dançarino",
+   "numero": "46",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Ginga",
+    "custo": "",
+    "d": "+3 em Drible\nEnquanto estiver com a bola, não pode ser Flanqueado\nSe critar em um teste de Drible, seu oponente deve rodar Equilíbrio DT 15+"
+   },
+   "habs": [
+    {
+     "n": "Samba",
+     "custo": "10/12 FOL",
+     "d": "+5 em Drible\nSe estiver outro Oponente em até 20m, você pode avançar e driblar ele mantendo o bônus\nSe passar, os dois oponentes devem passar em um teste de Equilíbrio DT 18+"
+    },
+    {
+     "n": "Borboleta",
+     "custo": "10/13 FOL",
+     "d": "+5 em Drible ou Chute\nPode chutar com Drible e Técnica [Sua área é medida com Técnica e pode rodar Intuição no Goleiro no lugar de Precisão]"
+    }
+   ],
+   "imagem": "classes/img/46-dancarino.jpg"
+  },
+  {
+   "id": "47-android",
+   "nome": "Android",
+   "numero": "47",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Domínio"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Perfect Physicality",
+    "custo": "",
+    "d": "+3 em uma perícia de Físico\nNa perícia escolhida na passiva, você não pode receber debuffs [Apenas se o debuff vier de algum oponente]\nSe empatar em qualquer teste físico, você vence"
+   },
+   "habs": [
+    {
+     "n": "Illogical Shot",
+     "custo": "10/13 FOL",
+     "d": "+7 em Chute\nVocê e o Oponente devem escolher um Lado, direita ou esquerda\nSe o Oponente acertar o lado, ele recebe +3 em Interceptação\nSe o Oponente errar, ele recebe -1d e -5 em Interceptação"
+    },
+    {
+     "n": "Top One",
+     "custo": "10/12 FOL",
+     "d": "Sua passiva se torna +5 e você recebe +5 em outra perícia de Físico, Velocidade ou Finalização\nSe gastar fôlego, pode manter por mais um turno"
+    }
+   ],
+   "imagem": "classes/img/47-android.jpg"
+  },
+  {
+   "id": "48-doctor",
+   "nome": "Doctor",
+   "numero": "48",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Crazy Doctor",
+    "custo": "",
+    "d": "+3 em Salto\nSe passar em um teste de Salto, recebe +3 na próxima ação seguida"
+   },
+   "habs": [
+    {
+     "n": "Reação em Cadeia",
+     "custo": "12 FOL",
+     "d": "+5 em Salto\n+7 em Chute\nPode usar esse habilidade para passar também"
+    },
+    {
+     "n": "Análise Biológica",
+     "custo": "03/08 FOL",
+     "d": "+5 em Visão de Jogo\nSe passar, você pode escolher o valor de uma perícia do seu oponente, e adicionar na sua ficha [Não soma]\nSe a perícia tiver bônus passivo, você adiciona também, a duração é até sair um gol [Essa habilidade só pode ser usada duas vezes por gol]"
+    }
+   ],
+   "imagem": "classes/img/48-doctor.jpg"
+  },
+  {
+   "id": "49-predador",
+   "nome": "Predador",
+   "numero": "49",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Predação"
+    },
+    {
+     "v": 3,
+     "alvo": "Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Caçador Letal",
+    "custo": "",
+    "d": "Você recebe uma nova perícia chamada Predação\nEssa perícia funciona da seguinte maneira: Você usa contra um alvo no seu turno, se passar, recebe +1d e +3 contra ele, se critar +5, se o oponente passar contra, ele  recebe +3 ou +5, sem o +1d]\nSe usar no goleiro, a passiva de torna +6, sem +1d, mesmo sem critar"
+   },
+   "habs": [
+    {
+     "n": "Faro de Gol",
+     "custo": "10/12 FOL",
+     "d": "+5 em Chute\n+5 em Salto\n+5 em Predação"
+    },
+    {
+     "n": "Eu Tô Aqui!",
+     "custo": "10 FOL",
+     "d": "+5 em Predação\n+5 em Força ou Investida\nPode usar Investida para defender um Chute ou Passe"
+    }
+   ],
+   "imagem": "classes/img/49-predador.jpg"
+  },
+  {
+   "id": "50-cerebro",
+   "nome": "Cérebro",
+   "numero": "50",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão, Posicionamento ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Mente do Time",
+    "custo": "",
+    "d": "+1d em Conhecimento\nUma vez por gol, você recebe +1d e +3 em Drible, e escolhe um aliado: Você recebe +1d e +3 em um teste de Passe pra ele, e ele recebe +3 em Chute"
+   },
+   "habs": [
+    {
+     "n": "Jogada Calculada",
+     "custo": "07/11 FOL",
+     "d": "+5 em Passe ou Roubo de Bola\n+5 em Visão de Jogo contra um oponente. Se você passar, ele recebe -3 contra seu Passe\nSeu aliado recebe +1d na próxima ação padrão ou de movimento"
+    },
+    {
+     "n": "Xeque-mate",
+     "custo": "10/13 FOL",
+     "d": "+5 em Drible\nApós driblar, você avança 7m para uma direção\nRoda um teste de Visão de Jogo contra seu oponente, se você passar, ele andará 7m para a direção oposta"
+    }
+   ],
+   "imagem": "classes/img/50-cerebro.jpg"
+  },
+  {
+   "id": "51-motorzinho",
+   "nome": "Motorzinho",
+   "numero": "51",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Roubo de Bola"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Intuição"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento, Equilíbrio ou Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Incinerar",
+    "custo": "",
+    "d": "+3 em Roubo de Bola\nPode usar Roubo de Bola com Velocidade"
+   },
+   "habs": [
+    {
+     "n": "Combustão",
+     "custo": "10/11 FOL",
+     "d": "+5 em Roubo de Bola\nApós roubar a bola, derruba seu oponente"
+    },
+    {
+     "n": "Acelerador Explosivo",
+     "custo": "07/10 FOL",
+     "d": "+5 em Drible\nPode usar drible com Velocidade\nApós driblar recebe +1d e +3 na sua próxima ação"
+    }
+   ],
+   "imagem": "classes/img/51-motorzinho.jpg"
+  },
+  {
+   "id": "52-brutamonte",
+   "nome": "Brutamonte",
+   "numero": "52",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Agilidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Salto"
+    },
+    {
+     "v": 3,
+     "alvo": "Interceptação ou Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Reflexos"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Posicionamento ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "Ímpeto de Guerra",
+    "custo": "",
+    "d": "+3 em Investida\nSempre que passar em um teste de Investida, recebe +3 na próxima ação"
+   },
+   "habs": [
+    {
+     "n": "Ímpeto de Força",
+     "custo": "10/11 FOL",
+     "d": "+5 em Investida\nSe você passar, a segunda parte da sua passiva se torna +1d e +5"
+    },
+    {
+     "n": "Corpo de Ferro",
+     "custo": "03/10 FOL",
+     "d": "+5 em Salto ou Corrida\n+5 em Força ou Interceptação"
+    }
+   ],
+   "imagem": "classes/img/52-brutamonte.jpg"
+  },
+  {
+   "id": "53-oraculo",
+   "nome": "Oráculo",
+   "numero": "53",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Conhecimento"
+    },
+    {
+     "v": 2,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Diplomacia, Precisão ou Posicionamento"
+    }
+   ],
+   "passiva": {
+    "n": "Olho do Destino",
+    "custo": "",
+    "d": "+3 em Visão de Jogo\nPode usar Visão de Jogo no lugar de Reflexos e Investida [O +3 da passiva não se aplica nessas substituições]\nPode usar Diplomacia no lugar de Intimidação"
+   },
+   "habs": [
+    {
+     "n": "Adequação",
+     "custo": "03/07/10",
+     "d": "+5 em Diplomacia\nAliados: Se passar, seu aliado recebe +5 na ação dita\nOponentes: Se passar, seu oponente recebe -5 na ação dita\nDura uma rodada, e pode gastar Fôlego para a habilidade durar mais uma rodada"
+    },
+    {
+     "n": "Segundo Lugar",
+     "custo": "03/12 FOL",
+     "d": "+5 em Visão de Jogo\nPode usar Visão de Jogo no lugar de Precisão/Posicionamento ou no Oponente, se passar, pode substituir o próximo teste por Visão de Jogo, mantendo o +5"
+    }
+   ],
+   "imagem": "classes/img/53-oraculo.jpg"
+  },
+  {
+   "id": "54-hermes",
+   "nome": "Hermes",
+   "numero": "54",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Físico"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Presença"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Força"
+    },
+    {
+     "v": 3,
+     "alvo": "Investida"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Intimidação"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão"
+    }
+   ],
+   "passiva": {
+    "n": "Meteoro",
+    "custo": "",
+    "d": "Você pode usar Corrida com o atributo Físico\nSe você vencer um teste físico contra alguém, recebe +1d em seu próximo teste"
+   },
+   "habs": [
+    {
+     "n": "Canhão Divino",
+     "custo": "10/12 FOL",
+     "d": "+5 em Corrida\n+5 em Chute\nSe gastar fôlego, todos recebem -3 em Interceptação"
+    },
+    {
+     "n": "Passos de Hermes",
+     "custo": "10 FOL",
+     "d": "+5 em Corrida\n+5 em Força, Investida ou Passe"
+    }
+   ],
+   "imagem": "classes/img/54-hermes.jpg"
+  },
+  {
+   "id": "55-cavaleiro",
+   "nome": "Cavaleiro [Futuro]",
+   "numero": "55",
+   "emoji": "",
+   "atr": [
+    {
+     "v": 3,
+     "alvo": "Técnica"
+    },
+    {
+     "v": 2,
+     "alvo": "Finalização"
+    },
+    {
+     "v": 2,
+     "alvo": "Velocidade"
+    },
+    {
+     "v": 2,
+     "alvo": "Conhecimento"
+    }
+   ],
+   "per": [
+    {
+     "v": 3,
+     "alvo": "Drible"
+    },
+    {
+     "v": 3,
+     "alvo": "Corrida"
+    },
+    {
+     "v": 3,
+     "alvo": "Passe"
+    },
+    {
+     "v": 3,
+     "alvo": "Chute"
+    },
+    {
+     "v": 3,
+     "alvo": "Visão de Jogo"
+    },
+    {
+     "v": 3,
+     "alvo": "Enganação"
+    },
+    {
+     "v": 3,
+     "alvo": "Precisão ou Equilíbrio"
+    }
+   ],
+   "passiva": {
+    "n": "",
+    "custo": "",
+    "d": ""
+   },
+   "habs": [],
+   "imagem": "classes/img/55-cavaleiro.jpg"
+  },
+  {
+   "id": "56-gladiador",
    "nome": "Gladiador",
    "numero": "56",
-   "emoji": "🏆",
+   "emoji": "",
    "atr": [
     {
      "v": 3,
@@ -71,7 +4020,7 @@
      "d": "+5 em Corrida\n+5 em Força ou Investida\nSe você gastar Fôlego, recebe +5 em Cabeceio"
     }
    ],
-   "imagem": "classes/img/gladiador.jpg"
+   "imagem": "classes/img/56-gladiador.jpg"
   }
  ]
 }

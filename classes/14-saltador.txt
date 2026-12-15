@@ -1,0 +1,28 @@
+SALTADOR:
+CLASSE: 14
+ATRIBUTOS:
++3 em Físico
++2 em Presença
++2 em Agilidade
++2 em Técnica
+PERÍCIAS:
++3 em Salto
++3 em Investida
++3 em Força
++3 em Reflexos
++3 em Interceptação
++3 em Cabeceio
++3 em Equilíbrio, Precisão ou Posicionamento
+====================
+v1- PASSIVA [LONG LEGS]:
+Pode correr com a perícia Salto e com o atributo Físico
+Seu alcance de reação aumenta em 3m
+v1- GLAM SPIDER [10/12 FOL]:
++5 em Interceptação ou Cabeceio
++5 em Reflexo ou Salto
+Se passar no Salto ou Reflexos recebe +3 em Interceptação ou Cabeceio
+v1- GLAM POWER [10/12 FOL]:
++5 em Investida ou Salto
+Seu alcance muda para 10m
+Se seu oponente passar no seu alcance, pode rodar Investida direto
+Se gastar Fôlego, recebe +5 em Cabeceio ou Interceptação

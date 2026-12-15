@@ -1,0 +1,28 @@
+CORVO:
+CLASSE: 17
+ATRIBUTOS:
++3 em Agilidade
++2 em Velocidade
++2 em Técnica
++2 em Presença
+PERÍCIAS:
++3 em Drible
++3 em Passe
++3 em Percepção
++3 em Roubo de Bola
++3 em Corrida
++3 em Reflexos
++3 em Posicionamento, Equilíbrio ou Precisão
+====================
+v1- PASSIVA [CROW HUNT]:
++3 em Percepção
+Rode Percepção contra um alvo, caso passe, marcará, esse alvo, e ele terá -3 em testes físicos contra você
+Pode rodar Interceptação com Roubo de Bola
+v1- PREDADOR ALGOZ [03/10 FOL]:
++5 em Percepção
+Se passar, recebe +3
+Pode usar Percepção na reação
+v1- ANULAR ARMA [X+2 FOL]:
+Quando o adversário marcado pela passiva usar uma habilidade contra você ou no seu alcance, você pode anular a arma dele
+Ele perde todos os bônus da habilidade e não pode usar ela até sair um gol
+Você gasta o mesmo Fôlego do oponente + 2

@@ -303,12 +303,20 @@ const sg = n => (n >= 0 ? '+' : '') + n;
 const num = v => (v === '' || v == null || isNaN(+v)) ? 0 : +v;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 // nome escrito → atributo ou perícia(s). "Salto" devolve as duas perícias de Salto.
-function alvoDe(nome) {
-  const n = norm(nome);
-  const a = ATRS.find(x => norm(x.n) === n); if (a) return {tipo: 'atr', ks: [a.k], n: a.n};
-  const ps = ALLPER.filter(x => norm(x.n) === n); if (ps.length) return {tipo: 'per', ks: ps.map(p => p.k), n: ps[0].n};
-  return null;
+// pref 'per' procura primeiro nas perícias (bônus da lista PERÍCIAS da classe). Aceita plural ("Reflexos").
+function alvoDe(nome, pref) {
+  const acha = n => {
+    const a = ATRS.find(x => norm(x.n) === n), ps = ALLPER.filter(x => norm(x.n) === n);
+    const ra = a && {tipo: 'atr', ks: [a.k], n: a.n}, rp = ps.length && {tipo: 'per', ks: ps.map(p => p.k), n: ps[0].n};
+    return (pref === 'per' ? (rp || ra) : (ra || rp)) || null;
+  };
+  const n = norm(nome).replace(/[.!]+$/, '');
+  return acha(n) || (n.endsWith('s') ? acha(n.slice(0, -1)) : null);
 }
+// "Precisão, Equilíbrio ou Posicionamento" → ['Precisão', 'Equilíbrio', 'Posicionamento'] (escolha do jogador).
+const opcoesDe = alvo => String(alvo || '').split(/\s*,\s*(?:ou\s+)?|\s+ou\s+/i).map(x => x.trim()).filter(Boolean);
+const pendente = alvo => /^\?+$/.test(String(alvo || '').trim());
+const slugPer = n => norm(n).replace(/[^a-z0-9]/g, '');
 /* ================= ESTADO ================= */
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const LKEY = 'bl-fichas-v1';
@@ -325,7 +333,9 @@ function blank() {
     per: Object.fromEntries(ALLPER.map(p => [p.k, 0])),
     esp: {chute: '', cabeceio: '', passe: ''},
     classe: null,            // cópia da classe escolhida (assim a ficha não muda sozinha se a classe for editada)
-    togs: {passiva: true},   // somar os "+N em X" da passiva nos totais
+    togs: {passiva: true},
+    escolhas: {},            // bônus da classe com escolha: {p6: 'Equilíbrio'}
+    perX: {},                // base das perícias que vêm da classe (Malícia, Predação…)   // somar os "+N em X" da passiva nos totais
     posicaoTxt: '', especialidades: '',
     treinos: ['', '', '', '', '', ''],
     habs: [],
@@ -350,7 +360,7 @@ function migraClasse(c) {
 function migrate(f) {
   const b = blank();
   const o = Object.assign(b, f);
-  for (const k of ['folego', 'esp', 'togs']) o[k] = Object.assign(blank()[k], f[k] || {});
+  for (const k of ['folego', 'esp', 'togs', 'escolhas', 'perX']) o[k] = Object.assign(blank()[k], f[k] || {});
   o.atr = Object.fromEntries(ATRS.map(a => [a.k, Object.assign({base: 1, dado: '1d'}, (f.atr || {})[a.k] || {})]));
   o.per = Object.fromEntries(ALLPER.map(p => [p.k, num((f.per || {})[p.k])]));
   for (const k of ['treinos', 'habs', 'usos']) if (!Array.isArray(o[k])) o[k] = blank()[k];
@@ -365,25 +375,50 @@ function linhaBonus(l) {
   if (!m || /\sou\s/i.test(m[2])) return null;
   return {v: num(m[1].replace(/\s/g, '')), alvo: m[2].trim()};
 }
-const bonusDoTexto = t => String(t || '').split(/\r?\n/).map(linhaBonus).filter(b => b && alvoDe(b.alvo));
+// "+3 em Reflexos e +3 em Interceptação" vira duas linhas.
+const bonusDoTexto = t => String(t || '').split(/\r?\n/).flatMap(l => l.split(/\s+e\s+(?=[+-]\s*\d)/i)).map(linhaBonus).filter(b => b && alvoDe(b.alvo));
+// Bônus da classe com escolha ("A ou B"): lista para a ficha mostrar um seletor. key = a0, p3…
+function escolhasDe(c) {
+  if (!c) return [];
+  const out = [];
+  c.atr.forEach((b, i) => { const o = opcoesDe(b.alvo); if (o.length > 1) out.push({key: 'a' + i, v: num(b.v), ops: o, tipo: 'atr'}); });
+  c.per.forEach((b, i) => { const o = opcoesDe(b.alvo); if (o.length > 1) out.push({key: 'p' + i, v: num(b.v), ops: o, tipo: 'per'}); });
+  return out;
+}
 function calc(s) {
   const A = {}, P = {}, avisos = [];
   for (const a of ATRS) A[a.k] = {base: num(s.atr[a.k].base), dado: s.atr[a.k].dado || '', t: 0, parts: [{v: num(s.atr[a.k].base), l: 'base'}]};
   for (const p of ALLPER) P[p.k] = {base: num(s.per[p.k]), t: 0, parts: [{v: num(s.per[p.k]), l: 'base'}]};
-  const soma = (b, l) => {
-    const al = alvoDe(b.alvo);
-    if (!al) { avisos.push(`A classe dá ${sg(num(b.v))} em “${b.alvo}”, que não é atributo nem perícia da ficha. Confira o nome na aba Classes.`); return; }
+  const X = {};  // perícias que só existem por causa da classe (Malícia, Predação…)
+  const soma = (b, l, pref, key) => {
+    if (pendente(b.alvo)) { if (!avisos.some(x => x.startsWith('Esta classe'))) avisos.push('Esta classe ainda tem bônus “???” no Discord (a definir). Eles ficam de fora até o mestre preencher na aba Classes.'); return; }
+    const ops = opcoesDe(b.alvo);
+    let alvo = ops[0] || b.alvo;
+    if (ops.length > 1) {
+      const e = (s.escolhas || {})[key];
+      if (!key || !ops.includes(e)) { avisos.push(`Escolha onde vai o ${sg(num(b.v))} de ${l}: ${ops.join(' ou ')} (seção “Escolhas da classe”).`); return; }
+      alvo = e;
+    }
+    if (pref === 'pas' && X[slugPer(alvo)]) { X[slugPer(alvo)].parts.push({v: num(b.v), l}); return; }
+    // Na lista PERÍCIAS da classe, só vale perícia: "Finalização" (Cyborg) é uma perícia nova, não o atributo.
+    const al = pref === 'per' ? (alvoDe(alvo, 'per') || {}).tipo === 'per' && alvoDe(alvo, 'per') : alvoDe(alvo);
+    if (!al && pref === 'per') {
+      const k = slugPer(alvo);
+      X[k] = X[k] || {n: alvo, base: num((s.perX || {})[k]), parts: [{v: num((s.perX || {})[k]), l: 'base'}], t: 0};
+      X[k].parts.push({v: num(b.v), l}); return;
+    }
+    if (!al) { avisos.push(`A classe dá ${sg(num(b.v))} em “${alvo}”, que não é atributo nem perícia da ficha. Confira o nome na aba Classes.`); return; }
     for (const k of al.ks) (al.tipo === 'atr' ? A : P)[k].parts.push({v: num(b.v), l});
     if (al.ks.length > 1 && !avisos.some(x => x.startsWith('Salto'))) avisos.push('Salto existe em Físico e em Agilidade. O bônus em “Salto” foi somado nos dois. Se a mesa decidir que é só um, mude o alvo na aba Classes.');
   };
   const c = s.classe;
   if (c) {
-    for (const b of c.atr) soma(b, c.nome);
-    for (const b of c.per) soma(b, c.nome);
-    if (s.togs.passiva) for (const b of bonusDoTexto(c.passiva.d)) soma(b, 'passiva ' + (c.passiva.n || ''));
+    c.atr.forEach((b, i) => soma(b, c.nome, 'atr', 'a' + i));
+    c.per.forEach((b, i) => soma(b, c.nome, 'per', 'p' + i));
+    if (s.togs.passiva) for (const b of bonusDoTexto(c.passiva.d)) soma(b, 'passiva ' + (c.passiva.n || ''), 'pas');
   }
-  for (const o of [...Object.values(A), ...Object.values(P)]) o.t = o.parts.reduce((x, y) => x + y.v, 0);
-  return {A, P, avisos};
+  for (const o of [...Object.values(A), ...Object.values(P), ...Object.values(X)]) o.t = o.parts.reduce((x, y) => x + y.v, 0);
+  return {A, P, X, avisos};
 }
 function calcOf(f) { try { const s = migrate(f); return {s, c: calc(s)}; } catch (e) { console.warn(e); return null; } }
 /* ================= UTIL ================= */
@@ -432,7 +467,8 @@ function comprimeImg(file, max) {
   });
 }
 // "10/12 FOL" → [10, 12]; "10" → [10]. Cada número vira um botão de gastar (o site não decide qual vale).
-const custos = t => [...new Set((String(t || '').match(/\d+/g) || []).map(Number))].slice(0, 3);
+// "10/12 FOL" → [10, 12]. "X+2" (custo que depende do oponente) não vira botão: use o campo Gastar.
+const custos = t => [...new Set([...String(t || '').matchAll(/(?:^|[^+\d])(\d+)/g)].map(m => +m[1]).filter(n => n > 0))].slice(0, 4);
 function bar(a, b) { const p = b ? Math.max(0, Math.min(100, a / b * 100)) : 0; return `<div class="bar"><i style="width:${p}%"></i></div>`; }
 const tempo = t => { const s = Math.round((Date.now() - t) / 1000); return s < 60 ? 'agora' : s < 3600 ? Math.floor(s / 60) + ' min' : new Date(t).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'}); };
 async function copia(t, okMsg) {
@@ -587,6 +623,7 @@ function flat() {
   const m = {};
   for (const a of ATRS) { m['a' + a.k] = sg(C.A[a.k].t); m['as' + a.k] = partsTxt(C.A[a.k].parts); }
   for (const p of ALLPER) { m['p' + p.k] = sg(C.P[p.k].t); m['ps' + p.k] = partsTxt(C.P[p.k].parts); }
+  for (const [k, x] of Object.entries(C.X || {})) { m['px' + k] = sg(x.t); m['pxs' + k] = partsTxt(x.parts); }
   m.folego = `${S.folego.atual === '' ? '—' : S.folego.atual} / ${S.folego.max === '' ? '—' : S.folego.max}`;
   return m;
 }
@@ -618,6 +655,12 @@ function vFicha() {
         <b>${cv('p' + p.k, sg(C.P[p.k].t))}</b>
         <small class="src" data-k="ps${p.k}">${esc(partsTxt(C.P[p.k].parts))}</small></div>
         ${p.star ? `<label class="star"><span aria-hidden="true">⭐</span>${inp('esp.' + p.k, 'text', `placeholder="${p.n} especial?" aria-label="${p.n} especial"`)}</label>` : ''}`).join('')}</div>`).join('');
+  const esc1 = escolhasDe(cl);
+  const escolhas = esc1.length ? `<section class="p c12"><h2>Escolhas da classe <small>a classe deixa você escolher onde vai o bônus</small></h2><div class="row">${esc1.map(e => `<label>${sg(e.v)} em ${e.tipo === 'atr' ? 'atributo' : 'perícia'}${sel('escolhas.' + e.key, [['', '— escolha —'], ...e.ops.map(o => [o, o])], 'data-r')}</label>`).join('')}</div></section>` : '';
+  const xs = Object.entries(C.X || {});
+  const extras = xs.length ? `<div class="pgrp"><h3><span aria-hidden="true">${esc(cl.emoji || '🏆')}</span> Da classe</h3>${xs.map(([k, x]) => `<div class="per"><span>${esc(x.n)}</span>
+        <input type="number" data-p="perX.${k}" value="${esc((S.perX || {})[k] ?? '')}" aria-label="${esc(x.n)} (da classe): base">
+        <b>${cv('px' + k, sg(x.t))}</b><small class="src" data-k="pxs${k}">${esc(partsTxt(x.parts))}</small></div>`).join('')}</div>` : '';
   return `<div class="grid">${avisosHtml()}
   <section class="p c8"><h2>Personagem</h2>
     <div class="pers">${retrato(S.imagem, 'ficha', 'Retrato de ' + (S.nome || 'jogador'))}
@@ -647,7 +690,8 @@ function vFicha() {
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>
-  <section class="p c12"><h2>Perícias <small>o total não soma o atributo: regra em aberto</small></h2><div class="pgrid">${pers}</div></section>
+  <section class="p c12"><h2>Perícias <small>o total não soma o atributo: regra em aberto</small></h2><div class="pgrid">${pers}${extras}</div></section>
+  ${escolhas}
   <section class="p c6"><h2>👕 Posição</h2>${ta('posicaoTxt', 'Como joga, onde fica em campo…')}</section>
   <section class="p c6"><h2>⭐ Especialidades</h2><p class="note">Chute, passe ou cabeceio especial.</p>${ta('especialidades')}</section>
   </div>`;
@@ -673,16 +717,17 @@ function gastaFolego(n, nome) {
 }
 function blocoClasse(c, opts = {}) {
   if (!c) return '';
-  const chips = L => L.length ? `<div class="chips">${L.map(b => `<span class="chip ${alvoDe(b.alvo) ? '' : 'bad'}"><b>${sg(num(b.v))}</b> ${esc(b.alvo)}</span>`).join('')}</div>` : '<span class="note">—</span>';
+  const ok = (b, pref) => pendente(b.alvo) || opcoesDe(b.alvo).every(o => alvoDe(o, pref) || pref === 'per');
+  const chips = (L, pref) => L.length ? `<div class="chips">${L.map(b => `<span class="chip ${ok(b, pref) ? '' : 'bad'} ${pendente(b.alvo) ? 'pend' : ''}"><b>${sg(num(b.v))}</b> ${pendente(b.alvo) ? 'a definir' : esc(b.alvo)}</span>`).join('')}</div>` : '<span class="note">—</span>';
   const usar = h => opts.usar && !S._vazia ? custos(h.custo).map(n => `<button class="sm usar" data-act="usar" data-c="${n}" data-n="${esc(h.n || 'habilidade')}" title="Gasta ${n} de Fôlego">Usar −${n}</button>`).join('') : '';
   const hab = (h, pas) => (h.n || h.d) ? `<article class="hab ${pas ? 'pas' : ''}"><header>${pas ? '<span class="tag">PASSIVA</span>' : ''}<b>${esc(h.n || 'Sem nome')}</b>${h.custo ? `<span class="custo">${esc(h.custo)}</span>` : ''}${pas ? '' : usar(h)}</header><p>${txt(h.d)}</p></article>` : '';
   const qtd = c.habs.filter(h => h.n || h.d).length;
   return `<div class="cls">
     <div class="clsh">${c.imagem ? `<img src="${esc(c.imagem)}" alt="">` : `<span class="clsemo">${esc(c.emoji || '🏆')}</span>`}
       <div><h3>${esc(c.nome)}${c.numero ? ` <small>classe ${esc(c.numero)}</small>` : ''}</h3>
-      <div class="bon"><div><span class="note">Atributos</span>${chips(c.atr)}</div><div><span class="note">Perícias</span>${chips(c.per)}</div></div></div></div>
+      <div class="bon"><div><span class="note">Atributos</span>${chips(c.atr, 'atr')}</div><div><span class="note">Perícias</span>${chips(c.per, 'per')}</div></div></div></div>
     ${hab(c.passiva, true)}${c.habs.map(h => hab(h)).join('')}
-    ${!opts.semAviso && qtd < 4 ? `<p class="note">${qtd} de 4 habilidades cadastradas.</p>` : ''}</div>`;
+    ${!opts.semAviso && qtd < 2 ? `<p class="note">${qtd ? 'Só 1 habilidade cadastrada' : 'Nenhuma habilidade cadastrada'} (as classes do Discord têm a passiva e 2 habilidades na v1).</p>` : ''}</div>`;
 }
 function vHabs() {
   const habs = S.habs.map((h, i) => `<details class="hab own" ${h.aberta ? 'open' : ''}>
@@ -890,7 +935,7 @@ $('#dlgDiscord').addEventListener('paste', e => {
 // Formato do canal: "🏆 GLADIADOR:" · "> CLASSE: 56" · "> ATRIBUTOS:" / "> PERÍCIAS:" com "> +3 em X"
 // e, no tópico, "v1- PASSIVA [NOME]:" e "v1- NOME DA HABILIDADE [10/12 FOL]:" seguidos das linhas do efeito.
 function parseDiscord(texto) {
-  const tc = s => { const peq = ['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o', 'no', 'na']; return String(s).toLowerCase().split(/\s+/).map((w, i) => (i && peq.includes(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' '); };
+  const tc = s => { const peq = ['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o', 'no', 'na']; return String(s).toLowerCase().split(/\s+/).map((w, i) => (i && peq.includes(w)) ? w : w.replace(/^([^\p{L}]*)(\p{L})/u, (_, a, b) => a + b.toUpperCase())).join(' '); };
   const nrm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const c = {nome: '', numero: '', emoji: '', atr: [], per: [], passiva: {n: '', custo: '', d: ''}, habs: [], texto: String(texto || '')};
   const avisos = [];
@@ -899,7 +944,9 @@ function parseDiscord(texto) {
     const l = raw.replace(/^\s*>\s?/, '').replace(/[*_`~|]/g, '').trim();
     if (!l || /^[=\-—_]{5,}$/.test(l)) { atual = null; continue; }
     const h = l.match(/^(?:v\d+\s*[-–—:]\s*)?(.+?)\s*\[([^\]]*)\]\s*:?$/i);
-    if (h && !/^[+-]\s*\d/.test(l)) {
+    // Cabeçalho de habilidade: "v1- NOME [10 FOL]", "NOME [10 FOL]:" ou "PASSIVA [NOME]". A primeira linha é o nome da classe.
+    const ehCab = h && !/^[+-]\s*\d/.test(l) && (c.nome || secao) && (/^v\d+\s*[-–—:]/i.test(l) || /\]\s*:\s*$/.test(l) || /^passiva$/.test(nrm(h[1])));
+    if (ehCab) {
       if (/^passiva$/.test(nrm(h[1]))) { c.passiva = {n: tc(h[2].trim()), custo: '', d: ''}; atual = c.passiva; }
       else { atual = {n: tc(h[1].trim()), custo: h[2].trim(), d: ''}; c.habs.push(atual); }
       secao = 'hab'; continue;

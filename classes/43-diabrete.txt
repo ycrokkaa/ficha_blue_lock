@@ -1,0 +1,29 @@
+DIABRETE:
+CLASSE: 43
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Presença
++2 em Agilidade
+PERÍCIAS:
++3 em Drible
++3 em Passe
++3 em Domínio
++3 em Corrida
++3 em Roubo de Bola ou Carrinho
++3 em Malícia
++3 em Precisão
+====================
+v1- PASSIVA [DIABINHO]:
++3 em Passe
+Ganha acesso a uma nova perícia mental chamada *Malícia*
+Ação: Pode usar como um Percepção
+Reação: Pode usar em sua reação, se passar, seu oponente recebe -3, ou -5 se você critar
+v1- TRAVESSURA [10/13 FOL]:
++5 em Passe
+Pode usar Malícia no seu oponente, no lugar de Precisão
+Seu aliado recebe +3 na próxima ação ao receber seu passe
+v1- BRINCADEIRINHA [10 FOL]:
++5 em Malícia
++5 em Drible ou Roubo de Bola/Carrinho
+Você avança 7m após driblar ou roubar

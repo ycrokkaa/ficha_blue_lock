@@ -1,0 +1,25 @@
+BRUTAMONTE:
+CLASSE: 52
+ATRIBUTOS:
++3 em Físico
++2 em Agilidade
++2 em Velocidade
++2 em Presença
+PERÍCIAS:
++3 em Força
++3 em Investida
++3 em Salto
++3 em Interceptação ou Intimidação
++3 em Reflexos
++3 em Corrida
++3 em Posicionamento ou Equilíbrio
+====================
+v1- PASSIVA [ÍMPETO DE GUERRA]:
++3 em Investida
+Sempre que passar em um teste de Investida, recebe +3 na próxima ação
+v1- ÍMPETO DE FORÇA [10/11 FOL]:
++5 em Investida
+Se você passar, a segunda parte da sua passiva se torna +1d e +5
+v1- CORPO DE FERRO [03/10 FOL]:
++5 em Salto ou Corrida
++5 em Força ou Interceptação

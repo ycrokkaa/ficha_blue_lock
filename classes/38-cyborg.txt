@@ -1,0 +1,28 @@
+CYBORG:
+CLASSE: 38
+ATRIBUTOS:
++3 em Finalização
++2 em Físico
++2 em Técnica
++2 em Velocidade
+PERÍCIAS:
++3 em Finalização
++3 em Corrida
++3 em Força
++3 em Investida
++3 em Salto
++3 em Domínio
++3 em Precisão
+====================
+v1- PASSIVA [PERFECT PROTOTYPE]:
+Recebe a perícia *Finalização*
+Com a perícia Finalização, você pode chutar e cabecear
++3 em Finalização
+Recebe Ambidestria Natural própria
+v1- THE EGOIST [10/12 FOL]:
++5 em Finalização
+Pode chutar estando em até 5m da bola, ou chutar do pé de algum jogador, se estiver em até 20m da grande área adversária.
+v1- OVERDRIVE [10/12 FOL]:
++5 em Finalização ou perícias de Físico
+Finalização: Pode usar qualquer tipo menos Bicicleta
+Físico: Recebe +3 ou +1d no próximo teste caso passe

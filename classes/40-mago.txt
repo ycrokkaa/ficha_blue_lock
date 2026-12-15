@@ -1,0 +1,28 @@
+MAGO:
+CLASSE: 40
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Conhecimento
++2 em Agilidade
+PERÍCIAS:
++3 em Passe
++3 em Drible
++3 em Domínio
++3 em Roubo de Bola
++3 em Enganação
++3 em Corrida
++3 em Reflexos
+====================
+v1- PASSIVA [ILUSIONISTA]:
++3 em Enganação
+Pode usar Enganação no lugar de Precisão, e se passar recebe +3
+Seus passes dão +1d no próximo teste dos aliados
+v1- MAGIA PROIBIDA [10/12 FOL]:
++5 em Enganação
++5 em Passe
+Após o passe, seu aliado recebe +5 na próxima ação
+v1- TRUQUE ARCANO [10/12 FOL]:
++5 em Enganação
++5 em Drible
+Após driblar, recebe +5 em Passe

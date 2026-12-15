@@ -1,0 +1,28 @@
+VIGIA:
+CLASSE: 09
+ATRIBUTOS:
++3 em Conhecimento
++2 em Agilidade
++2 em Velocidade
++2 em Técnica
+PERÍCIAS:
++3 em Visão de Jogo
++3 em Corrida
++3 em Passe
++3 em Roubo de Bola
++3 em Reflexos
++3 em Interceptação
++3 em Posicionamento
+====================
+v1- PASSIVA [WATCH TOWER]:
++3 em Visão de jogo para anular Furtividade ou achar alguém furtivo
+Você pode rodar um teste de Visão de Jogo contra qualquer jogador que tentar ficar furtivo,  anulando a Furtividade dele
+Se você passar em um teste de Reflexos contra alguém, recebe +3 em Roubo de Bola ou +3 em Interceptação
+v1- RADAR [03/10 FOL]:
++5 em Visão de Jogo
+Se você achar algum oponente usando essa habilidade, ele não poderá ficar furtivo por 3 rodadas e recebe -3 nas suas 2 primeiras ações de movimento
+Pode usar Visão de Jogo como Interceptação ou Roubo de Bola
+v1- CLEAR [10/12 FOL]:
++5 em Corrida
++5 em Roubo de Bola
+Pode usar fora do turno para correr e dar o bote, porém no mínimo 1 turno após o seu

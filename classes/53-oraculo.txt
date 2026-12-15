@@ -1,0 +1,28 @@
+ORÁCULO:
+CLASSE: 53
+ATRIBUTOS:
++3 em Conhecimento
++2 em Físico
++2 em Técnica
++2 em Velocidade
+PERÍCIAS:
++3 em Visão de Jogo
++3 em Força
++3 em Corrida
++3 em Investida
++3 em Drible
++3 em Passe
++3 em Diplomacia, Precisão ou Posicionamento
+====================
+v1- PASSIVA [OLHO DO DESTINO]:
++3 em Visão de Jogo
+Pode usar Visão de Jogo no lugar de Reflexos e Investida [O +3 da passiva não se aplica nessas substituições]
+Pode usar Diplomacia no lugar de Intimidação
+v1- ADEQUAÇÃO [03/07/10]:
++5 em Diplomacia
+Aliados: Se passar, seu aliado recebe +5 na ação dita
+Oponentes: Se passar, seu oponente recebe -5 na ação dita
+Dura uma rodada, e pode gastar Fôlego para a habilidade durar mais uma rodada
+v1- SEGUNDO LUGAR [03/12 FOL]:
++5 em Visão de Jogo
+Pode usar Visão de Jogo no lugar de Precisão/Posicionamento ou no Oponente, se passar, pode substituir o próximo teste por Visão de Jogo, mantendo o +5

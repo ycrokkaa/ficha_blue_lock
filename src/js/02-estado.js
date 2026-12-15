@@ -14,7 +14,9 @@ function blank() {
     per: Object.fromEntries(ALLPER.map(p => [p.k, 0])),
     esp: {chute: '', cabeceio: '', passe: ''},
     classe: null,            // cópia da classe escolhida (assim a ficha não muda sozinha se a classe for editada)
-    togs: {passiva: true},   // somar os "+N em X" da passiva nos totais
+    togs: {passiva: true},
+    escolhas: {},            // bônus da classe com escolha: {p6: 'Equilíbrio'}
+    perX: {},                // base das perícias que vêm da classe (Malícia, Predação…)   // somar os "+N em X" da passiva nos totais
     posicaoTxt: '', especialidades: '',
     treinos: ['', '', '', '', '', ''],
     habs: [],
@@ -39,7 +41,7 @@ function migraClasse(c) {
 function migrate(f) {
   const b = blank();
   const o = Object.assign(b, f);
-  for (const k of ['folego', 'esp', 'togs']) o[k] = Object.assign(blank()[k], f[k] || {});
+  for (const k of ['folego', 'esp', 'togs', 'escolhas', 'perX']) o[k] = Object.assign(blank()[k], f[k] || {});
   o.atr = Object.fromEntries(ATRS.map(a => [a.k, Object.assign({base: 1, dado: '1d'}, (f.atr || {})[a.k] || {})]));
   o.per = Object.fromEntries(ALLPER.map(p => [p.k, num((f.per || {})[p.k])]));
   for (const k of ['treinos', 'habs', 'usos']) if (!Array.isArray(o[k])) o[k] = blank()[k];

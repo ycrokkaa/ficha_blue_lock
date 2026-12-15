@@ -1,0 +1,28 @@
+OPORTUNISTA:
+CLASSE: 34
+ATRIBUTOS:
++3 em Finalização
++2 em Técnica
++2 em Velocidade
++2 em Físico
+PERÍCIAS:
++3 em Chute
++3 em Passe
++3 em Drible
++3 em Corrida
++3 em Força
++3 em Investida
++3 em Precisão
+====================
+v1- PASSIVA [SEGUNDA CHANCE]:
+Se o goleiro ou um defensor der rebote de um chute dentro da grande área e você estiver em até 20m da grande área, você corre automaticamente até a bola e poderá finalizar, recebendo +5 em Chute
+Quando um jogador receber um passe seu, ele andará 5m após dominar
+v1- CHUTE CRIATIVO [10/13/16 FOL]:
++7 em Chute
+Pode chutar de até 10m de fora da grande área estando na sua área
+Pode gastar Fôlego para manter o bônus se ocorrer um rebote
+v1- SUPORTE PERIGOSO [10/12 FOL]:
+A sequência a seguir vale para você ou para seu aliado:
++5 em Passe [Você ou Ele]
++5 em Chute [Você ou Ele]
+Ao dominar, anda 5m [Você ou Ele]

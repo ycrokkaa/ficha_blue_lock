@@ -1,0 +1,27 @@
+DOCTOR:
+CLASSE: 48
+ATRIBUTOS:
++3 em Físico
++2 em Velocidade
++2 em Finalização
++2 em Conhecimento
+PERÍCIAS:
++3 em Chute
++3 em Salto
++3 em Força
++3 em Investida
++3 em Corrida
++3 em Visão de Jogo
++3 em Precisão
+====================
+v1- PASSIVA [CRAZY DOCTOR]:
++3 em Salto
+Se passar em um teste de Salto, recebe +3 na próxima ação seguida
+v1- REAÇÃO EM CADEIA [12 FOL]:
++5 em Salto
++7 em Chute
+Pode usar esse habilidade para passar também
+v1- ANÁLISE BIOLÓGICA [03/08 FOL]:
++5 em Visão de Jogo
+Se passar, você pode escolher o valor de uma perícia do seu oponente, e adicionar na sua ficha [Não soma]
+Se a perícia tiver bônus passivo, você adiciona também, a duração é até sair um gol [Essa habilidade só pode ser usada duas vezes por gol]

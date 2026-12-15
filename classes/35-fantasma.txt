@@ -1,0 +1,28 @@
+FANTASMA:
+CLASSE: 35
+ATRIBUTOS:
++3 em Velocidade
++2 em Agilidade
++2 em Técnica
++2 em Presença
+PERÍCIAS:
++3 em Furtividade
++3 em Percepção
++3 em Roubo de Bola
++3 em Passe
++3 em Corrida
++3 em Reflexos
++3 em Posicionamento
+====================
+v1- PASSIVA [FANTASMAGÓRICO]:
+Antes do jogo, pode escolher um aliado para sempre te ver Furtivo
+Oponentes tem -3 em testes de Visão de Jogo ou Percepção para te achar
+Ao sair da Furtividade para agir contra um oponente, recebe +5 ao invés de +3 contra ele, caso tenha sucesso no teste de Furtividade
+v1- ASSOMBRAR [10/12 FOL]:
++5 em Furtividade
++5 em Roubo de Bola [Ou Furtividade]
+Se você estiver Furtivo, pode rodar Reflexos ou Interceptação com Furtividade e Velocidade
+v1- DESVANECER [08/10 FOL]:
++5 em Furtividade
+Você pode ficar Furtivo mesmo com alguém te olhando
+Ao entrar no estado furtivo, seu limite de reação aumenta pra 10m, e recebe +3 na sua próxima ação

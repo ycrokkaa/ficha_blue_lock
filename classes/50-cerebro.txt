@@ -1,0 +1,27 @@
+CÉREBRO:
+CLASSE: 50
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Físico
++2 em Conhecimento
+PERÍCIAS:
++3 em Passe
++3 em Drible
++3 em Corrida
++3 em Força
++3 em Investida
++3 em Visão de Jogo
++3 em Precisão, Posicionamento ou Equilíbrio
+====================
+v1- PASSIVA [MENTE DO TIME]:
++1d em Conhecimento
+Uma vez por gol, você recebe +1d e +3 em Drible, e escolhe um aliado: Você recebe +1d e +3 em um teste de Passe pra ele, e ele recebe +3 em Chute
+v1- JOGADA CALCULADA [07/11 FOL]:
++5 em Passe ou Roubo de Bola
++5 em Visão de Jogo contra um oponente. Se você passar, ele recebe -3 contra seu Passe
+Seu aliado recebe +1d na próxima ação padrão ou de movimento
+v1- XEQUE-MATE [10/13 FOL]:
++5 em Drible
+Após driblar, você avança 7m para uma direção
+Roda um teste de Visão de Jogo contra seu oponente, se você passar, ele andará 7m para a direção oposta

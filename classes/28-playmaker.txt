@@ -1,0 +1,28 @@
+PLAYMAKER:
+CLASSE: 28
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Conhecimento
++2 em Agilidade
+PERÍCIAS:
++3 em Passe
++3 em Drible
++3 em Domínio
++3 em Corrida
++3 em Visão de Jogo
++3 em Reflexos
++3 em Precisão
+====================
+v1- PASSIVA [PAINEL DE CONTROLE]:
+Pode usar Visão de Jogo na reação como Enganação
+Você pode usar Passe para chutar [Pode usar um tipo de Passe como se fosse um tipo de Chute]
+Pode ter 2 tipos de Passe
+v1- RAINBOW FLICK [10/13 FOL]:
++5 em Visão de Jogo
++5 em Drible
+Se passar, recebe +5 em Passe
+Ao receber o passe, seu aliado recebe +3 na sua próxima ação ao
+v1- BEAUTIFUL DESTRUCTION [10/13 FOL]:
++7 em Passe
+Se gastar Fôlego, pode escolher entre: Sua área ser medida com Técnica, ou seu Passe dar +3 no chute do seu Aliado

@@ -1,0 +1,24 @@
+COMANDANTE:
+CLASSE: 44
+ATRIBUTOS:
++3 em Conhecimento
++2 em ???
++2 em ???
++2 em ???
+PERÍCIAS:
++3 em Visão de Jogo
++3 em ???
++3 em ???
++3 em ???
++3 em ???
++3 em ???
++3 em Precisão, Equilíbrio ou Posicionamento
+====================
+v1- PASSIVA [AUTORIDADE]:
+Antes da partida, escolha dois atributos diferentes para receber +1d cada, respeitando o limite máximo de dados
+Sempre que o jogo parar, você pode trocar os atributos que recebem esses bônus, redistribuindo os dados conforme sua estratégia
+v1- LEITURA TÁTICA [03/10 FOL]:
++5 em perícias de Conhecimento ou Presença
+Os efeitos recebem +3 ou -3
+v1- EXECUÇÃO [12 FOL]:
++7 em perícias de Finalização, Físico ou Técnica

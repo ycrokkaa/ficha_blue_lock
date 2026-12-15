@@ -1,0 +1,28 @@
+DOBERMANN:
+CLASSE: 31
+ATRIBUTOS:
++3 em Físico
++2 em Velocidade
++2 em Presença
++2 em Agilidade
+PERÍCIAS:
++3 em Força
++3 em Investida
++3 em Corrida
++3 em Intimidação
++3 em Salto
++3 em Reflexos
++3 em Posicionamento ou Equilíbrio
+====================
+v1- PASSIVA [CÃO DE GUARDA]:
++3 em Força
+Se estiver marcando alguém, recebe +1d para manter a Marcação
+Pode usar Interceptação com Força e Físico
+v1- SARRADA [10/13 FOL]:
++5 em Força
+Se passar, prende seu oponente por 1 rodada, fazendo ele perder suas ações
+Pode tentar manter por mais uma rodada mantendo o bônus, se gastar Fôlego
+v1- CACHORRÃO [10 FOL]:
++5 em Corrida
++5 em Investida ou Força
+Se passar, derruba seu oponente

@@ -1,0 +1,29 @@
+SATÉLITE:
+CLASSE: 22
+ATRIBUTOS:
++3 em Velocidade
++2 em Técnica
++2 em Agilidade
++2 em Físico
+PERÍCIAS:
++3 em Corrida
++3 em Furtividade
++3 em Passe
++3 em Drible
++3 em Domínio
++3 em Roubo de Bola
++3 em Precisão, Equilíbrio ou Posicionamento
+====================
+v1- PASSIVA [METEORITO]:
+Não recebe -5m de correr na diagonal
+Ao passar a bola recebe +3 no próximo teste de Corrida
+Antes de começar o jogo, e uma vez por gol, escolha um jogador, e você receberá +3 em Passes para ele
+v1- SINCRONIA LUNAR [10/12 FOL]:
+Escolha um jogador, e ambos recebem +1d e +3 em passes entre si
+Ambos recebem +3 para manter a bola
+Você pode gastar Fôlego para ambos andarem +7m após dominarem a bola e +3 em Chute/Cabeceio para quem for finalizar a jogada
+Os efeitos ficam até perderem a posse da bola
+v1- CAÇADOR LUNAR [07/10 FOL]:
++5 em Roubo de Bola
+Se alguém passar em até 5m de você, pode tentar roubar direto
+Se gastar Fôlego, recebe +5 em Drible ou Passe após roubar a bola

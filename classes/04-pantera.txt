@@ -1,0 +1,27 @@
+PANTERA:
+CLASSE: 04
+ATRIBUTOS:
++3 em Velocidade
++2 em Agilidade
++2 em Finalização
++2 em Técnica
+PERÍCIAS:
++3 em Corrida
++3 em Roubo de Bola
++3 em Drible
++3 em Chute
++3 em Passe
++3 em Domínio
++3 em Precisão
+====================
+v1- PASSIVA [RED PANTHER]:
++3 em Corrida
+Pode rodar Drible com o atributo de Velocidade
+Sempre que tirar 30+ ou critar em um teste de Corrida, recebe +3 no seu próximo teste
+v1- 44° ZONE [Custo: 11/X]
++5 em Corrida
+Adiciona 25% do valor do seu teste de Corrida em Chute [Arredondar para baixo]
+v1- RED LINE [10/12 FOL]:
++5 em Corrida
++5 em Drible ou Roubo de Bola
+Se passar, recebe +5 em Chute ou Passe

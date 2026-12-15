@@ -1,0 +1,27 @@
+GODSPEED:
+CLASSE: 42
+ATRIBUTOS:
++3 em Velocidade
++2 em Finalização
++2 em Técnica
++2 em Físico
+PERÍCIAS:
++3 em Corrida
++3 em Chute
++3 em Drible
++3 em Carrinho
++3 em Força
++3 em Domínio
++3 em Precisão
+====================
+v1- PASSIVA [VITESSE INCARNÉE]:
++3 em Corrida
+Uma vez por rodada, se alguém tentar te acompanhar e falhar, você anda metade do seu teste de Corrida
+v1- ÉCLAIR NOIR [10/12/X FOL]:
++7 em Chute
+Pode adicionar o número de dados da sua Velocidade no teste
+O custo de Folego aumenta de acordo com o bônus
+v1- AU REVOIR [10/12]
++5 em Corrida
++5 em Drible
+Se gastar Fôlego, recebe +5 em Chute ou +7m após driblar ou roubar a bola

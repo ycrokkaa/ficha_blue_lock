@@ -26,6 +26,7 @@ function flat() {
   const m = {};
   for (const a of ATRS) { m['a' + a.k] = sg(C.A[a.k].t); m['as' + a.k] = partsTxt(C.A[a.k].parts); }
   for (const p of ALLPER) { m['p' + p.k] = sg(C.P[p.k].t); m['ps' + p.k] = partsTxt(C.P[p.k].parts); }
+  for (const [k, x] of Object.entries(C.X || {})) { m['px' + k] = sg(x.t); m['pxs' + k] = partsTxt(x.parts); }
   m.folego = `${S.folego.atual === '' ? '—' : S.folego.atual} / ${S.folego.max === '' ? '—' : S.folego.max}`;
   return m;
 }

@@ -1,0 +1,26 @@
+DRAMATURGO:
+CLASSE: 41
+ATRIBUTOS:
++3 em Físico
++2 em Velocidade
++2 em Técnica
++2 em Finalização
+PERÍCIAS:
++3 em Chute
++3 em Passe
++3 em Drible
++3 em Corrida
++3 em Investida
++3 em Força
++3 em Precisão
+====================
+v1- PASSIVA [ATOR COADJUVANTE]:
+Pode usar Drible com o atributo de Físico
+Ao marcar um gol, recupera +3 de Fôlego
+v1- GRAN FINALE [11/13 FOL]:
++5 em Corrida ou Drible/Força
++7 em Chute
+Seus oponentes recebem -3 em Interceptação
+v1- CLÍMAX [07/10 FOL]:
++5 em Drible ou Passe
+Após driblar ou passar, recebe +1d e +3 em sua próxima ação

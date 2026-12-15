@@ -1,0 +1,28 @@
+PITBULL:
+CLASSE: 06
+ATRIBUTOS:
++3 em Físico
++2 em Agilidade
++2 em Técnica
++2 em Presença
+PERÍCIAS:
++3 em Força
++3 em Investida
++3 em Interceptação
++3 em Reflexo
++3 em Corrida
++3 em Intimidação
++3 em Posicionamento ou Equilíbrio
+====================
+v1- PASSIVA [PEG X PEG]:
+Pode correr com o atributo de Agilidade
+Uma vez por rodada pode rodar o teste de Reflexo ou Marcação de novo se falhar
+Sua primeira habilidade da partida custa metade do Fôlego
+v1- MODO SEXY [10 FOL]:
++7 em Investida ou Força
+Caso seu oponente queira usar uma habilidade contra seu teste, ele gasta +3 de Fôlego
+v1- TRASHTALK [FOL 03/10/12]:
++5 em Intimidação
+Seu intimidação aplica -6
+Pode usar na reação
+Se gastar +2 de Folego pode usar em mais uma pessoa ou fazer o efeito durar 1 rodada

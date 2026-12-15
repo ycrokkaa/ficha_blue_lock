@@ -1,0 +1,26 @@
+ESGUIO:
+CLASSE: 36
+ATRIBUTOS:
++3 em Agilidade
++2 em Presença
++2 em Velocidade
++2 em Técnica
+PERÍCIAS:
++3 em Domínio
++3 em Salto
++3 em Interceptação
++3 em Corrida
++3 em Roubo de Bola
++3 em Reflexos
++3 em Posicionamento ou Equilíbrio
+====================
+v1- PASSIVA [ALCANCE SOBRENATURAL]
++3 em Interceptação e +3 em Salto
+Recebe +1d nesses testes
+v1- AMPLITUDE MÁXIMA [10/12 FOL]:
++5 em Salto ou Reflexos
++5 em Interceptação
+Após interceptar, você pode escolher a direção que a bola irá
+v1- RAIO DE ALCANCE [07/10 FOL]:
++5 em Roubo de Bola, Interceptação ou Domínio
+Se passar recebe +1d e +3 na sua próxima ação

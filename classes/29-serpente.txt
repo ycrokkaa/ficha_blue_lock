@@ -1,0 +1,27 @@
+SERPENTE:
+CLASSE: 29
+ATRIBUTOS:
++3 em Agilidade
++2 em Conhecimento
++2 em Técnica
++2 em Velocidade
+PERÍCIAS:
++3 em Reflexos
++3 em Salto
++3 em Interceptação
++3 em Roubo de Bola
++3 em Corrida
++3 em Visão de Jogo
++3 em Posicionamento
+====================
+v1- PASSIVA [SNAKE FLASH]:
++3 em Reflexos e +3 em Interceptação
+Os valores da sua área defensiva se tornam +1d e +5 [Reflexos/Interceptação viram +5, não +8]
+v1- SNAKE [12/13 FOL]:
++7 em Reflexos ou Salto
++7 em Interceptação
+Pode usar Interceptação como Cabeceio se quiser
+v1- SEGURANÇA [10/12 FOL]:
++5 em Reflexos ou Salto
++5 em Roubo de Bola ou Interceptação
+Pode correr com Reflexos

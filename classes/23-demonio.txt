@@ -1,0 +1,28 @@
+DEMÔNIO:
+CLASSE: 23
+ATRIBUTOS:
++3 em Finalização
++2 em Físico
++2 em Velocidade
++2 em Presença
+PERÍCIAS:
++3 em Chute
++3 em Corrida
++3 em Salto
++3 em Intuição
++3 em Força
++3 em Intimidação
++3 em Precisão
+====================
+v1- PASSIVA [CÉLULAS DE GOL]:
+Sua área de finalização é a grande área inteira
+O Valor da sua área se torna +5
+Pode usar todos os tipos de chute
+v1- BIG BANG DRIVE [10/13 FOL]:
++5 em Salto
++5 em Chute
+Pode usar bicicleta se gastar Fôlego
+v1- DRAGON DRIVE [10/12 FOL]:
++5 em Corrida
++5 em Chute
+Expande sua área de gol em até 5m de fora da grande área

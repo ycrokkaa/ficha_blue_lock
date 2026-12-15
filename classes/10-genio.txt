@@ -1,0 +1,28 @@
+GÊNIO:
+CLASSE: 10
+ATRIBUTOS:
++3 em Técnica
++2 em Agilidade
++2 em Finalização
++2 em Velocidade
+PERÍCIAS:
++3 em Chute
++3 em Domínio
++3 em Salto
++3 em Passe
++3 em Reflexos
++3 em Corrida
++3 em Precisão
+====================
+v1- PASSIVA [TRAPPING]:
+Pode driblar com a perícia *Domínio*
+Após dominar recebe +3 na próxima ação física [Conta pro Drible]
+Após dominar, avança 5m para qualquer direção [Dominar]
+v1- FAKE VOLLEY [10 FOL]:
++5 em Salto
++5 em Chute
+Pode rodar um domínio para levantar a bola pra si mesmo e depois fazer um voleio
+v1- BLACK HOLE [07/10 FOL]:
++5 em Domínio
+Sua passiva vira +6
+Anda +10m para qualquer direção após dominar ou driblar

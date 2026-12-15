@@ -1,0 +1,17 @@
+CAVALEIRO [FUTURO]:
+CLASSE: 55
+ATRIBUTOS:
++3 em Técnica
++2 em Finalização
++2 em Velocidade
++2 em Conhecimento
+PERÍCIAS:
++3 em Drible
++3 em Corrida
++3 em Passe
++3 em Chute
++3 em Visão de Jogo
++3 em Enganação
++3 em Precisão ou Equilíbrio
+====================
+

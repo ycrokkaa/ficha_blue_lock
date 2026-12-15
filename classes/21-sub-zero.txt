@@ -1,0 +1,25 @@
+SUB-ZERO:
+CLASSE: 21
+ATRIBUTOS:
++3 em Técnica
++2 em Conhecimento
++2 em Agilidade
++2 em Velocidade
+PERÍCIAS:
++3 em Passe
++3 em Visão de Jogo
++3 em Drible
++3 em Domínio
++3 em Corrida
++3 em Carrinho
++3 em Precisão
+====================
+v1- PASSIVA [ICE THREAD]:
++3 em Passe
+Seus passes concedem +3 na próxima ação dos seus aliados, 30+: +4, Crítico +6
+v1- ICE BREAKER [10/12 FOL]:
++5 em Passe ou Drible
+Se gastar Fôlego, sua passiva se torna +5, +6 e +8. Ou após driblar, recebe +1d e +3 na próxima ação
+v1- FROST CALL [10 FOL]:
+Se seu aliado aceitar seguir sua call, você e ele recebem +3 em duas perícias escolhidas por você
+Se qualquer parte da call for quebrada, os efeitos terminam

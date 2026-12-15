@@ -1,0 +1,27 @@
+CONTROLADOR:
+CLASSE: 13
+ATRIBUTOS:
++3 em Conhecimento
++2 em Finalização
++2 em Técnica
++2 em Velocidade
+PERÍCIAS:
++3 em Chute
++3 em Drible
++3 em Passe
++3 em Enganação
++3 em Visão de Jogo
++3 em Corrida
++3 em Precisão
+====================
+v1- PASSIVA [MARÉ SILENCIOSA]:
+Caso passe em um teste de Enganação contra alguém, pode rodar seu próximo teste com o atributo de conhecimento e com a perícia Enganação
+Sua passiva não funciona em testes de recuperar a bola ou para correr
+v1- MARÉ DEVASTADORA [10/14 FOL]:
++5 em Enganação [Mental]
++5 em Enganação [Chute]
+Se passar no Enganação, recebe +6 e sua área passa a ser medida com Conhecimento, deve gastar +4 de Fôlego [Apenas para essa habilidade]
+v1- FLUXO DA CORRENTEZA [03/11 FOL]:
++5 em Enganação [Mental]
++5 em Enganação [Física]
+Essa habilidade também pode ser usada para recuperar a bola

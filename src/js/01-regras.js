@@ -31,9 +31,17 @@ const sg = n => (n >= 0 ? '+' : '') + n;
 const num = v => (v === '' || v == null || isNaN(+v)) ? 0 : +v;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 // nome escrito → atributo ou perícia(s). "Salto" devolve as duas perícias de Salto.
-function alvoDe(nome) {
-  const n = norm(nome);
-  const a = ATRS.find(x => norm(x.n) === n); if (a) return {tipo: 'atr', ks: [a.k], n: a.n};
-  const ps = ALLPER.filter(x => norm(x.n) === n); if (ps.length) return {tipo: 'per', ks: ps.map(p => p.k), n: ps[0].n};
-  return null;
+// pref 'per' procura primeiro nas perícias (bônus da lista PERÍCIAS da classe). Aceita plural ("Reflexos").
+function alvoDe(nome, pref) {
+  const acha = n => {
+    const a = ATRS.find(x => norm(x.n) === n), ps = ALLPER.filter(x => norm(x.n) === n);
+    const ra = a && {tipo: 'atr', ks: [a.k], n: a.n}, rp = ps.length && {tipo: 'per', ks: ps.map(p => p.k), n: ps[0].n};
+    return (pref === 'per' ? (rp || ra) : (ra || rp)) || null;
+  };
+  const n = norm(nome).replace(/[.!]+$/, '');
+  return acha(n) || (n.endsWith('s') ? acha(n.slice(0, -1)) : null);
 }
+// "Precisão, Equilíbrio ou Posicionamento" → ['Precisão', 'Equilíbrio', 'Posicionamento'] (escolha do jogador).
+const opcoesDe = alvo => String(alvo || '').split(/\s*,\s*(?:ou\s+)?|\s+ou\s+/i).map(x => x.trim()).filter(Boolean);
+const pendente = alvo => /^\?+$/.test(String(alvo || '').trim());
+const slugPer = n => norm(n).replace(/[^a-z0-9]/g, '');

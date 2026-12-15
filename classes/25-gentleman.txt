@@ -1,0 +1,27 @@
+GENTLEMAN:
+CLASSE: 25
+ATRIBUTOS:
++3 em Físico
++2 em Técnica
++2 em Velocidade
++2 em Presença
+PERÍCIAS:
++3 em Chute
++3 em Força
++3 em Investida
++3 em Corrida
++3 em Intimidação
++3 em Percepção
++3 em Precisão
+====================
+v1- PASSIVA [PERFECT SHAPE]:
++1d em Físico
+Pode chutar com o atributo de Físico [Sua área é medida com Físico]
+v1- ROYAL IMPACT [07/X FOL]:
++5 em Chute
+Pode adicionar o número de dados dos seu Físico no teste
+O custo de Folego aumenta de acordo com o bônus
+v1- ARMORED BODY [07/X FOL]:
++5 em Força ou Investida
+Pode adicionar o número de dados dos seu Físico no teste
+O custo de Folego aumenta de acordo com o bônus

@@ -1,0 +1,28 @@
+IMPERADOR:
+CLASSE: 39
+ATRIBUTOS:
++3 em Finalização
++2 em Velocidade
++2 em Presença
++2 em Físico
+PERÍCIAS:
++3 em Chute
++3 em Salto
++3 em Força
++3 em Corrida
++3 em Investida
++3 em Percepção
++3 em Precisão
+====================
+v1- PASSIVA [DIVINE IMPACT]:
+Seus oponentes recebem -3 em Reflexos contra seus chutes
+Pode chutar rápido, sem precisar dominar, se o valor do passe for 13+
+v1- KAISER IMPACT [10/13 FOL]:
++5 em Chute
+Sua passiva se torna -5 em Reflexos
+Seus oponentes recebem -3 em Interceptação, se gastar fôlego
+v1- EMPEROR'S EYES [03/10 FOL]:
++5 em Percepção
+Se passar em Percepção, seu oponente recebe -3
++3 na próxima ação
+Pode ser usada na sua reação ou no Goleiro e pode usar Precisão junto

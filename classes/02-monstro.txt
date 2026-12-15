@@ -1,0 +1,30 @@
+MONSTRO:
+CLASSE: 02
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Finalização
++2 em Presença
+PERÍCIAS:
++3 em Drible
++3 em Domínio
++3 em Passe
++3 em Corrida
++3 em Intuição
++3 em Chute
++3 em Precisão ou Equilíbrio
+====================
+v1- PASSIVA [MONSTRO]:
+Antes do teste de Drible, roda 1d6.
+1 e 6: Roda o teste de novo com +3
+2 e 4: Roda o teste de novo com +1d
+3 e 5: Roda o teste de novo com -3
+v1- 1, 2, 3 AND KABOOM! [07/10/13 FOL]:
++5 no primeiro Drible, +6 no segundo, +7 no terceiro
+Após qualquer drible da sequência, converte o bônus em Chute
+Intervalo de no máximo 1 rodada entre os dribles [Até seu turno]
+Pode escolher qual fase usar
+v1- MY MONSTER [07/10 FOL]
++5 em Drible
+Escolhe qual parte da passiva quer
+Se você passar, recebe +5 em Chute ou Passe

@@ -1,0 +1,27 @@
+RATO
+CLASSE: 07
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Físico
++2 em Presença
+PERÍCIAS:
++3 em Drible
++3 em Corrida
++3 em Carrinho
++3 em Furtividade
++3 em Passe
++3 em Enganação
++3 em Precisão, Equilíbrio ou Posicionamento
+====================
+v1- PASSIVA [RATARIA]:
+Pode rodar Enganação com Técnica
+Sempre que realizar um teste de Furtividade contra outro jogador, ele só pode responder utilizando Intuição
+v1- CAVAR FALTA [08/12 FOL]:
++5 em Drible ou Carrinho
+Se quiser pode tentar cavar uma falta após o teste
++5 em Enganação
+v1- JOGO SUJO [10 FOL]:
++5 em Furtividade ou Corrida
++5 em Carrinho
+Se vencer o teste de Carrinho, o alvo fica Marcado, sendo tratado como se tivesse sofrido uma falta

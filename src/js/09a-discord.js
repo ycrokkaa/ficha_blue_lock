@@ -3,7 +3,7 @@
 // Formato do canal: "🏆 GLADIADOR:" · "> CLASSE: 56" · "> ATRIBUTOS:" / "> PERÍCIAS:" com "> +3 em X"
 // e, no tópico, "v1- PASSIVA [NOME]:" e "v1- NOME DA HABILIDADE [10/12 FOL]:" seguidos das linhas do efeito.
 function parseDiscord(texto) {
-  const tc = s => { const peq = ['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o', 'no', 'na']; return String(s).toLowerCase().split(/\s+/).map((w, i) => (i && peq.includes(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' '); };
+  const tc = s => { const peq = ['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o', 'no', 'na']; return String(s).toLowerCase().split(/\s+/).map((w, i) => (i && peq.includes(w)) ? w : w.replace(/^([^\p{L}]*)(\p{L})/u, (_, a, b) => a + b.toUpperCase())).join(' '); };
   const nrm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const c = {nome: '', numero: '', emoji: '', atr: [], per: [], passiva: {n: '', custo: '', d: ''}, habs: [], texto: String(texto || '')};
   const avisos = [];
@@ -12,7 +12,9 @@ function parseDiscord(texto) {
     const l = raw.replace(/^\s*>\s?/, '').replace(/[*_`~|]/g, '').trim();
     if (!l || /^[=\-—_]{5,}$/.test(l)) { atual = null; continue; }
     const h = l.match(/^(?:v\d+\s*[-–—:]\s*)?(.+?)\s*\[([^\]]*)\]\s*:?$/i);
-    if (h && !/^[+-]\s*\d/.test(l)) {
+    // Cabeçalho de habilidade: "v1- NOME [10 FOL]", "NOME [10 FOL]:" ou "PASSIVA [NOME]". A primeira linha é o nome da classe.
+    const ehCab = h && !/^[+-]\s*\d/.test(l) && (c.nome || secao) && (/^v\d+\s*[-–—:]/i.test(l) || /\]\s*:\s*$/.test(l) || /^passiva$/.test(nrm(h[1])));
+    if (ehCab) {
       if (/^passiva$/.test(nrm(h[1]))) { c.passiva = {n: tc(h[2].trim()), custo: '', d: ''}; atual = c.passiva; }
       else { atual = {n: tc(h[1].trim()), custo: h[2].trim(), d: ''}; c.habs.push(atual); }
       secao = 'hab'; continue;

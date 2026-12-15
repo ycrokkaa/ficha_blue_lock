@@ -1,0 +1,28 @@
+PREDADOR:
+CLASSE: 49
+ATRIBUTOS:
++3 em Finalização
++2 em Físico
++2 em Velocidade
++2 em Presença
+PERÍCIAS:
++3 em Chute
++3 em Salto
++3 em Força
++3 em Predação
++3 em Intuição
++3 em Corrida
++3 em Precisão ou Equilíbrio
+====================
+v1- PASSIVA [CAÇADOR LETAL]:
+Você recebe uma nova perícia chamada *Predação*
+Essa perícia funciona da seguinte maneira: Você usa contra um alvo no seu turno, se passar, recebe +1d e +3 contra ele, se critar +5, se o oponente passar contra, ele  recebe +3 ou +5, sem o +1d]
+Se usar no goleiro, a passiva de torna +6, sem +1d, mesmo sem critar
+v1- FARO DE GOL [10/12 FOL]:
++5 em Chute
++5 em Salto
++5 em Predação
+v1- EU TÔ AQUI! [10 FOL]:
++5 em Predação
++5 em Força ou Investida
+Pode usar Investida para defender um Chute ou Passe

@@ -18,16 +18,17 @@ function gastaFolego(n, nome) {
 }
 function blocoClasse(c, opts = {}) {
   if (!c) return '';
-  const chips = L => L.length ? `<div class="chips">${L.map(b => `<span class="chip ${alvoDe(b.alvo) ? '' : 'bad'}"><b>${sg(num(b.v))}</b> ${esc(b.alvo)}</span>`).join('')}</div>` : '<span class="note">—</span>';
+  const ok = (b, pref) => pendente(b.alvo) || opcoesDe(b.alvo).every(o => alvoDe(o, pref) || pref === 'per');
+  const chips = (L, pref) => L.length ? `<div class="chips">${L.map(b => `<span class="chip ${ok(b, pref) ? '' : 'bad'} ${pendente(b.alvo) ? 'pend' : ''}"><b>${sg(num(b.v))}</b> ${pendente(b.alvo) ? 'a definir' : esc(b.alvo)}</span>`).join('')}</div>` : '<span class="note">—</span>';
   const usar = h => opts.usar && !S._vazia ? custos(h.custo).map(n => `<button class="sm usar" data-act="usar" data-c="${n}" data-n="${esc(h.n || 'habilidade')}" title="Gasta ${n} de Fôlego">Usar −${n}</button>`).join('') : '';
   const hab = (h, pas) => (h.n || h.d) ? `<article class="hab ${pas ? 'pas' : ''}"><header>${pas ? '<span class="tag">PASSIVA</span>' : ''}<b>${esc(h.n || 'Sem nome')}</b>${h.custo ? `<span class="custo">${esc(h.custo)}</span>` : ''}${pas ? '' : usar(h)}</header><p>${txt(h.d)}</p></article>` : '';
   const qtd = c.habs.filter(h => h.n || h.d).length;
   return `<div class="cls">
     <div class="clsh">${c.imagem ? `<img src="${esc(c.imagem)}" alt="">` : `<span class="clsemo">${esc(c.emoji || '🏆')}</span>`}
       <div><h3>${esc(c.nome)}${c.numero ? ` <small>classe ${esc(c.numero)}</small>` : ''}</h3>
-      <div class="bon"><div><span class="note">Atributos</span>${chips(c.atr)}</div><div><span class="note">Perícias</span>${chips(c.per)}</div></div></div></div>
+      <div class="bon"><div><span class="note">Atributos</span>${chips(c.atr, 'atr')}</div><div><span class="note">Perícias</span>${chips(c.per, 'per')}</div></div></div></div>
     ${hab(c.passiva, true)}${c.habs.map(h => hab(h)).join('')}
-    ${!opts.semAviso && qtd < 4 ? `<p class="note">${qtd} de 4 habilidades cadastradas.</p>` : ''}</div>`;
+    ${!opts.semAviso && qtd < 2 ? `<p class="note">${qtd ? 'Só 1 habilidade cadastrada' : 'Nenhuma habilidade cadastrada'} (as classes do Discord têm a passiva e 2 habilidades na v1).</p>` : ''}</div>`;
 }
 function vHabs() {
   const habs = S.habs.map((h, i) => `<details class="hab own" ${h.aberta ? 'open' : ''}>

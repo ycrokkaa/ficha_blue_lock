@@ -1,0 +1,27 @@
+ARANHA:
+CLASSE: 32
+ATRIBUTOS:
++3 em Agilidade
++2 em Técnica
++2 em Velocidade
++2 em Presença
+PERÍCIAS:
++3 em Roubo de Bola
++3 em Corrida
++3 em Reflexos
++3 em Passe
++3 em Interceptação
++3 em Salto
++3 em Posicionamento
+====================
+v1- PASSIVA [TARÂNTULA]:
+Anula o primeiro teste crítico contra você
+Sempre que alguém critar contra você, ou você critar contra, essa pessoa recebe -2 em qualquer teste físico contra você, ao chegar em -5, ela também recebe -1d [Limite -1d e -5. Reseta quando o debuff estiver em até -4 e sair um gol]
+v1- PRESO NA TEIA [10/13 FOL]:
++5 em Roubo de Bola
+Se você não passar no teste, o oponente recebe -5 na próxima ação padrão ou de movimento
+Pode gastar Fôlego para esse efeito durar 1 rodada, ou a pessoa andar 10m a menos
+v1- ENVENENAR [10/12 FOL]:
++5 em Reflexos ou Salto
++5 em Roubo de Bola ou Interceptação
+Se você passar ou não, seu oponente recebe um Stack da sua passiva

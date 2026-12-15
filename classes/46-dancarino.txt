@@ -1,0 +1,27 @@
+DANÇARINO:
+CLASSE: 46
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Finalização
++2 em Presença
+PERÍCIAS:
++3 em Drible
++3 em Passe
++3 em Domínio
++3 em Corrida
++3 em Intuição
++3 em Chute
++3 em Precisão ou Equilíbrio
+====================
+v1- PASSIVA [GINGA]:
++3 em Drible
+Enquanto estiver com a bola, não pode ser Flanqueado
+Se critar em um teste de Drible, seu oponente deve rodar Equilíbrio DT 15+
+v1- SAMBA [10/12 FOL]:
++5 em Drible
+Se estiver outro Oponente em até 20m, você pode avançar e driblar ele mantendo o bônus
+Se passar, os dois oponentes devem passar em um teste de Equilíbrio DT 18+
+v1- BORBOLETA [10/13 FOL]:
++5 em Drible ou Chute
+Pode chutar com Drible e Técnica [Sua área é medida com Técnica e pode rodar Intuição no Goleiro no lugar de Precisão]

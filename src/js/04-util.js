@@ -44,7 +44,8 @@ function comprimeImg(file, max) {
   });
 }
 // "10/12 FOL" → [10, 12]; "10" → [10]. Cada número vira um botão de gastar (o site não decide qual vale).
-const custos = t => [...new Set((String(t || '').match(/\d+/g) || []).map(Number))].slice(0, 3);
+// "10/12 FOL" → [10, 12]. "X+2" (custo que depende do oponente) não vira botão: use o campo Gastar.
+const custos = t => [...new Set([...String(t || '').matchAll(/(?:^|[^+\d])(\d+)/g)].map(m => +m[1]).filter(n => n > 0))].slice(0, 4);
 function bar(a, b) { const p = b ? Math.max(0, Math.min(100, a / b * 100)) : 0; return `<div class="bar"><i style="width:${p}%"></i></div>`; }
 const tempo = t => { const s = Math.round((Date.now() - t) / 1000); return s < 60 ? 'agora' : s < 3600 ? Math.floor(s / 60) + ' min' : new Date(t).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'}); };
 async function copia(t, okMsg) {

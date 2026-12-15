@@ -1,0 +1,29 @@
+DUELISTA:
+CLASSE: 19
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Finalização
++2 em Presença
+PERÍCIAS:
++3 em Chute
++3 em Intuição
++3 em Corrida
++3 em Passe
++3 em Domínio
++3 em Drible
++3 em Equilíbrio ou Precisão
+====================
+v1- PASSIVA [STREET 1V1]:
+Avança 7m após um drible
+Se houver apenas um adversário a até 20m de você (sem outro adversário dentro desse raio), recebe +1d e +3 em Drible.
+v1- GYRO SHOT [10/12 FOL]:
+Recebe +7 em Chute
+Pode gastar fôlego para rodar 1d6
+2 e 4: Todos recebem -3 em Interceptação e Reflexo/Salto
+3 e 5: +1d em Precisão e +1 dado em Finalização
+1 e 6: Pode rodar o teste novamente
+v1- STREET STEPS [10/12 FOL]:
++5 em Drible
+Anula os efeitos de flanqueamento, e de testes mentais contra você
+Dura por uma rodada, e pode gastar Fôlego para durar por mais uma

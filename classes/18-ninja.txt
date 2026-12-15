@@ -1,0 +1,25 @@
+NINJA:
+CLASSE: 18
+ATRIBUTOS:
++3 em Velocidade
++2 em Finalização
++2 em Técnica
++2 em Conhecimento
+PERÍCIAS:
++3 em Corrida
++3 em Furtividade
++3 em Passe
++3 em Chute
++3 em Drible
++3 em Enganação
++3 em Precisão
+====================
+v1- PASSIVA [FOLHA SECA]:
+Pode realizar testes de Furtividade mesmo que os adversários estejam olhando diretamente pra você [Se estiver em até 10m de um oponente, essa parte não ativa]
+Ao sair do estado furtivo, recebe +3 em Chute, Passe ou Drible [O Bônus deve ser utilizado em até 1 rodada]
+v1- SHINOBI SHOT [07/12 FOL]:
++5 em Furtividade
+Ao sair do Furtividade, você recebe +1d e +7 em Chute
+v1- KAGE STEP [10 FOL]:
+Se estiver em Furtividade, você pode andar 10m pra qualquer direção
+Ao sair do Furtividade, seu aliado recebe +5 em Passe, e você recebe +5 na próxima ação

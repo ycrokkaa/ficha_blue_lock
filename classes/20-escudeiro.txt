@@ -1,0 +1,24 @@
+ESCUDEIRO:
+CLASSE: 20
+ATRIBUTOS:
++3 em Técnica
++2 em Agilidade
++2 em Velocidade
++2 em Conhecimento
+PERÍCIAS:
++3 em Passe
++3 em Drible
++3 em Diplomacia
++3 em Corrida
++3 em Roubo de Bola
++3 em Reflexos
++3 em Equilíbrio, Precisão ou Posicionamento
+====================
+v1- PASSIVA [AMBIDESTRO]:
+Recebe uma ambidestria natural própria
+Escolhe um aliado e ambos recebem +1d e +3 em Passes entre si [Pode mudar a cada gol]
+v1- LEFT RIGHT [07/13 FOL]:
++5 em Roubo de Bola ou Drible
+Caso consiga roubar ou driblar, recebe +5 em Passe e seu Aliado recebe +5 na próxima ação
+v1- ALIANÇA  [12 FOL]:
+Você e até 2 aliados recebem +5 em uma ação de movimento ou uma ação padrão para recuperar a bola [Limite 2 Rodadas sem usar os testes]

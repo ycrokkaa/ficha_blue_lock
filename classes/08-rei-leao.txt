@@ -1,0 +1,26 @@
+REI LEÃO:
+CLASSE: 08
+ATRIBUTOS:
++3 em Finalização
++2 em Físico
++2 em Velocidade
++2 em Presença
+PERÍCIAS:
++3 em Chute
++3 em Força
++3 em Percepção
++3 em Investida
++3 em Intimidação
++3 em Corrida
++3 em Precisão
+====================
+v1- PASSIVA [DEVORAR]:
+Não é afetado por testes de Intimidação e pode usar Força contra carrinho
+Uma vez por rodada, ao vencer uma disputa, recebe +1d4 na próxima ação [Não acumula]
+v1- KING'S SHOT [10/12 FOL]:
++7 em Chute
+Pode chutar estando na sua área de Finalização em até 20m da grande área [Apenas rente a área da meia lua e em +15m da grande área não pode usar precisão]
+v1- KING HUNTER [07/10 FOL]:
++5 em Força ou Investida
+Se conseguir manter a bola, pode avançar no próximo oponente mantendo o bônus se ele estiver em até 15m
+Você usa Força como se fosse um Drible

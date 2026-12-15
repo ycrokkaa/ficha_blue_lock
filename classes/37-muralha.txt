@@ -1,0 +1,26 @@
+MURALHA:
+CLASSE: 37
+ATRIBUTOS:
++3 em Agilidade
++2 em Técnica
++2 em Presença
++2 em Conhecimento
+PERÍCIAS:
++3 em Reflexos
++3 em Salto
++3 em Interceptação
++3 em Diplomacia ou Visão de Jogo
++3 em Intimidação ou Intuição
++3 em Passe
++3 em Posicionamento
+====================
+v1- PASSIVA [DEFESA]:
+Se passar no teste de Reflexos/Salto recebe +3 em Interceptação, se critar, +5
+v1- IRON WALL [10/13 FOL]:
++7 em Reflexos/Salto
++7 em Interceptação
+Caso gaste +3 de Fôlego, recebe +2 em Reflexos/Salto e +2 em Interceptação
+v1- DASH [10 FOL]:
++5 em Reflexos
++5 em Interceptação
+Pode usar reflexos para correr até a bola e defender

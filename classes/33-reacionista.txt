@@ -1,0 +1,28 @@
+REACIONISTA:
+CLASSE: 33
+ATRIBUTOS:
++3 em Agilidade
++2 em Velocidade
++2 em Técnica
++2 em Conhecimento
+PERÍCIAS:
++3 em Passe
++3 em Roubo de Bola
++3 em Drible
++3 em Corrida
++3 em Reflexos
++3 em Interceptação
++3 em Posicionamento
+====================
+v1- PASSIVA [MARCAÇÃO PREDATÓRIA]:
++3 em Reflexos
+Uma vez por gol, você escolhe um Oponente para marcar com sua passiva
+Você recebe +1d em testes de Reflexos e Salto e +3 em Salto, e pode rodar Reflexos duas vezes contra ele
+v1- DUELO PESSOAL [10/12 FOL]:
++5 em Reflexos ou Corrida
++5 em Roubo de Bola
+Se gastar Fôlego, pode tentar roubar a bola duas vezes [Mantém os bônus, no Reflexos ou no Roubo de Bola]
+v1- CHUMBO TROCADO [10/12 FOL]:
++5 em Drible
+Pode rodar o teste de Drible duas vezes [Mantém os Bônus]
+Se passar, recebe +5 em Passe

@@ -1,0 +1,28 @@
+JUSTICEIRO:
+CLASSE: 03
+ATRIBUTOS:
++3 em Físico
++2 em Finalização
++2 em Velocidade
++2 em Agilidade
+PERÍCIAS:
++3 em Chute
++3 em Força
++3 em Investida
++3 em Salto
++3 em Cabeceio
++3 em Corrida
++3 em Precisão
+====================
+v1- PASSIVA [CANHÃO HUMANO]:
++3 em Força
+Não pode ser desequilibrado
+Pode chutar estando na sua área de Finalização em até 20m da grande área, tendo de um limite de até onde pode chutar
+Em +15m de fora da área não pode usar Precisão
+v1- CANNON SHOT [10/13 FOL]:
++7 em Chute
+O limite de Precisão a distância aumenta pra 20m
+Se gastar Fôlego, adicione +5m de longa distância e seus oponentes não podem rodar posicionamento
+v1- BALA DE CANHÃO [07/10 FOL]:
++5 em Força ou Investida
+Após passar, recebe +5 em Chute ou Corrida se gastar +3 de Fôlego

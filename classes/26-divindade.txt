@@ -1,0 +1,27 @@
+DIVINDADE:
+CLASSE: 26
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Conhecimento
++2 em Agilidade
+PERÍCIAS:
++3 em Drible
++3 em Passe
++3 em Chute
++3 em Domínio
++3 em Corrida
++3 em Enganação
++3 em Precisão
+====================
+v1- PASSIVA [CELESTIAL]:
+Pode usar Chute com o atributo de Técnica [Sua área é medida com Técnica]
+Recebe +5 em Pênaltis, Faltas e Escanteios, e não recebe penalidades
+v1- ARTE DIVINA [07/12/15 FOL]:
++5 em Chute
+Pode usar sua passiva no chute
+Pode manter os bônus da habilidade se a bola for espalmada, ocorrer um Tiro Livre ou Escanteio após o Chute
+v1- BENÇÃO DIVINA [10 FOL]:
++5 em Enganação
++5 em Drible ou Passe
+Seu aliado não precisa saltar/dominar a bola se o passe for 10+

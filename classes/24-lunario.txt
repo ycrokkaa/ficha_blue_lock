@@ -1,0 +1,27 @@
+LUNÁRIO:
+CLASSE: 24
+ATRIBUTOS:
++3 em Técnica
++2 em Conhecimento
++2 em Velocidade
++2 em Finalização
+PERÍCIAS:
++3 em Visão de Jogo
++3 em Drible
++3 em Passe
++3 em Chute
++3 em Corrida
++3 em Carrinho
++3 em Precisão ou Equilíbrio
+====================
+v1- PASSIVA [MIRAGEM LUNAR]:
+Seus oponentes tem -3 em Visão de Jogo ou Percepção  contra você
+Você pode rodar testes de Drible e Técnica no Lugar de Enganação contra seu oponente, antes de Driblar
+Apenas uma vez por rodada, após passar em um teste de Drible, você recebe +3 em Corrida
+v1- ECLIPSE [10/12 FOL]:
++7 em Chute
+Você converte todo o debuff vindo de qualquer jogador em bônus no Chute
+v1- RAIO DE LUZ [10/12 FOL]:
++5 em Drible [Enganação]
++5 em Drible
+Após driblar, você anda 10m para qualquer direção [O oponente pode rodar Reflexos contra o Drible para acompanhar esses 10m]

@@ -1,0 +1,26 @@
+HERMES:
+CLASSE: 54
+ATRIBUTOS:
++3 em Físico
++2 em Finalização
++2 em Técnica
++2 em Presença
+PERÍCIAS:
++3 em Chute
++3 em Força
++3 em Investida
++3 em Passe
++3 em Intimidação
++3 em Corrida
++3 em Precisão
+====================
+v1- PASSIVA [METEORO]:
+Você pode usar Corrida com o atributo Físico
+Se você vencer um teste físico contra alguém, recebe +1d em seu próximo teste
+v1- CANHÃO DIVINO [10/12 FOL]:
++5 em Corrida
++5 em Chute
+Se gastar fôlego, todos recebem -3 em Interceptação
+v1- PASSOS DE HERMES  [10 FOL]:
++5 em Corrida
++5 em Força, Investida ou Passe

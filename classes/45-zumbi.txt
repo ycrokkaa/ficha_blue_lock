@@ -1,0 +1,25 @@
+ZUMBI:
+CLASSE: 45
+ATRIBUTOS:
++3 em Agilidade
++2 em Velocidade
++2 em Físico
++2 em Técnica
+PERÍCIAS:
++3 em Interceptação
++3 em Roubo de Bola
++3 em Reflexos
++3 em Salto
++3 em Corrida
++3 em Drible
++3 em Posicionamento ou Equilíbrio
+====================
+v1- PASSIVA [MORTO-VIVO]:
+Testes que envolvam ações mentais não funcionam contra você
+Pode usar Drible com o atributo de Agilidade
+v1- ACE EATER [13 FOL]:
++5 em um teste físico contra seu oponente
+Se você estiver em até 5m da bola, ou do seu oponente, pode reduzir o valor do bônus dele pela metade [Apenas o valor do bônus dele total com 1 habilidade, se ele usar 2 a segunda não é reduzida]
+v1- BANQUETE [10 FOL]:
++5 em qualquer teste físico contra seu oponente
+Se usar para driblar, e passar no teste, seu oponente cairá no chão

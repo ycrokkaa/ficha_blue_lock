@@ -1,0 +1,27 @@
+SOMBRIO:
+CLASSE: 16
+ATRIBUTOS:
++3 em Técnica
++2 em Velocidade
++2 em Finalização
++2 em Presença
+PERÍCIAS:
++3 em Drible
++3 em Passe
++3 em Corrida
++3 em Domínio
++3 em Carrinho
++3 em Chute
++3 em Equilíbrio ou Precisão
+====================
+v1- PASSIVA [JUSTIÇA]:
+Ao passar em um teste de Drible, você recebe +1 em Drible, podendo acumular até +5, esse bônus fica até você perder a bola
+3 Stacks [+3]: Recebe +1d em Técnica e Finalização e não é afetado por debuffs causados por oponentes
+v1- CONCESSÃO [10/12 FOL]:
++5 em Passe
+Oponentes tem -3 em Interceptação
++3 na próxima ação do seu aliado
+v1- SENTENÇA [07/10/12 FOL]:
++5 em Drible ou Chute
+Se gastar Fôlego, pode converter o valor acumulado da passiva em bônus para a próxima ação [Aumenta o valor de folego por Stack]
+[Se você usar a segunda parte, perde os stacks]
