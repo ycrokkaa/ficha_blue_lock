@@ -14,7 +14,7 @@ function vFicha() {
       <th scope="row"><span class="emo" aria-hidden="true">${a.e}</span>${a.n}</th>
       <td><input type="number" data-p="atr.${a.k}.base" value="${esc(S.atr[a.k].base)}" aria-label="${a.n}: bônus base"></td>
       <td class="tot">${cv('a' + a.k, sg(C.A[a.k].t))}</td>
-      <td><input data-p="atr.${a.k}.dado" value="${esc(S.atr[a.k].dado)}" aria-label="${a.n}: dado" class="dado"></td>
+      <td><input data-p="atr.${a.k}.dado" value="${esc(S.atr[a.k].dado)}" placeholder="${C.A[a.k].auto}" title="Vazio = automático (1 dado a cada 4 pontos). Escreva para trocar, ex.: 3d por uma passiva." aria-label="${a.n}: dado (vazio = ${C.A[a.k].auto})" class="dado" data-k="ad${a.k}" data-ph></td>
       <td class="src"><small data-k="as${a.k}">${esc(partsTxt(C.A[a.k].parts))}</small></td></tr>`).join('');
   const pers = ATRS.map(a => `<div class="pgrp"><h3><span aria-hidden="true">${a.e}</span> ${a.n}</h3>
       ${PERS[a.k].map(p => `<div class="per"><span>${p.n}</span>
@@ -42,8 +42,8 @@ function vFicha() {
     </div></div>
   </section>
   <section class="p c4"><h2>Informações</h2>
-    <div class="row"><label>Despertar${inp('despertar', 'number')}</label><label>Nível de Ego${inp('nivelEgo')}</label></div>
-    <div class="row"><label>🔥 Ego · dado${inp('egoDado', 'text', 'placeholder="1d"')}</label><label>🔥 Ego · bônus${inp('egoBonus', 'number')}</label></div>
+    <div class="row"><label>Despertar${inp('despertar', 'number')}</label><label>Nível de Ego${sel('nivelEgo', EGOS, 'data-r')}</label></div>
+    <div class="row"><label>🔥 Ego · rolagem${inp('egoDado', 'text', `placeholder="${EGO_ROLL[S.nivelEgo] || 'pela tabela'}"`)}</label><label>🔥 Ego · bônus extra${inp('egoBonus', 'number')}</label></div>
     <div class="row"><label>Nível de Ambição${inp('nivelAmbicao')}</label><label>Posição${inp('posicao', 'text', 'placeholder="ex.: Atacante"')}</label></div>
     <div class="fol"><span>🫁 Fôlego</span>
       <button class="sm ghost" data-act="fol" data-d="-1" aria-label="Fôlego −1">−</button>
@@ -51,9 +51,9 @@ function vFicha() {
       <input type="number" data-p="folego.max" value="${esc(S.folego.max)}" aria-label="Fôlego máximo">
       <button class="sm ghost" data-act="fol" data-d="1" aria-label="Fôlego +1">+</button>
       <button class="sm ghost" data-act="folCheio">Encher</button></div>
-    ${S.folego.max !== '' ? bar(num(S.folego.atual), num(S.folego.max)) : ''}<p class="note">Gaste Fôlego pelos botões “Usar” na aba Habilidades.</p>
+    ${S.folego.max !== '' ? bar(num(S.folego.atual), num(S.folego.max)) : ''}<p class="note">Fôlego inicial: role 1d20, mínimo 12. Gaste pelos botões “Usar” na aba Habilidades.</p>${exaustao(num(S.folego.atual)) && S.folego.atual !== '' ? `<p class="warn">${exaustao(num(S.folego.atual))}</p>` : ''}
   </section>
-  <section class="p c12"><h2>Atributos <small>base + classe = total</small></h2>
+  <section class="p c12"><h2>Atributos <small>base + classe = total · 1 dado a cada 4 pontos</small></h2>
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>

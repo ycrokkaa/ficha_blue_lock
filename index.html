@@ -299,6 +299,20 @@ const ALLPER = Object.entries(PERS).flatMap(([a, L]) => L.map(p => ({...p, a})))
 const PERN = Object.fromEntries(ALLPER.map(p => [p.k, p.n]));
 const PERNOMES = [...new Set(ALLPER.map(p => p.n))];
 const PERNA = [['', '—'], ['E', 'E · esquerda'], ['D', 'D · direita'], ['A', 'A · ambidestro']];
+// Regra do Discord (sistema › Atributos e Perícias): 1–3 pontos = 1 dado, 4–7 = 2, 8–11 = 3, 12–15 = 4…
+const dadosDe = t => Math.max(1, Math.floor(num(t) / 4) + 1) + 'd';
+// Regra do Discord (sistema › Personagem): tabela de Ego.
+const EGOS = [['', '—'], ['Extremo', '💥 Extremo · 3#d20+3'], ['Alto', '⚡ Alto · 2#d20+3'], ['Médio', '⚖️ Médio · 1d20+3'], ['Baixo', '🌑 Baixo · 1d20']];
+const EGO_ROLL = {Extremo: '3#d20+3', Alto: '2#d20+3', 'Médio': '1d20+3', Baixo: '1d20'};
+// Regra do Discord (sistema › Fôlego): abaixo de zero o jogador fica exausto e pode se lesionar.
+function exaustao(f) {
+  if (f > 0) return '';
+  if (f >= -2) return '🟢 Exausto: −1d e −5 em todos os testes. Fique um turno parado para voltar a 1.';
+  if (f >= -5) return '🟡 Rode 1d100, DT 20+. Passou: cai 2 rodadas e volta a 1. Falhou: lesão leve.';
+  if (f >= -8) return '🟠 Rode 1d100, DT 50+. Passou: cai 3 rodadas e volta a 1. Falhou: lesão média.';
+  if (f >= -12) return '🔴 Rode 1d100, DT 80+. Passou: cai 4 rodadas e volta a 1. Falhou: lesão forte.';
+  return '⚫ Fratura grave.';
+}
 const sg = n => (n >= 0 ? '+' : '') + n;
 const num = v => (v === '' || v == null || isNaN(+v)) ? 0 : +v;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -327,9 +341,9 @@ function blank() {
   return {
     id: uid(), v: 1, updated: Date.now(), nome: 'Novo jogador', jogador: '', campId: '', imagem: '',
     idade: '', altura: '', perna: '',
-    despertar: 0, nivelEgo: '', egoDado: '1d', egoBonus: 0, nivelAmbicao: '', posicao: '',
+    despertar: 0, nivelEgo: '', egoDado: '', egoBonus: 0, nivelAmbicao: '', posicao: '',
     folego: {max: '', atual: ''},
-    atr: Object.fromEntries(ATRS.map(a => [a.k, {base: 1, dado: '1d'}])),
+    atr: Object.fromEntries(ATRS.map(a => [a.k, {base: 1, dado: ''}])),   // dado vazio = automático pelos pontos
     per: Object.fromEntries(ALLPER.map(p => [p.k, 0])),
     esp: {chute: '', cabeceio: '', passe: ''},
     classe: null,            // cópia da classe escolhida (assim a ficha não muda sozinha se a classe for editada)
@@ -361,7 +375,8 @@ function migrate(f) {
   const b = blank();
   const o = Object.assign(b, f);
   for (const k of ['folego', 'esp', 'togs', 'escolhas', 'perX']) o[k] = Object.assign(blank()[k], f[k] || {});
-  o.atr = Object.fromEntries(ATRS.map(a => [a.k, Object.assign({base: 1, dado: '1d'}, (f.atr || {})[a.k] || {})]));
+  o.atr = Object.fromEntries(ATRS.map(a => [a.k, Object.assign({base: 1, dado: ''}, (f.atr || {})[a.k] || {})]));
+  for (const a of ATRS) if (o.atr[a.k].dado === '1d') o.atr[a.k].dado = '';  // fichas antigas: '1d' era só o padrão
   o.per = Object.fromEntries(ALLPER.map(p => [p.k, num((f.per || {})[p.k])]));
   for (const k of ['treinos', 'habs', 'usos']) if (!Array.isArray(o[k])) o[k] = blank()[k];
   while (o.treinos.length < 6) o.treinos.push('');
@@ -418,6 +433,7 @@ function calc(s) {
     if (s.togs.passiva) for (const b of bonusDoTexto(c.passiva.d)) soma(b, 'passiva ' + (c.passiva.n || ''), 'pas');
   }
   for (const o of [...Object.values(A), ...Object.values(P), ...Object.values(X)]) o.t = o.parts.reduce((x, y) => x + y.v, 0);
+  for (const a of ATRS) { A[a.k].auto = dadosDe(A[a.k].t); A[a.k].dado = String(s.atr[a.k].dado || '').trim() || A[a.k].auto; }
   return {A, P, X, avisos};
 }
 function calcOf(f) { try { const s = migrate(f); return {s, c: calc(s)}; } catch (e) { console.warn(e); return null; } }
@@ -624,12 +640,13 @@ function flat() {
   for (const a of ATRS) { m['a' + a.k] = sg(C.A[a.k].t); m['as' + a.k] = partsTxt(C.A[a.k].parts); }
   for (const p of ALLPER) { m['p' + p.k] = sg(C.P[p.k].t); m['ps' + p.k] = partsTxt(C.P[p.k].parts); }
   for (const [k, x] of Object.entries(C.X || {})) { m['px' + k] = sg(x.t); m['pxs' + k] = partsTxt(x.parts); }
+  for (const a of ATRS) m['ad' + a.k] = C.A[a.k].auto;
   m.folego = `${S.folego.atual === '' ? '—' : S.folego.atual} / ${S.folego.max === '' ? '—' : S.folego.max}`;
   return m;
 }
 function upd() {
   C = calc(S); const m = flat();
-  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; if (k in m) el.textContent = m[k]; });
+  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; if (!(k in m)) return; if (el.dataset.ph !== undefined) el.placeholder = m[k]; else el.textContent = m[k]; });
 }
 /* ================= ABA FICHA ================= */
 function avisosHtml() { return C.avisos.length ? `<section class="p c12 avisos">${[...new Set(C.avisos)].map(a => `<p class="warn">${esc(a)}</p>`).join('')}</section>` : ''; }
@@ -647,7 +664,7 @@ function vFicha() {
       <th scope="row"><span class="emo" aria-hidden="true">${a.e}</span>${a.n}</th>
       <td><input type="number" data-p="atr.${a.k}.base" value="${esc(S.atr[a.k].base)}" aria-label="${a.n}: bônus base"></td>
       <td class="tot">${cv('a' + a.k, sg(C.A[a.k].t))}</td>
-      <td><input data-p="atr.${a.k}.dado" value="${esc(S.atr[a.k].dado)}" aria-label="${a.n}: dado" class="dado"></td>
+      <td><input data-p="atr.${a.k}.dado" value="${esc(S.atr[a.k].dado)}" placeholder="${C.A[a.k].auto}" title="Vazio = automático (1 dado a cada 4 pontos). Escreva para trocar, ex.: 3d por uma passiva." aria-label="${a.n}: dado (vazio = ${C.A[a.k].auto})" class="dado" data-k="ad${a.k}" data-ph></td>
       <td class="src"><small data-k="as${a.k}">${esc(partsTxt(C.A[a.k].parts))}</small></td></tr>`).join('');
   const pers = ATRS.map(a => `<div class="pgrp"><h3><span aria-hidden="true">${a.e}</span> ${a.n}</h3>
       ${PERS[a.k].map(p => `<div class="per"><span>${p.n}</span>
@@ -675,8 +692,8 @@ function vFicha() {
     </div></div>
   </section>
   <section class="p c4"><h2>Informações</h2>
-    <div class="row"><label>Despertar${inp('despertar', 'number')}</label><label>Nível de Ego${inp('nivelEgo')}</label></div>
-    <div class="row"><label>🔥 Ego · dado${inp('egoDado', 'text', 'placeholder="1d"')}</label><label>🔥 Ego · bônus${inp('egoBonus', 'number')}</label></div>
+    <div class="row"><label>Despertar${inp('despertar', 'number')}</label><label>Nível de Ego${sel('nivelEgo', EGOS, 'data-r')}</label></div>
+    <div class="row"><label>🔥 Ego · rolagem${inp('egoDado', 'text', `placeholder="${EGO_ROLL[S.nivelEgo] || 'pela tabela'}"`)}</label><label>🔥 Ego · bônus extra${inp('egoBonus', 'number')}</label></div>
     <div class="row"><label>Nível de Ambição${inp('nivelAmbicao')}</label><label>Posição${inp('posicao', 'text', 'placeholder="ex.: Atacante"')}</label></div>
     <div class="fol"><span>🫁 Fôlego</span>
       <button class="sm ghost" data-act="fol" data-d="-1" aria-label="Fôlego −1">−</button>
@@ -684,9 +701,9 @@ function vFicha() {
       <input type="number" data-p="folego.max" value="${esc(S.folego.max)}" aria-label="Fôlego máximo">
       <button class="sm ghost" data-act="fol" data-d="1" aria-label="Fôlego +1">+</button>
       <button class="sm ghost" data-act="folCheio">Encher</button></div>
-    ${S.folego.max !== '' ? bar(num(S.folego.atual), num(S.folego.max)) : ''}<p class="note">Gaste Fôlego pelos botões “Usar” na aba Habilidades.</p>
+    ${S.folego.max !== '' ? bar(num(S.folego.atual), num(S.folego.max)) : ''}<p class="note">Fôlego inicial: role 1d20, mínimo 12. Gaste pelos botões “Usar” na aba Habilidades.</p>${exaustao(num(S.folego.atual)) && S.folego.atual !== '' ? `<p class="warn">${exaustao(num(S.folego.atual))}</p>` : ''}
   </section>
-  <section class="p c12"><h2>Atributos <small>base + classe = total</small></h2>
+  <section class="p c12"><h2>Atributos <small>base + classe = total · 1 dado a cada 4 pontos</small></h2>
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>
@@ -704,16 +721,17 @@ function folegoBox() {
   return `<section class="p c12 folbox"><div class="fol"><span>🫁 Fôlego <b class="folnum">${cv('folego', '')}</b></span>
     <button class="sm ghost" data-act="fol" data-d="-1" aria-label="Fôlego −1">−1</button><button class="sm ghost" data-act="fol" data-d="1" aria-label="Fôlego +1">+1</button>
     <label class="folq">Gastar/recuperar<input type="number" id="folQ" value="1" min="1"></label><button class="sm ghost" data-act="folGasta">Gastar</button><button class="sm ghost" data-act="folRecupera">Recuperar</button>
-    <button class="sm ghost" data-act="folCheio">Encher</button></div>
+    <button class="sm ghost" data-act="folGol" title="Regra: após sair um gol, +5 de Fôlego">Gol +5</button><button class="sm ghost" data-act="folCheio" title="Regra: no intervalo recupera todo o Fôlego">Intervalo (encher)</button></div>
+    ${S.folego.atual !== '' && exaustao(a) ? `<p class="warn">${exaustao(a)}</p>` : ''}
     ${S.folego.max === '' ? '<p class="note">Preencha o Fôlego máximo na aba Ficha para os botões “Usar” funcionarem.</p>' : bar(a, m)}
     ${S.usos.length ? `<p class="note usos">Últimas: ${S.usos.slice(0, 5).map(u => `${esc(u.n)} <b>−${u.c}</b> <small>(${tempo(u.t)})</small>`).join(' · ')}</p>` : ''}</section>`;
 }
 function gastaFolego(n, nome) {
   if (S.folego.max === '' && S.folego.atual === '') { toast('Preencha o Fôlego (atual e máximo) na aba Ficha primeiro.'); return false; }
-  const at = num(S.folego.atual);
-  if (n > at) { toast(`Fôlego insuficiente para ${nome}: precisa de ${n}, você tem ${at}.`); return false; }
-  S.folego.atual = at - n; S.usos.unshift({n: nome, c: n, t: Date.now()}); S.usos = S.usos.slice(0, 8);
-  toast(`−${n} Fôlego: ${nome}. Restam ${S.folego.atual}.`); return true;
+  // Pode ficar negativo: a regra pune com exaustão e lesão, não proíbe.
+  const at = num(S.folego.atual), fica = at - n;
+  S.folego.atual = fica; S.usos.unshift({n: nome, c: n, t: Date.now()}); S.usos = S.usos.slice(0, 8);
+  toast(fica > 0 ? `−${n} Fôlego: ${nome}. Restam ${fica}.` : `−${n} Fôlego: ${nome}. Fôlego em ${fica}. ${exaustao(fica)}`); return true;
 }
 function blocoClasse(c, opts = {}) {
   if (!c) return '';
@@ -1027,8 +1045,9 @@ function campGrid() {
     return `<article class="pj"><div class="pjh">${s.imagem ? `<img src="${esc(s.imagem)}" alt="">` : ''}<div><b>${esc(s.nome || 'Sem nome')}</b>
       <small class="note">${esc([s.classe && s.classe.nome, s.posicao, s.jogador && 'jogador: ' + s.jogador].filter(Boolean).join(' · '))}${minha ? ' · ficha sua' : ''}</small></div></div>
       <div class="pjv"><span>🫁 Fôlego</span><b>${esc(s.folego.atual === '' ? '—' : s.folego.atual)} / ${esc(s.folego.max === '' ? '—' : s.folego.max)}</b></div>${s.folego.max !== '' ? bar(num(s.folego.atual), num(s.folego.max)) : ''}
+      ${s.folego.atual !== '' && exaustao(num(s.folego.atual)) ? `<p class="warn">${exaustao(num(s.folego.atual))}</p>` : ''}
       ${s.usos.length ? `<p class="note usos">${s.usos.slice(0, 3).map(u => `${esc(u.n)} <b>−${u.c}</b> <small>${tempo(u.t)}</small>`).join('<br>')}</p>` : ''}
-      <div class="pjv"><span>🔥 Ego</span><b>${esc(s.egoDado)} ${sg(num(s.egoBonus))}</b><span>Despertar</span><b>${sg(num(s.despertar))}</b></div>
+      <div class="pjv"><span>🔥 Ego</span><b>${esc(s.egoDado || EGO_ROLL[s.nivelEgo] || '—')}${num(s.egoBonus) ? ' ' + sg(num(s.egoBonus)) : ''}</b><span>Despertar</span><b>${sg(num(s.despertar))}</b></div>
       <div class="pja">${ATRS.map(a => `<span title="${a.n}">${a.e}<b>${sg(c.A[a.k].t)}</b><small>${esc(c.A[a.k].dado)}</small></span>`).join('')}</div>
       <details><summary>Perícias</summary><div class="pjp">${ALLPER.map(p => `<span>${p.n}${p.k === 'saltoAgi' ? ' (Agi)' : p.k === 'saltoFis' ? ' (Fís)' : ''} <b>${sg(c.P[p.k].t)}</b></span>`).join('')}</div></details>
       <button class="sm ghost" data-act="campTirar" data-dono="${esc(f._dono || '')}" data-id="${esc(f.id)}" data-n="${esc(s.nome || 'Sem nome')}">Tirar da campanha</button></article>`; }).join('');
@@ -1173,10 +1192,11 @@ main.addEventListener('click', async e => {
     clUsar() { usarClasse(b.dataset.k); toast('Classe ' + S.classe.nome + ' na ficha aberta (' + (S.nome || 'sem nome') + ').'); },
     atualizaClasse() { usarClasse(S.classe.ref); toast('Classe atualizada.'); },
     rmImg() { if (b.dataset.k === 'ficha') S.imagem = ''; },
-    fol() { const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.max(0, Math.min(mx, num(S.folego.atual) + num(b.dataset.d))); },
+    fol() { const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.min(mx, num(S.folego.atual) + num(b.dataset.d)); },
     usar() { if (!gastaFolego(num(b.dataset.c), b.dataset.n)) return 'skip'; },
     folGasta() { const n = Math.abs(num(($('#folQ') || {}).value)); if (n && !gastaFolego(n, 'gasto manual')) return 'skip'; },
     folRecupera() { const n = Math.abs(num(($('#folQ') || {}).value)); const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.min(mx, num(S.folego.atual) + n); toast(`+${n} Fôlego.`); },
+    folGol() { const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.min(mx, num(S.folego.atual) + 5); toast('Gol: +5 Fôlego.'); },
     folCheio() { S.folego.atual = S.folego.max === '' ? S.folego.atual : num(S.folego.max); },
     addHab() { S.habs.forEach(h => h.aberta = false); S.habs.push({id: uid(), n: '', custo: '10', d: '', bonus: '', aberta: true}); },
     rmHab() { armDel(b, 'Toque de novo', () => { S.habs.splice(i, 1); queueSave(); keepScroll(render); }); return 'skip'; }
@@ -1199,7 +1219,7 @@ async function campAct(a, b) {
   else if (a === 'campNpcAdd') ESC.lista.push({n: 'Adversário ' + (ESC.lista.length + 1), fol: '', max: '', o: ''});
   else if (a === 'campNpcDel') ESC.lista.splice(+b.dataset.i, 1);
   else if (a === 'campNpcCheio') { const x = ESC.lista[+b.dataset.i]; x.fol = x.max; }
-  else if (a === 'campNpcFol') { const x = ESC.lista[+b.dataset.i], n = num(b.dataset.c); if (num(x.fol) < n) { toast((x.n || 'Adversário') + ' não tem Fôlego suficiente.'); return; } x.fol = num(x.fol) - n; }
+  else if (a === 'campNpcFol') { const x = ESC.lista[+b.dataset.i], n = num(b.dataset.c); x.fol = num(x.fol) - n; if (x.fol <= 0) toast(`${x.n || 'Adversário'} em ${x.fol} de Fôlego. ${exaustao(x.fol)}`); }
   else if (a === 'campPoeMinha') { const v = ($('#campPoeMinha') || {}).value; if (v) await campPoeMinha(v); return; }
   else if (a === 'campTirar') { armDel(b, 'Toque de novo para tirar', () => campTirar(b.dataset.dono, b.dataset.id, b.dataset.n)); return; }
   else if (a === 'campSair') { const id = b.dataset.id; const all = loadLocal(); const f = all.fichas && all.fichas[id]; if (!f) return; f.campId = ''; f.updated = Date.now(); if (S.id === id) S = migrate(f); saveLocal(all); if (RB) await RB.save(f).catch(() => {}); }
@@ -1236,9 +1256,9 @@ function fichaTexto(s) {
   const c = calc(s), L = '==============================================================================', o = [];
   o.push('👤 PERSONAGEM', `> Nome: ${s.nome}`, `> Idade: ${s.idade}`, `> Altura: ${s.altura}`, `> Perna Dominante: ${s.perna}`);
   if (s.classe) o.push(`> Classe: ${s.classe.nome}${s.classe.numero ? ' (' + s.classe.numero + ')' : ''}`);
-  o.push('', '📚 INFORMAÇÕES', `> Despertar: [ ${sg(num(s.despertar))} ]`, `> Nível de Ego: ${s.nivelEgo}`, `> 🔥 Ego: [+${String(s.egoDado || '').replace(/^\+/, '')} ] - [${sg(num(s.egoBonus))} ]`,
+  o.push('', '📚 INFORMAÇÕES', `> Despertar: [ ${sg(num(s.despertar))} ]`, `> Nível de Ego: ${s.nivelEgo}`, `> 🔥 Ego: [ ${s.egoDado || EGO_ROLL[s.nivelEgo] || ''} ] - [${sg(num(s.egoBonus))} ]`,
     `> Nível de Ambição: ${s.nivelAmbicao}`, `> Posição: ${s.posicao}`, `> 🫁 Fôlego: ${s.folego.atual}${s.folego.max !== '' ? '/' + s.folego.max : ''}`, L, '', '**📊 ATRIBUTOS**');
-  for (const a of ATRS) o.push(`> ${a.e} ${a.n}: [${sg(c.A[a.k].t)} ]//[ ${s.atr[a.k].dado} ]`);
+  for (const a of ATRS) o.push(`> ${a.e} ${a.n}: [${sg(c.A[a.k].t)} ]//[ ${c.A[a.k].dado} ]`);
   o.push(L);
   for (const a of ATRS) {
     o.push(`${a.e} ${a.n.toUpperCase()}`);

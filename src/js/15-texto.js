@@ -3,9 +3,9 @@ function fichaTexto(s) {
   const c = calc(s), L = '==============================================================================', o = [];
   o.push('👤 PERSONAGEM', `> Nome: ${s.nome}`, `> Idade: ${s.idade}`, `> Altura: ${s.altura}`, `> Perna Dominante: ${s.perna}`);
   if (s.classe) o.push(`> Classe: ${s.classe.nome}${s.classe.numero ? ' (' + s.classe.numero + ')' : ''}`);
-  o.push('', '📚 INFORMAÇÕES', `> Despertar: [ ${sg(num(s.despertar))} ]`, `> Nível de Ego: ${s.nivelEgo}`, `> 🔥 Ego: [+${String(s.egoDado || '').replace(/^\+/, '')} ] - [${sg(num(s.egoBonus))} ]`,
+  o.push('', '📚 INFORMAÇÕES', `> Despertar: [ ${sg(num(s.despertar))} ]`, `> Nível de Ego: ${s.nivelEgo}`, `> 🔥 Ego: [ ${s.egoDado || EGO_ROLL[s.nivelEgo] || ''} ] - [${sg(num(s.egoBonus))} ]`,
     `> Nível de Ambição: ${s.nivelAmbicao}`, `> Posição: ${s.posicao}`, `> 🫁 Fôlego: ${s.folego.atual}${s.folego.max !== '' ? '/' + s.folego.max : ''}`, L, '', '**📊 ATRIBUTOS**');
-  for (const a of ATRS) o.push(`> ${a.e} ${a.n}: [${sg(c.A[a.k].t)} ]//[ ${s.atr[a.k].dado} ]`);
+  for (const a of ATRS) o.push(`> ${a.e} ${a.n}: [${sg(c.A[a.k].t)} ]//[ ${c.A[a.k].dado} ]`);
   o.push(L);
   for (const a of ATRS) {
     o.push(`${a.e} ${a.n.toUpperCase()}`);

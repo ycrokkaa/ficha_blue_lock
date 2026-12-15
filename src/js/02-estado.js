@@ -8,9 +8,9 @@ function blank() {
   return {
     id: uid(), v: 1, updated: Date.now(), nome: 'Novo jogador', jogador: '', campId: '', imagem: '',
     idade: '', altura: '', perna: '',
-    despertar: 0, nivelEgo: '', egoDado: '1d', egoBonus: 0, nivelAmbicao: '', posicao: '',
+    despertar: 0, nivelEgo: '', egoDado: '', egoBonus: 0, nivelAmbicao: '', posicao: '',
     folego: {max: '', atual: ''},
-    atr: Object.fromEntries(ATRS.map(a => [a.k, {base: 1, dado: '1d'}])),
+    atr: Object.fromEntries(ATRS.map(a => [a.k, {base: 1, dado: ''}])),   // dado vazio = automático pelos pontos
     per: Object.fromEntries(ALLPER.map(p => [p.k, 0])),
     esp: {chute: '', cabeceio: '', passe: ''},
     classe: null,            // cópia da classe escolhida (assim a ficha não muda sozinha se a classe for editada)
@@ -42,7 +42,8 @@ function migrate(f) {
   const b = blank();
   const o = Object.assign(b, f);
   for (const k of ['folego', 'esp', 'togs', 'escolhas', 'perX']) o[k] = Object.assign(blank()[k], f[k] || {});
-  o.atr = Object.fromEntries(ATRS.map(a => [a.k, Object.assign({base: 1, dado: '1d'}, (f.atr || {})[a.k] || {})]));
+  o.atr = Object.fromEntries(ATRS.map(a => [a.k, Object.assign({base: 1, dado: ''}, (f.atr || {})[a.k] || {})]));
+  for (const a of ATRS) if (o.atr[a.k].dado === '1d') o.atr[a.k].dado = '';  // fichas antigas: '1d' era só o padrão
   o.per = Object.fromEntries(ALLPER.map(p => [p.k, num((f.per || {})[p.k])]));
   for (const k of ['treinos', 'habs', 'usos']) if (!Array.isArray(o[k])) o[k] = blank()[k];
   while (o.treinos.length < 6) o.treinos.push('');

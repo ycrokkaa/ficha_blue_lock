@@ -27,6 +27,20 @@ const ALLPER = Object.entries(PERS).flatMap(([a, L]) => L.map(p => ({...p, a})))
 const PERN = Object.fromEntries(ALLPER.map(p => [p.k, p.n]));
 const PERNOMES = [...new Set(ALLPER.map(p => p.n))];
 const PERNA = [['', '—'], ['E', 'E · esquerda'], ['D', 'D · direita'], ['A', 'A · ambidestro']];
+// Regra do Discord (sistema › Atributos e Perícias): 1–3 pontos = 1 dado, 4–7 = 2, 8–11 = 3, 12–15 = 4…
+const dadosDe = t => Math.max(1, Math.floor(num(t) / 4) + 1) + 'd';
+// Regra do Discord (sistema › Personagem): tabela de Ego.
+const EGOS = [['', '—'], ['Extremo', '💥 Extremo · 3#d20+3'], ['Alto', '⚡ Alto · 2#d20+3'], ['Médio', '⚖️ Médio · 1d20+3'], ['Baixo', '🌑 Baixo · 1d20']];
+const EGO_ROLL = {Extremo: '3#d20+3', Alto: '2#d20+3', 'Médio': '1d20+3', Baixo: '1d20'};
+// Regra do Discord (sistema › Fôlego): abaixo de zero o jogador fica exausto e pode se lesionar.
+function exaustao(f) {
+  if (f > 0) return '';
+  if (f >= -2) return '🟢 Exausto: −1d e −5 em todos os testes. Fique um turno parado para voltar a 1.';
+  if (f >= -5) return '🟡 Rode 1d100, DT 20+. Passou: cai 2 rodadas e volta a 1. Falhou: lesão leve.';
+  if (f >= -8) return '🟠 Rode 1d100, DT 50+. Passou: cai 3 rodadas e volta a 1. Falhou: lesão média.';
+  if (f >= -12) return '🔴 Rode 1d100, DT 80+. Passou: cai 4 rodadas e volta a 1. Falhou: lesão forte.';
+  return '⚫ Fratura grave.';
+}
 const sg = n => (n >= 0 ? '+' : '') + n;
 const num = v => (v === '' || v == null || isNaN(+v)) ? 0 : +v;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();

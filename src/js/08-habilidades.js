@@ -5,16 +5,17 @@ function folegoBox() {
   return `<section class="p c12 folbox"><div class="fol"><span>🫁 Fôlego <b class="folnum">${cv('folego', '')}</b></span>
     <button class="sm ghost" data-act="fol" data-d="-1" aria-label="Fôlego −1">−1</button><button class="sm ghost" data-act="fol" data-d="1" aria-label="Fôlego +1">+1</button>
     <label class="folq">Gastar/recuperar<input type="number" id="folQ" value="1" min="1"></label><button class="sm ghost" data-act="folGasta">Gastar</button><button class="sm ghost" data-act="folRecupera">Recuperar</button>
-    <button class="sm ghost" data-act="folCheio">Encher</button></div>
+    <button class="sm ghost" data-act="folGol" title="Regra: após sair um gol, +5 de Fôlego">Gol +5</button><button class="sm ghost" data-act="folCheio" title="Regra: no intervalo recupera todo o Fôlego">Intervalo (encher)</button></div>
+    ${S.folego.atual !== '' && exaustao(a) ? `<p class="warn">${exaustao(a)}</p>` : ''}
     ${S.folego.max === '' ? '<p class="note">Preencha o Fôlego máximo na aba Ficha para os botões “Usar” funcionarem.</p>' : bar(a, m)}
     ${S.usos.length ? `<p class="note usos">Últimas: ${S.usos.slice(0, 5).map(u => `${esc(u.n)} <b>−${u.c}</b> <small>(${tempo(u.t)})</small>`).join(' · ')}</p>` : ''}</section>`;
 }
 function gastaFolego(n, nome) {
   if (S.folego.max === '' && S.folego.atual === '') { toast('Preencha o Fôlego (atual e máximo) na aba Ficha primeiro.'); return false; }
-  const at = num(S.folego.atual);
-  if (n > at) { toast(`Fôlego insuficiente para ${nome}: precisa de ${n}, você tem ${at}.`); return false; }
-  S.folego.atual = at - n; S.usos.unshift({n: nome, c: n, t: Date.now()}); S.usos = S.usos.slice(0, 8);
-  toast(`−${n} Fôlego: ${nome}. Restam ${S.folego.atual}.`); return true;
+  // Pode ficar negativo: a regra pune com exaustão e lesão, não proíbe.
+  const at = num(S.folego.atual), fica = at - n;
+  S.folego.atual = fica; S.usos.unshift({n: nome, c: n, t: Date.now()}); S.usos = S.usos.slice(0, 8);
+  toast(fica > 0 ? `−${n} Fôlego: ${nome}. Restam ${fica}.` : `−${n} Fôlego: ${nome}. Fôlego em ${fica}. ${exaustao(fica)}`); return true;
 }
 function blocoClasse(c, opts = {}) {
   if (!c) return '';

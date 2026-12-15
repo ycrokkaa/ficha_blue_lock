@@ -27,10 +27,11 @@ function flat() {
   for (const a of ATRS) { m['a' + a.k] = sg(C.A[a.k].t); m['as' + a.k] = partsTxt(C.A[a.k].parts); }
   for (const p of ALLPER) { m['p' + p.k] = sg(C.P[p.k].t); m['ps' + p.k] = partsTxt(C.P[p.k].parts); }
   for (const [k, x] of Object.entries(C.X || {})) { m['px' + k] = sg(x.t); m['pxs' + k] = partsTxt(x.parts); }
+  for (const a of ATRS) m['ad' + a.k] = C.A[a.k].auto;
   m.folego = `${S.folego.atual === '' ? '—' : S.folego.atual} / ${S.folego.max === '' ? '—' : S.folego.max}`;
   return m;
 }
 function upd() {
   C = calc(S); const m = flat();
-  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; if (k in m) el.textContent = m[k]; });
+  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; if (!(k in m)) return; if (el.dataset.ph !== undefined) el.placeholder = m[k]; else el.textContent = m[k]; });
 }

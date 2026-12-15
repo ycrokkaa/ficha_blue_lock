@@ -48,6 +48,7 @@ function calc(s) {
     if (s.togs.passiva) for (const b of bonusDoTexto(c.passiva.d)) soma(b, 'passiva ' + (c.passiva.n || ''), 'pas');
   }
   for (const o of [...Object.values(A), ...Object.values(P), ...Object.values(X)]) o.t = o.parts.reduce((x, y) => x + y.v, 0);
+  for (const a of ATRS) { A[a.k].auto = dadosDe(A[a.k].t); A[a.k].dado = String(s.atr[a.k].dado || '').trim() || A[a.k].auto; }
   return {A, P, X, avisos};
 }
 function calcOf(f) { try { const s = migrate(f); return {s, c: calc(s)}; } catch (e) { console.warn(e); return null; } }

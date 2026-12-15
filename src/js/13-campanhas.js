@@ -32,8 +32,9 @@ function campGrid() {
     return `<article class="pj"><div class="pjh">${s.imagem ? `<img src="${esc(s.imagem)}" alt="">` : ''}<div><b>${esc(s.nome || 'Sem nome')}</b>
       <small class="note">${esc([s.classe && s.classe.nome, s.posicao, s.jogador && 'jogador: ' + s.jogador].filter(Boolean).join(' · '))}${minha ? ' · ficha sua' : ''}</small></div></div>
       <div class="pjv"><span>🫁 Fôlego</span><b>${esc(s.folego.atual === '' ? '—' : s.folego.atual)} / ${esc(s.folego.max === '' ? '—' : s.folego.max)}</b></div>${s.folego.max !== '' ? bar(num(s.folego.atual), num(s.folego.max)) : ''}
+      ${s.folego.atual !== '' && exaustao(num(s.folego.atual)) ? `<p class="warn">${exaustao(num(s.folego.atual))}</p>` : ''}
       ${s.usos.length ? `<p class="note usos">${s.usos.slice(0, 3).map(u => `${esc(u.n)} <b>−${u.c}</b> <small>${tempo(u.t)}</small>`).join('<br>')}</p>` : ''}
-      <div class="pjv"><span>🔥 Ego</span><b>${esc(s.egoDado)} ${sg(num(s.egoBonus))}</b><span>Despertar</span><b>${sg(num(s.despertar))}</b></div>
+      <div class="pjv"><span>🔥 Ego</span><b>${esc(s.egoDado || EGO_ROLL[s.nivelEgo] || '—')}${num(s.egoBonus) ? ' ' + sg(num(s.egoBonus)) : ''}</b><span>Despertar</span><b>${sg(num(s.despertar))}</b></div>
       <div class="pja">${ATRS.map(a => `<span title="${a.n}">${a.e}<b>${sg(c.A[a.k].t)}</b><small>${esc(c.A[a.k].dado)}</small></span>`).join('')}</div>
       <details><summary>Perícias</summary><div class="pjp">${ALLPER.map(p => `<span>${p.n}${p.k === 'saltoAgi' ? ' (Agi)' : p.k === 'saltoFis' ? ' (Fís)' : ''} <b>${sg(c.P[p.k].t)}</b></span>`).join('')}</div></details>
       <button class="sm ghost" data-act="campTirar" data-dono="${esc(f._dono || '')}" data-id="${esc(f.id)}" data-n="${esc(s.nome || 'Sem nome')}">Tirar da campanha</button></article>`; }).join('');

@@ -49,10 +49,11 @@ main.addEventListener('click', async e => {
     clUsar() { usarClasse(b.dataset.k); toast('Classe ' + S.classe.nome + ' na ficha aberta (' + (S.nome || 'sem nome') + ').'); },
     atualizaClasse() { usarClasse(S.classe.ref); toast('Classe atualizada.'); },
     rmImg() { if (b.dataset.k === 'ficha') S.imagem = ''; },
-    fol() { const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.max(0, Math.min(mx, num(S.folego.atual) + num(b.dataset.d))); },
+    fol() { const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.min(mx, num(S.folego.atual) + num(b.dataset.d)); },
     usar() { if (!gastaFolego(num(b.dataset.c), b.dataset.n)) return 'skip'; },
     folGasta() { const n = Math.abs(num(($('#folQ') || {}).value)); if (n && !gastaFolego(n, 'gasto manual')) return 'skip'; },
     folRecupera() { const n = Math.abs(num(($('#folQ') || {}).value)); const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.min(mx, num(S.folego.atual) + n); toast(`+${n} Fôlego.`); },
+    folGol() { const mx = S.folego.max === '' ? Infinity : num(S.folego.max); S.folego.atual = Math.min(mx, num(S.folego.atual) + 5); toast('Gol: +5 Fôlego.'); },
     folCheio() { S.folego.atual = S.folego.max === '' ? S.folego.atual : num(S.folego.max); },
     addHab() { S.habs.forEach(h => h.aberta = false); S.habs.push({id: uid(), n: '', custo: '10', d: '', bonus: '', aberta: true}); },
     rmHab() { armDel(b, 'Toque de novo', () => { S.habs.splice(i, 1); queueSave(); keepScroll(render); }); return 'skip'; }
@@ -75,7 +76,7 @@ async function campAct(a, b) {
   else if (a === 'campNpcAdd') ESC.lista.push({n: 'Adversário ' + (ESC.lista.length + 1), fol: '', max: '', o: ''});
   else if (a === 'campNpcDel') ESC.lista.splice(+b.dataset.i, 1);
   else if (a === 'campNpcCheio') { const x = ESC.lista[+b.dataset.i]; x.fol = x.max; }
-  else if (a === 'campNpcFol') { const x = ESC.lista[+b.dataset.i], n = num(b.dataset.c); if (num(x.fol) < n) { toast((x.n || 'Adversário') + ' não tem Fôlego suficiente.'); return; } x.fol = num(x.fol) - n; }
+  else if (a === 'campNpcFol') { const x = ESC.lista[+b.dataset.i], n = num(b.dataset.c); x.fol = num(x.fol) - n; if (x.fol <= 0) toast(`${x.n || 'Adversário'} em ${x.fol} de Fôlego. ${exaustao(x.fol)}`); }
   else if (a === 'campPoeMinha') { const v = ($('#campPoeMinha') || {}).value; if (v) await campPoeMinha(v); return; }
   else if (a === 'campTirar') { armDel(b, 'Toque de novo para tirar', () => campTirar(b.dataset.dono, b.dataset.id, b.dataset.n)); return; }
   else if (a === 'campSair') { const id = b.dataset.id; const all = loadLocal(); const f = all.fichas && all.fichas[id]; if (!f) return; f.campId = ''; f.updated = Date.now(); if (S.id === id) S = migrate(f); saveLocal(all); if (RB) await RB.save(f).catch(() => {}); }
