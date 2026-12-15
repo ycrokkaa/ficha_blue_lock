@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fichas — Sistema de Futebol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">⚽ <span>FICHAS</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="fichas">👤 Fichas</button>
+      <button class="tab" data-view="campanhas">🏟️ Campanhas</button>
+      <button class="tab" data-view="classes">🏆 Classes</button>
+    </nav>
+    <div class="top-actions">
+      <button id="btnExport" class="ghost" title="Baixar backup de tudo em JSON">⬇ Backup</button>
+      <label class="ghost btn-like" title="Carregar um backup JSON">⬆ Restaurar
+        <input type="file" id="fileImport" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <!-- FICHAS -->
+    <section id="view-fichas" class="view active">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <select id="filterCampaign" aria-label="Filtrar por campanha"></select>
+          <button id="btnNewSheet" class="primary">+ Nova ficha</button>
+        </div>
+        <ul id="sheetList" class="list"></ul>
+      </aside>
+      <div id="sheetEditor" class="editor"></div>
+    </section>
+
+    <!-- CAMPANHAS -->
+    <section id="view-campanhas" class="view">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <button id="btnNewCampaign" class="primary">+ Nova campanha</button>
+        </div>
+        <ul id="campaignList" class="list"></ul>
+      </aside>
+      <div id="campaignEditor" class="editor"></div>
+    </section>
+
+    <!-- CLASSES -->
+    <section id="view-classes" class="view">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <button id="btnNewClass" class="primary">+ Nova classe</button>
+          <button id="btnImportDiscord" class="ghost">📋 Importar do Discord</button>
+        </div>
+        <ul id="classList" class="list"></ul>
+      </aside>
+      <div id="classEditor" class="editor"></div>
+    </section>
+  </main>
+
+  <!-- Modal importar do Discord -->
+  <dialog id="dlgDiscord">
+    <form method="dialog" class="modal">
+      <h2>📋 Importar classe do Discord</h2>
+      <p class="hint">Cole o post da classe (o bloco com CLASSE / ATRIBUTOS / PERÍCIAS) e, no segundo campo, o texto do tópico de habilidades (PASSIVA + habilidades). Dá pra colar tudo junto no primeiro campo também.</p>
+      <label>Post da classe
+        <textarea id="txtClassPost" rows="9" placeholder="🏆 GLADIADOR:&#10;> CLASSE: 56&#10;> ATRIBUTOS:&#10;> +3 em Físico&#10;..."></textarea>
+      </label>
+      <label>Tópico de habilidades
+        <textarea id="txtClassSkills" rows="9" placeholder="v1- PASSIVA [CAMPEÃO DA ARENA]:&#10;> +3 em Cabeceio&#10;..."></textarea>
+      </label>
+      <div id="discordPreview" class="preview"></div>
+      <div class="modal-actions">
+        <button value="cancel" class="ghost">Cancelar</button>
+        <button id="btnPreviewDiscord" type="button" class="ghost">Pré-visualizar</button>
+        <button id="btnConfirmDiscord" type="button" class="primary">Importar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
