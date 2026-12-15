@@ -10,4 +10,4 @@ async function start() {
 }
 start();
 // para testes automáticos e depuração no console
-window.BL_DEBUG = () => ({S, C, calc, parseDiscord, classesDisp, fichaTexto, fichas, usarClasse});
+window.BL_DEBUG = () => ({S, C, calc, parseDiscord, classesDisp, fichaTexto, fichas, usarClasse, vPartida, campGrid});

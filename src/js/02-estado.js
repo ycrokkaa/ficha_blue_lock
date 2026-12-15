@@ -18,6 +18,7 @@ function blank() {
     posicaoTxt: '', especialidades: '',
     treinos: ['', '', '', '', '', ''],
     habs: [],
+    usos: [],                // últimas habilidades usadas (o escudo do mestre mostra)
     notas: ''
   };
 }
@@ -41,7 +42,7 @@ function migrate(f) {
   for (const k of ['folego', 'esp', 'togs']) o[k] = Object.assign(blank()[k], f[k] || {});
   o.atr = Object.fromEntries(ATRS.map(a => [a.k, Object.assign({base: 1, dado: '1d'}, (f.atr || {})[a.k] || {})]));
   o.per = Object.fromEntries(ALLPER.map(p => [p.k, num((f.per || {})[p.k])]));
-  for (const k of ['treinos', 'habs']) if (!Array.isArray(o[k])) o[k] = blank()[k];
+  for (const k of ['treinos', 'habs', 'usos']) if (!Array.isArray(o[k])) o[k] = blank()[k];
   while (o.treinos.length < 6) o.treinos.push('');
   o.classe = migraClasse(f.classe);
   return o;

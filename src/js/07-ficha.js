@@ -45,6 +45,7 @@ function vFicha() {
       <input type="number" data-p="folego.max" value="${esc(S.folego.max)}" aria-label="Fôlego máximo">
       <button class="sm ghost" data-act="fol" data-d="1" aria-label="Fôlego +1">+</button>
       <button class="sm ghost" data-act="folCheio">Encher</button></div>
+    ${S.folego.max !== '' ? bar(num(S.folego.atual), num(S.folego.max)) : ''}<p class="note">Gaste Fôlego pelos botões “Usar” na aba Habilidades.</p>
   </section>
   <section class="p c12"><h2>Atributos <small>base + classe = total</small></h2>
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>

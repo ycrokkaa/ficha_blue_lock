@@ -24,7 +24,11 @@ Cada classe tem número, emoji, imagem, bônus em atributos, bônus em perícias
 1. **Salto** existe em Físico e em Agilidade. Um bônus de classe em “Salto” soma nos dois e o site avisa.
 2. **Perícia não soma o atributo.** O total da perícia é base + classe (+ passiva). Se a mesa somar o atributo, é só mudar `calc` em `src/js/03-calculos.js`.
 3. **Passiva:** linhas no formato `+3 em Cabeceio` somam sozinhas (dá para desligar na ficha). Linhas com escolha (`+5 em Força ou Investida`) e habilidades ativas não somam: são situacionais.
-4. **Custo “10/12 FOL”:** o site mostra o custo como texto e não desconta Fôlego sozinho, porque não está claro o que é o 10 e o 12.
+4. **Custo “10/12 FOL”:** cada número do custo vira um botão (“Usar −10”, “Usar −12”), porque a ficha não diz quando vale cada um. O botão desconta o Fôlego, recusa se não houver o bastante e registra o uso; o escudo do mestre mostra os últimos usos de cada jogador.
+
+## Escudo do mestre
+
+Na aba **Campanhas**, o mestre vê as fichas da campanha ao vivo (atualiza a cada 10 s): Fôlego com barra, últimas habilidades usadas, Ego, Despertar, atributos e perícias. Embaixo, a **Partida**: placar, rodada e adversários/NPCs com Fôlego próprio. Placar e adversários ficam no navegador do mestre.
 
 ## Passo a passo do Supabase (uma vez)
 

@@ -67,7 +67,7 @@ details.hab.own summary::before{content:'▸';color:var(--acc2)}details.hab.own[
 details.hab.own[open] summary{margin-bottom:8px}
 details.hab.own label{margin-top:6px}
 .trs{display:flex;flex-direction:column;gap:6px}
-.tr{flex-direction:row;align-items:center;gap:8px}.tr span{font:700 14px var(--fm);color:var(--acc2);width:18px}
+.tr{flex:0 0 auto;flex-direction:row;align-items:center;gap:8px}.tr span{font:700 14px var(--fm);color:var(--acc2);width:18px}
 .trs hr{border:0;border-top:1px dashed var(--line2);width:100%;margin:6px 0}
 .gtit{font-size:18px;margin:6px 0 10px;display:flex;gap:8px;align-items:baseline}
 .gtit:not(:first-child){margin-top:20px}
@@ -99,3 +99,22 @@ details.hab.own label{margin-top:6px}
 .pjp{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12px;margin-top:4px}
 .pjp b{font-family:var(--fm);color:var(--acc2);float:right}
 .pj summary{cursor:pointer;font-size:13px;color:var(--mut)}
+
+/* ================= FÔLEGO E ESCUDO ================= */
+.bar{height:8px;background:var(--bg2);border:1px solid var(--line2);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px rgba(0,194,255,.6)}
+.folbox .fol{margin-top:0}
+.folnum{font:700 20px var(--fm);color:var(--acc2);margin-left:8px}
+.folq{flex:0 1 150px;flex-direction:row;align-items:center;gap:6px}.folq input{width:64px}
+.usar{margin-left:6px;border-color:var(--acc);color:var(--acc2)}
+.usar:hover{background:rgba(31,123,255,.18)}
+.hab header .custo + .usar{margin-left:8px}
+.usos b{font-family:var(--fm);color:var(--hot)}
+.shield{border-color:rgba(0,194,255,.35)}
+.placar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--bg2);border:1px solid var(--line2);padding:14px;border-radius:var(--r)}
+.placar input{width:170px;text-align:center;font:400 18px var(--fd);letter-spacing:.05em;text-transform:uppercase}
+.placar b{font:400 44px/1 var(--fd);min-width:44px;text-align:center}
+.placar .x{font:400 28px var(--fd);color:var(--mut)}
+table.ini{width:100%;border-collapse:collapse;margin-top:4px}
+table.ini th,table.ini td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+table.ini th{color:var(--mut);font:700 11px var(--fm);letter-spacing:.08em;text-transform:uppercase}

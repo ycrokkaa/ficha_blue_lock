@@ -1,6 +1,7 @@
 /* ================= CAMPANHAS E PAINEL DO MESTRE ================= */
 const MKEY = 'bl-mestre-v1';
-const ESC = (() => { try { return Object.assign({camp: ''}, JSON.parse(localStorage.getItem(MKEY) || '{}')); } catch (e) { return {camp: ''}; } })();
+const ESC0 = () => ({camp: '', rodada: 1, casa: 'Casa', fora: 'Visitante', gc: 0, gf: 0, lista: []});
+const ESC = (() => { try { return Object.assign(ESC0(), JSON.parse(localStorage.getItem(MKEY) || '{}')); } catch (e) { return ESC0(); } })();
 const escSave = () => { try { localStorage.setItem(MKEY, JSON.stringify(ESC)); } catch (e) {} };
 let CAMPS = null, CAMP_FICHAS = [], campT = null, campMsg = ''; const CINFO = {};
 const linkDe = id => location.origin + location.pathname + '?campanha=' + id;
@@ -30,7 +31,8 @@ function campGrid() {
   return CAMP_FICHAS.map(f => { const r = calcOf(f); if (!r) return ''; const {s, c} = r; const minha = f._dono === RB.uid;
     return `<article class="pj"><div class="pjh">${s.imagem ? `<img src="${esc(s.imagem)}" alt="">` : ''}<div><b>${esc(s.nome || 'Sem nome')}</b>
       <small class="note">${esc([s.classe && s.classe.nome, s.posicao, s.jogador && 'jogador: ' + s.jogador].filter(Boolean).join(' · '))}${minha ? ' · ficha sua' : ''}</small></div></div>
-      <div class="pjv"><span>🫁 Fôlego</span><b>${esc(s.folego.atual === '' ? '—' : s.folego.atual)} / ${esc(s.folego.max === '' ? '—' : s.folego.max)}</b></div>
+      <div class="pjv"><span>🫁 Fôlego</span><b>${esc(s.folego.atual === '' ? '—' : s.folego.atual)} / ${esc(s.folego.max === '' ? '—' : s.folego.max)}</b></div>${s.folego.max !== '' ? bar(num(s.folego.atual), num(s.folego.max)) : ''}
+      ${s.usos.length ? `<p class="note usos">${s.usos.slice(0, 3).map(u => `${esc(u.n)} <b>−${u.c}</b> <small>${tempo(u.t)}</small>`).join('<br>')}</p>` : ''}
       <div class="pjv"><span>🔥 Ego</span><b>${esc(s.egoDado)} ${sg(num(s.egoBonus))}</b><span>Despertar</span><b>${sg(num(s.despertar))}</b></div>
       <div class="pja">${ATRS.map(a => `<span title="${a.n}">${a.e}<b>${sg(c.A[a.k].t)}</b><small>${esc(c.A[a.k].dado)}</small></span>`).join('')}</div>
       <details><summary>Perícias</summary><div class="pjp">${ALLPER.map(p => `<span>${p.n}${p.k === 'saltoAgi' ? ' (Agi)' : p.k === 'saltoFis' ? ' (Fís)' : ''} <b>${sg(c.P[p.k].t)}</b></span>`).join('')}</div></details>
@@ -53,13 +55,35 @@ function vCamp() {
   if (!cur) return `<div class="grid">${top}</div>`;
   const ncl = (CLS_CAMP[cur.id] || []).length;
   return `<div class="grid">${top}
-  <section class="p c12"><h2>Painel do mestre: ${esc(cur.nome)}</h2>
+  <section class="p c12 shield"><h2>Escudo do mestre: ${esc(cur.nome)} <small>Fôlego e habilidades dos jogadores ao vivo</small></h2>
     <p class="note"><span id="campMsg">${esc(campMsg)}</span> · atualiza sozinho a cada 10 segundos <button class="sm ghost" data-act="campRef">Atualizar agora</button></p>
     ${minhas.length ? `<div class="row" style="gap:6px;align-items:end;margin:6px 0 12px"><label style="flex:0 1 260px">Pôr uma ficha minha<select id="campPoeMinha">${minhas.map(f => `<option value="${esc(f.id)}">${esc(f.nome || 'Sem nome')}</option>`).join('')}</select></label><button class="sm ghost" data-act="campPoeMinha">Pôr na campanha</button></div>` : ''}
     <div id="campGrid" class="pjgrid">${campGrid()}</div></section>
+  ${vPartida()}
   <section class="p c12"><h2>Classes desta campanha <small>${ncl}</small></h2>
     <p class="note">São as classes que os jogadores da campanha podem escolher, além das oficiais. Crie e edite na aba Classes.</p>
     <div class="row"><a class="btn sm" href="#classes">Abrir Classes</a>${(DATA.classes || []).length ? '<button class="sm ghost" data-act="clTodas">Copiar todas as oficiais para cá</button>' : ''}</div></section></div>`;
+}
+// partida: placar, rodada e adversários do mestre (só neste navegador)
+function vPartida() {
+  const L = ESC.lista;
+  return `<section class="p c12"><h2>Partida</h2>
+    <div class="placar">
+      <input data-esc="casa" value="${esc(ESC.casa)}" aria-label="Time da casa"><button class="sm ghost" data-act="campGol" data-l="gc" data-d="-1" aria-label="Gol a menos">−</button><b>${num(ESC.gc)}</b><button class="sm ghost" data-act="campGol" data-l="gc" data-d="1" aria-label="Gol">+</button>
+      <span class="x">×</span>
+      <button class="sm ghost" data-act="campGol" data-l="gf" data-d="-1" aria-label="Gol a menos">−</button><b>${num(ESC.gf)}</b><button class="sm ghost" data-act="campGol" data-l="gf" data-d="1" aria-label="Gol">+</button><input data-esc="fora" value="${esc(ESC.fora)}" aria-label="Time visitante">
+    </div>
+    <div class="row" style="align-items:end;margin-top:10px"><label style="flex:0 1 110px">Rodada<input type="number" data-esc="rodada" value="${esc(ESC.rodada)}"></label>
+      <button class="sm" data-act="campProx">Próxima rodada</button><button class="sm ghost" data-act="campNovaPartida">Nova partida</button></div>
+    <h3>Adversários e NPCs</h3>
+    <div class="scroll"><table class="ini"><tr><th>Nome</th><th>Fôlego</th><th>Gastar</th><th>Notas</th><th></th></tr>
+    ${L.map((x, i) => `<tr><td><input data-esc="lista.${i}.n" value="${esc(x.n)}" aria-label="Nome"></td>
+      <td style="white-space:nowrap"><input type="number" data-esc="lista.${i}.fol" value="${esc(x.fol)}" aria-label="Fôlego atual" style="width:70px"> / <input type="number" data-esc="lista.${i}.max" value="${esc(x.max)}" aria-label="Fôlego máximo" style="width:70px"></td>
+      <td style="white-space:nowrap">${[10, 12].map(n => `<button class="sm ghost" data-act="campNpcFol" data-i="${i}" data-c="${n}">−${n}</button>`).join('')}<button class="sm ghost" data-act="campNpcCheio" data-i="${i}">Encher</button></td>
+      <td><input data-esc="lista.${i}.o" value="${esc(x.o || '')}" placeholder="marcação, condição…" aria-label="Notas"></td>
+      <td><button class="del" data-act="campNpcDel" data-i="${i}" aria-label="Remover">×</button></td></tr>`).join('')}</table></div>
+    <button class="sm ghost" data-act="campNpcAdd" style="margin-top:8px">+ Adversário</button>
+    <p class="note">O placar e os adversários ficam só neste navegador. As fichas dos jogadores vêm do banco e você só lê.</p></section>`;
 }
 async function campTirar(dono, id, nome) {
   if (!SB || !RB || !ESC.camp) return;
