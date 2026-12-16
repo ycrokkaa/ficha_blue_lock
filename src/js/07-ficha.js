@@ -61,8 +61,9 @@ function vFicha() {
   <section class="p c12"><h2>Estatísticas <small>overall e gráfico calculados pela ficha</small></h2><div id="statsBox">${statsHtml(C, S)}</div></section>
   <section class="p c12"><h2>Perícias <small>teste = maior dos d20 do atributo + perícia (o bônus do atributo só conta os dados)</small></h2><div class="pgrid">${pers}${extras}</div></section>
   ${escolhas}
-  <section class="p c6"><h2>👕 Posição</h2>${ta('posicaoTxt', 'Como joga, onde fica em campo…')}</section>
-  <section class="p c6"><h2>⭐ Especialidades</h2><p class="note">Chute, passe ou cabeceio especial.</p>${ta('especialidades')}</section>
+  <section class="p c12"><h2>Posição e especialidades <small>escolha e o texto fica em destaque; os bônus você lança na ficha</small></h2>${tiposHtml()}</section>
+  <section class="p c6"><h2>👕 Notas da posição</h2>${ta('posicaoTxt', 'Como joga, onde fica em campo…')}</section>
+  <section class="p c6"><h2>⭐ Notas das especialidades</h2>${ta('especialidades', 'Chute, passe ou cabeceio especial…')}</section>
   </div>`;
 }
 const semMeta = c => { if (!c) return null; const {ref, id, ...r} = c; return r; };

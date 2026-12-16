@@ -139,3 +139,12 @@ table.ini th{color:var(--mut);font:700 11px var(--fm);letter-spacing:.08em;text-
 .gS{color:var(--hot);fill:var(--hot)}.gA{color:var(--acc2);fill:var(--acc2)}.gB{color:var(--ok);fill:var(--ok)}.gC{color:var(--gold-ink);fill:var(--gold-ink)}.gD,.gE{color:var(--mut);fill:var(--mut)}
 .como{align-self:start}
 @media (max-width:860px){.stats{grid-template-columns:1fr}.ovr{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+
+/* ---------- posição e tipos de chute / passe ---------- */
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tipo{display:flex;flex-direction:column;gap:8px}
+.tipo>label{flex:none}
+.tdest{border:var(--bw) solid var(--acc2);border-left:5px solid var(--acc2);border-radius:var(--r);background:var(--tint2);padding:10px 12px}
+.tdest b{font-family:var(--fd);text-transform:var(--fd-case);letter-spacing:var(--fd-track);font-size:17px;color:var(--ink)}
+.tdest p{margin:6px 0 0;font-size:13px;color:var(--ink)}
+.tnovo{margin-top:14px}

@@ -14,6 +14,7 @@ main.addEventListener('input', e => {
 });
 main.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.tipo) { const cat = t.dataset.tipo, x = tiposDe(cat).find(y => y.n === t.value); S.tipos = S.tipos || {}; if (x) S.tipos[cat] = {n: x.n, d: x.d}; else if (!t.value) delete S.tipos[cat]; queueSave(); keepScroll(render); return; }
   if (t.id === 'selClasse') { usarClasse(t.value); queueSave(); keepScroll(render); toast(S.classe ? 'Classe ' + S.classe.nome + ' na ficha.' : 'Ficha sem classe.'); return; }
   if (t.id === 'campSel') { ESC.camp = t.value; escSave(); CAMP_FICHAS = []; render(); loadCampFichas(); return; }
   if (t.dataset.img === 'ficha' && t.files[0]) imgFicha(t.files[0]);
@@ -32,6 +33,9 @@ main.addEventListener('click', async e => {
   // ações que não mexem na ficha aberta
   if (a === 'hNova') { await saveNow(); S = blank(); await saveNow(); location.hash = '#ficha'; render(); refreshChars(); return; }
   if (a === 'hImp') { $('#bIO').click(); return; }
+  if (a === 'tipoNovo') { const cat = $('#tnCat').value, n = $('#tnNome').value.trim(), d = $('#tnDesc').value.trim(); if (!n) { toast('Dê um nome ao tipo.'); return; } const m = tiposMeus(); if (tiposDe(cat).some(x => norm(x.n) === norm(n))) { toast('Já existe um tipo com esse nome.'); return; } m[cat].push({n, d}); tiposSave(m); keepScroll(render); toast('Tipo “' + n + '” criado.'); return; }
+  if (a === 'tipoDel') { const m = tiposMeus(); m[b.dataset.cat].splice(i, 1); tiposSave(m); keepScroll(render); return; }
+  if (a === 'tipoAtual') { const cat = b.dataset.cat, x = tiposDe(cat).find(t => t.n === S.tipos[cat].n); if (x) { S.tipos[cat] = {n: x.n, d: x.d}; queueSave(); keepScroll(render); } return; }
   if (a === 'hClasses') { location.hash = '#classes'; return; }
   if (a === 'hCamp') { location.hash = '#campanhas'; return; }
   if (a === 'hAbrir') { await saveNow(); const f = loadLocal().fichas[b.dataset.id]; if (f) { S = migrate(f); location.hash = '#ficha'; render(); refreshChars(); } return; }

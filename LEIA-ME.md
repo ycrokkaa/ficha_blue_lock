@@ -91,3 +91,7 @@ Aba **Torneio**. Salva na campanha selecionada (coluna `campanhas.torneio`, só 
 - **Desafio individual**: meta de gols por jogador.
 - **Mata-mata**: partidas avulsas, quem vence passa.
 Cada partida encerrada gera um **cartão de resultado** (PNG 1080×1080 com as cores dos times, placar, pontos, gols e assistências com BL) para baixar. O ranking soma BL por gol (300), por assistência (150) e por vitória (0), todos configuráveis.
+
+## Posição, tipo de chute e tipo de passe
+
+Na Ficha, a seção **Posição e especialidades** tem três escolhas com os textos do Discord (#sistema › Posições, Finalizações, Passes). O texto escolhido fica destacado e a ficha guarda uma cópia dele. **Os bônus não somam sozinhos**: o jogador lança na ficha. Em "Criar ou apagar um tipo" dá para criar posições e variações novas (ficam no navegador de quem criou). Os textos oficiais estão em `src/js/08b-tipos.js`.
