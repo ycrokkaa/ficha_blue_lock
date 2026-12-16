@@ -1,15 +1,17 @@
 /* ================= INÍCIO ================= */
 .home{display:flex;flex-direction:column;gap:16px}
-.hero{position:relative;overflow:hidden;padding:36px 30px;border:1px solid var(--line);background:linear-gradient(110deg,#0b1430 0%,#071022 55%,#05070d 100%);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.hero{position:relative;overflow:hidden;padding:36px 30px;border:var(--bw) solid var(--line);background:var(--hero-bg);box-shadow:var(--shadow);border-radius:var(--r-p,0);clip-path:var(--clip-hero)}
+.hero::after{content:'';position:absolute;inset:0;background:var(--hero-orn);pointer-events:none}
 .hero h2{font-size:clamp(34px,6vw,64px);line-height:.95;margin:0 0 10px;max-width:14ch}
-.hero h2 em{font-style:normal;color:var(--acc2);text-shadow:0 0 28px rgba(0,194,255,.45)}
-.hero > p{max-width:56ch;color:#c5d1ec;margin:0}
-.hbg{position:absolute;right:-20px;bottom:-60px;font:400 clamp(140px,24vw,300px)/1 var(--fd);color:transparent;-webkit-text-stroke:1.5px rgba(0,194,255,.18);letter-spacing:.02em;pointer-events:none;transform:skewX(-8deg)}
+.hero h2 em{font-style:normal;color:var(--acc2);text-shadow:0 0 28px var(--glow)}
+.hero > p{max-width:56ch;color:var(--hero-ink);margin:0;position:relative;z-index:1}
+.hero h2,.hero .choices{position:relative;z-index:1}
+.hbg{position:absolute;right:-20px;bottom:-60px;font:400 clamp(140px,24vw,300px)/1 var(--fd);color:transparent;-webkit-text-stroke:1.5px var(--hero-stroke);letter-spacing:.02em;pointer-events:none;transform:skewX(-8deg)}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:24px;position:relative}
-.choice{flex-direction:column;align-items:flex-start;gap:4px;padding:16px;text-align:left;white-space:normal;background:rgba(13,20,34,.8);border:1px solid var(--line2);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
-.choice b{font:400 20px var(--fd);letter-spacing:.05em;text-transform:uppercase}
+.choice{flex-direction:column;align-items:flex-start;gap:4px;padding:16px;text-align:left;white-space:normal;background:var(--card-bg);border:var(--bw) solid var(--line2);box-shadow:var(--shadow);clip-path:var(--clip-card)}
+.choice b{font:400 20px var(--fd);letter-spacing:.05em;text-transform:var(--fd-case)}
 .choice small{color:var(--mut);font-weight:500}
-.choice:hover{border-color:var(--acc2);background:rgba(31,123,255,.12)}
+.choice:hover{border-color:var(--acc2);background:var(--tint)}
 .fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .fc{display:flex;gap:12px;background:var(--bg2);border:1px solid var(--line);padding:10px;border-radius:var(--r)}
 .fc.on{border-color:var(--acc2)}
@@ -52,14 +54,14 @@ table.atr input.dado{width:70px}
 .clsh h3{margin:0 0 6px;font-size:22px}
 .bon{display:flex;flex-direction:column;gap:4px}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.chip{font-size:12px;background:var(--p2);border:1px solid var(--line2);padding:1px 8px;border-radius:99px}
-.chip b{font-family:var(--fm);color:var(--gold)}
+.chip{font-size:12px;background:var(--p2);border:1px solid var(--line2);padding:1px 8px;border-radius:var(--pill)}
+.chip b{font-family:var(--fm);color:var(--gold-ink)}
 .chip.bad{border-color:var(--hot)}
 .hab{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .hab header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .hab header b{font-size:15px}
 .hab.pas{border-left:3px solid var(--gold)}
-.hab p{margin:6px 0 0;color:#c8d3ea;font-size:14px}
+.hab p{margin:6px 0 0;color:var(--ink2);font-size:14px}
 .custo{font:700 12px var(--fm);color:var(--acc2);margin-left:auto}
 details.hab.own{margin-bottom:8px}
 details.hab.own summary{cursor:pointer;display:flex;gap:8px;align-items:center;list-style:none}
@@ -72,7 +74,7 @@ details.hab.own label{margin-top:6px}
 .gtit{font-size:18px;margin:6px 0 10px;display:flex;gap:8px;align-items:baseline}
 .gtit:not(:first-child){margin-top:20px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
-.ccard{background:var(--p);border:1px solid var(--line2);padding:14px;border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.ccard{background:var(--p);border:var(--bw) solid var(--line2);box-shadow:var(--shadow);padding:14px;border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .ccard.on{border-color:var(--acc2);box-shadow:0 0 0 1px var(--acc2) inset}
 .ca{border-top:1px solid var(--line);padding-top:10px}
 @media (max-width:480px){.cgrid{grid-template-columns:1fr}}
@@ -102,17 +104,17 @@ details.hab.own label{margin-top:6px}
 
 /* ================= FÔLEGO E ESCUDO ================= */
 .bar{height:8px;background:var(--bg2);border:1px solid var(--line2);border-radius:99px;overflow:hidden;margin:8px 0 2px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px rgba(0,194,255,.6)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px var(--glow)}
 .folbox .fol{margin-top:0}
 .folnum{font:700 20px var(--fm);color:var(--acc2);margin-left:8px}
 .folq{flex:0 1 150px;flex-direction:row;align-items:center;gap:6px}.folq input{width:64px}
 .usar{margin-left:6px;border-color:var(--acc);color:var(--acc2)}
-.usar:hover{background:rgba(31,123,255,.18)}
+.usar:hover{background:var(--tint)}
 .hab header .custo + .usar{margin-left:8px}
 .usos b{font-family:var(--fm);color:var(--hot)}
-.shield{border-color:rgba(0,194,255,.35)}
+.shield{border-color:var(--acc2)}
 .placar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--bg2);border:1px solid var(--line2);padding:14px;border-radius:var(--r)}
-.placar input{width:170px;text-align:center;font:400 18px var(--fd);letter-spacing:.05em;text-transform:uppercase}
+.placar input{width:170px;text-align:center;font:400 18px var(--fd);letter-spacing:.05em;text-transform:var(--fd-case)}
 .placar b{font:400 44px/1 var(--fd);min-width:44px;text-align:center}
 .placar .x{font:400 28px var(--fd);color:var(--mut)}
 table.ini{width:100%;border-collapse:collapse;margin-top:4px}

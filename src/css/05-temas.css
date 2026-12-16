@@ -1,0 +1,80 @@
+/* ================= TEMAS =================
+   Cada tema só redefine as variáveis de :root (00-base.css). Trocar de tema = trocar data-tema no <html>.
+   O seletor sem "html" deixa a prévia do seletor (um <span data-tema="...">) usar as mesmas variáveis.
+   Arena é o padrão (as variáveis de :root). Ornamentos e texturas são SVG/gradientes próprios. */
+
+
+/* ---------- GRAMADO · tarde de treino: grama listrada, linhas de cal ---------- */
+[data-tema="gramado"]{
+  color-scheme:light;
+  --bg:#e9f0e3;--bg2:#f7faf3;--p:#ffffff;--p2:#fbfdf8;--line:#c3d4b9;--line2:#6f8c64;--bw:1px;
+  --ink:#10241a;--ink2:#26402f;--mut:#4a6152;
+  --acc:#1b6a39;--acc-end:#12552c;--on-acc:#ffffff;--acc2:#0b6a42;
+  --hot:#a8231c;--gold:#f2c230;--gold-ink:#6e5200;--on-gold:#1d1600;--ok:#1a6e3e;
+  --tint:rgba(27,106,57,.10);--tint2:rgba(11,106,66,.12);--glow:transparent;--warn-line:#d2ad3f;
+  --header-bg:rgba(240,246,235,.92);--backdrop:rgba(16,36,26,.45);--card-bg:rgba(255,255,255,.9);
+  --hero-bg:repeating-linear-gradient(90deg,#d9ebcf 0 70px,#cfe4c3 70px 140px);--hero-ink:#26402f;--hero-stroke:rgba(27,106,57,.25);
+  --shadow:0 1px 2px rgba(16,36,26,.08),0 6px 18px rgba(16,36,26,.07);--shadow-pop:0 20px 50px rgba(16,36,26,.25);
+  --tex:repeating-linear-gradient(90deg,rgba(27,106,57,.055) 0 96px,transparent 96px 192px);
+  --tex-size:auto;
+  --veil:linear-gradient(180deg,rgba(255,255,255,.35),rgba(233,240,227,0) 40%);
+  /* bandeirinha de escanteio com o arco do canto */
+  --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M60 20a18 18 0 0 0-18-18' fill='none' stroke='%231b6a39' stroke-width='2' opacity='.6'/%3E%3Cpath d='M44 18V3' stroke='%2310241a' stroke-width='1.6'/%3E%3Cpath d='M44 3h9l-3 3.5 3 3.5h-9z' fill='%23f2c230' stroke='%2310241a' stroke-width='1'/%3E%3C/svg%3E");
+  --orn-size:54px 18px;
+  /* linhas de cal: meio-campo e círculo central */
+  --hero-orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='5' opacity='.9'%3E%3Ccircle cx='200' cy='200' r='110'/%3E%3Cpath d='M200 0v400'/%3E%3C/g%3E%3Ccircle cx='200' cy='200' r='7' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat right -120px center/440px;
+  --cut:0px;--cut-sm:0px;--cut-btn:0px;--r:8px;--r-lg:14px;--r-p:10px;--pill:99px;
+  --clip-p:none;--clip-hero:none;--clip-card:none;--clip-btn:none;
+  --fd:'Oswald','Arial Narrow',sans-serif;--fb:'Source Sans 3',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace;
+  --fd-case:uppercase;--fd-track:.02em;
+}
+
+/* ---------- ÁLBUM · figurinha antiga: papel creme, retícula, vermelho e azul de época ---------- */
+[data-tema="album"]{
+  color-scheme:light;
+  --bg:#f2e8d0;--bg2:#fbf4e2;--p:#fffaf0;--p2:#fffdf7;--line:#d6c29b;--line2:#8f7650;--bw:1px;
+  --ink:#2a1c12;--ink2:#46321f;--mut:#6a5341;
+  --acc:#b3261e;--acc-end:#8f1d17;--on-acc:#fffaf0;--acc2:#1d4f7a;
+  --hot:#a3221b;--gold:#e3ae2c;--gold-ink:#764f00;--on-gold:#2a1c12;--ok:#2d6a3e;
+  --tint:rgba(179,38,30,.08);--tint2:rgba(29,79,122,.10);--glow:transparent;--warn-line:#cfa246;
+  --header-bg:rgba(242,232,208,.94);--backdrop:rgba(42,28,18,.5);--card-bg:#fffaf0;
+  --hero-bg:radial-gradient(rgba(179,38,30,.13) 1.2px,transparent 1.6px) 0 0/9px 9px,#fbf1da;--hero-ink:#46321f;--hero-stroke:rgba(179,38,30,.28);
+  --shadow:3px 3px 0 rgba(42,28,18,.18);--shadow-pop:7px 7px 0 rgba(42,28,18,.28);
+  --tex:radial-gradient(rgba(42,28,18,.075) 1px,transparent 1.35px);
+  --tex-size:7px 7px;
+  --veil:radial-gradient(ellipse at 50% -10%,rgba(255,250,235,.75),transparent 60%);
+  /* selo de estrela, como carimbo de figurinha */
+  --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Ccircle cx='50' cy='10' r='9' fill='%231d4f7a'/%3E%3Ccircle cx='50' cy='10' r='7' fill='none' stroke='%23fffaf0' stroke-width='.8' stroke-dasharray='1.4 1.2'/%3E%3Cpath d='m50 4.5 1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z' fill='%23e3ae2c'/%3E%3Cpath d='M8 10h28' stroke='%23b3261e' stroke-width='2'/%3E%3Cpath d='M14 14h22' stroke='%231d4f7a' stroke-width='2'/%3E%3C/svg%3E");
+  --orn-size:54px 18px;
+  /* raios de sol saindo do canto, estilo pôster antigo */
+  --hero-orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='%23b3261e' opacity='.09'%3E%3Cpath d='M400 400 0 330v-60z'/%3E%3Cpath d='M400 400 0 200v-60z'/%3E%3Cpath d='M400 400 20 50 70 10z'/%3E%3Cpath d='M400 400 170 0h60z'/%3E%3Cpath d='M400 400 320 0h60z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right bottom/520px;
+  --cut:0px;--cut-sm:0px;--cut-btn:0px;--r:3px;--r-lg:6px;--r-p:4px;--pill:3px;
+  --clip-p:none;--clip-hero:none;--clip-card:none;--clip-btn:none;
+  --fd:'Alfa Slab One',Rockwell,Georgia,serif;--fb:'Bitter',Georgia,serif;--fm:'Courier Prime','Courier New',monospace;
+  --fd-case:uppercase;--fd-track:.02em;
+}
+
+/* ---------- MANGÁ · página de quadrinho: preto no branco, retícula, linhas de velocidade ---------- */
+[data-tema="manga"]{
+  color-scheme:light;
+  --bg:#f3f3f1;--bg2:#ffffff;--p:#ffffff;--p2:#ffffff;--line:#111111;--line2:#111111;--bw:2px;
+  --ink:#111111;--ink2:#262626;--mut:#4d4d4d;
+  --acc:#c8102e;--acc-end:#9e0c24;--on-acc:#ffffff;--acc2:#b30f29;
+  --hot:#b30f29;--gold:#ffd400;--gold-ink:#5f4b00;--on-gold:#111111;--ok:#16703a;
+  --tint:rgba(200,16,46,.08);--tint2:rgba(0,0,0,.06);--glow:transparent;--warn-line:#111111;
+  --header-bg:#ffffff;--backdrop:rgba(0,0,0,.55);--card-bg:#ffffff;
+  --hero-bg:#ffffff;--hero-ink:#262626;--hero-stroke:rgba(0,0,0,.16);
+  --shadow:4px 4px 0 #111111;--shadow-pop:8px 8px 0 #111111;
+  --tex:radial-gradient(rgba(0,0,0,.085) 1px,transparent 1.4px);
+  --tex-size:5px 5px;
+  --veil:linear-gradient(transparent,transparent);
+  /* traços de impacto */
+  --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cg stroke='%23111111' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M38 4l4 5M47 2v7M56 4l-4 5'/%3E%3C/g%3E%3Cpath d='M44 12h6l-3 6z' fill='%23c8102e'/%3E%3C/svg%3E");
+  --orn-size:54px 18px;
+  /* linhas de velocidade saindo do canto */
+  --hero-orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg stroke='%23111111' stroke-width='2' opacity='.18'%3E%3Cpath d='M400 200 120 190M400 200 160 120M400 200 180 60M400 200 240 10M400 200 150 250M400 200 170 320M400 200 220 390M400 200 100 220M400 200 300 0M400 200 290 400'/%3E%3C/g%3E%3C/svg%3E") no-repeat right center/560px 100%;
+  --cut:0px;--cut-sm:0px;--cut-btn:0px;--r:2px;--r-lg:2px;--r-p:0px;--pill:2px;
+  --clip-p:none;--clip-hero:none;--clip-card:none;--clip-btn:none;
+  --fd:'Bangers',Impact,sans-serif;--fb:'Nunito Sans',system-ui,sans-serif;--fm:'Space Mono',ui-monospace,monospace;
+  --fd-case:uppercase;--fd-track:.05em;
+}

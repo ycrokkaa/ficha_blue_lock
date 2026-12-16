@@ -14,6 +14,7 @@
       <button class="sm" id="bDelTop" title="Excluir a ficha aberta">Excluir</button>
       <span id="status">carregando…</span>
       <span id="acct" class="hidden"></span>
+      <button class="sm tbtn" id="bTema" aria-haspopup="dialog" title="Trocar o visual do site"><i aria-hidden="true"><b style="background:var(--bg)"></b><b style="background:var(--acc)"></b><b style="background:var(--acc2)"></b></i>Tema</button>
     </div>
   </div>
   <nav id="nav" aria-label="Seções">
@@ -27,6 +28,12 @@
   <p>Com a conta Google, suas fichas ficam guardadas no banco e aparecem em qualquer aparelho em que você entrar.</p>
   <div class="row" style="margin-top:14px"><button class="pri" id="bIn2">Entrar com Google</button><button class="ghost" id="bSem">Usar sem conta</button></div>
   <p class="note" style="margin-top:10px">Sem conta, a ficha fica só neste navegador. Você pode entrar depois: o que já estiver aqui vai junto para a conta.</p>
+</dialog>
+<dialog id="dlgTema" aria-labelledby="tTema">
+  <h2 id="tTema">Tema do site</h2>
+  <p class="note">A escolha fica salva neste navegador.</p>
+  <div class="temas" id="temas" role="group" aria-label="Temas"></div>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="ghost" id="bTemaOk">Fechar</button></div>
 </dialog>
 <dialog id="dlgConv"></dialog>
 <dialog id="dlgDiscord" class="wide"></dialog>

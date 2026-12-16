@@ -8,5 +8,27 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%2305070d%27/%3E%3Cpath d=%27M10 38 24 8 38 38%27 fill=%27none%27 stroke=%27%2300c2ff%27 stroke-width=%275%27/%3E%3Ccircle cx=%2724%27 cy=%2730%27 r=%275%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <meta name="description" content="Fichas, classes e campanhas para o sistema de futebol: atributos, perícias, bônus de classe automáticos, passiva e habilidades, importação de classes do Discord e painel do mestre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+/* Tema visual: aplicado antes de pintar a página (sem piscar). Só fontes livres (Google Fonts, licença OFL). */
+window.BL_TEMAS = {
+  arena: {n: 'Arena', clima: 'Noite de estádio: preto, azul elétrico e cortes diagonais.', cor: '#05070d', f: 'Anton&family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700'},
+  gramado: {n: 'Gramado', clima: 'Tarde de treino: grama listrada, linhas de cal e verde-campo.', cor: '#eef3e8', f: 'Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700'},
+  album: {n: 'Álbum', clima: 'Figurinha antiga: papel creme, retícula, vermelho e azul de época.', cor: '#f2e8d0', f: 'Alfa+Slab+One&family=Bitter:wght@400;600;700;800&family=Courier+Prime:wght@400;700'},
+  manga: {n: 'Mangá', clima: 'Página de quadrinho: preto no branco, retícula, linhas de velocidade e vermelho.', cor: '#fafafa', f: 'Bangers&family=Nunito+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700'}
+};
+window.blFonte = function (t) {
+  var T = BL_TEMAS[t]; if (!T || document.getElementById('fonte-' + t)) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'fonte-' + t;
+  l.href = 'https://fonts.googleapis.com/css2?family=' + T.f + '&display=swap'; document.head.appendChild(l);
+};
+window.blTema = function (t) {
+  if (!BL_TEMAS[t]) t = 'arena';
+  document.documentElement.setAttribute('data-tema', t); blFonte(t);
+  var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = BL_TEMAS[t].cor;
+  return t;
+};
+(function () { var t = 'arena'; try { t = localStorage.getItem('bl-tema') || 'arena'; } catch (e) {} blTema(t); })();
+</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 </head>

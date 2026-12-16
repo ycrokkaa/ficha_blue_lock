@@ -58,3 +58,17 @@ Na aba **Campanhas**, o mestre vê as fichas da campanha ao vivo (atualiza a cad
 ## Testes antes de cada push
 
 Rodados num Chrome sem interface (Playwright): todas as abas sem erro no console; o Gladiador dá Físico +4, Finalização +3 e Cabeceio +6 (classe + passiva) com base 1/0; Salto +3 nos dois; colar o texto do Discord cria a classe com passiva e habilidades; a ficha sobrevive a recarregar a página; “Copiar no formato do Discord” sai no mesmo modelo do canal.
+
+## Temas visuais
+
+Todas as cores, fontes, raios e sombras são variáveis CSS em `:root` (`src/css/00-base.css`). Cada tema é um bloco `[data-tema="nome"]` em `src/css/05-temas.css` que só redefine essas variáveis. O tema é aplicado no `<head>` antes de pintar (sem piscar) e salvo em `localStorage` (`bl-tema`). Botão **Tema** no topo abre o seletor. Fontes: só Google Fonts (OFL). Texturas e ornamentos são SVG/gradientes próprios.
+
+| Tema | Clima | Paleta principal | Fontes (título / texto / números) |
+|---|---|---|---|
+| Arena (escuro, padrão) | noite de estádio, cortes diagonais | #05070d · #0d1422 · #1f6fe6 · #00c2ff · #eef3ff | Anton / Archivo / JetBrains Mono |
+| Gramado | tarde de treino, grama listrada e cal | #e9f0e3 · #ffffff · #1b6a39 · #0b6a42 · #10241a | Oswald / Source Sans 3 / IBM Plex Mono |
+| Álbum | figurinha antiga, retícula, papel creme | #f2e8d0 · #fffaf0 · #b3261e · #1d4f7a · #2a1c12 | Alfa Slab One / Bitter / Courier Prime |
+| Mangá | página de quadrinho, linhas de velocidade | #f3f3f1 · #ffffff · #c8102e · #ffd400 · #111111 | Bangers / Nunito Sans / Space Mono |
+
+Contraste: todos os pares de texto passam WCAG AA (4,5:1) e bordas de campo 3:1. Com `prefers-reduced-motion`, animações e transições são desligadas.
+Novo tema: copie um bloco em `05-temas.css`, adicione a entrada em `BL_TEMAS` no `src/00-head.html` e rode `sh build.sh`.
