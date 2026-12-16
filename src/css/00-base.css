@@ -22,6 +22,8 @@
   --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cg stroke='%2300c2ff' stroke-width='3' opacity='.55'%3E%3Cpath d='M14 18 24 2M26 18 36 2M38 18 48 2'/%3E%3C/g%3E%3C/svg%3E");
   --orn-size:54px 18px;
   --hero-orn:none;
+  /* carta do jogador: sempre papel e tinta, como página de mangá (igual em todos os temas) */
+  --carta-bg:#f3f3f1;--carta-ink:#111111;--carta-on:#ffffff;--carta-mut:#3a3a3a;
   /* forma */
   --cut:14px;--cut-sm:12px;--cut-btn:8px;--r:6px;--r-lg:10px;--pill:99px;
   --clip-p:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);

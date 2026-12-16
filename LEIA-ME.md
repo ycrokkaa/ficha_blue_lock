@@ -73,15 +73,23 @@ Todas as cores, fontes, raios e sombras são variáveis CSS em `:root` (`src/css
 Contraste: todos os pares de texto passam WCAG AA (4,5:1) e bordas de campo 3:1. Com `prefers-reduced-motion`, animações e transições são desligadas.
 Novo tema: copie um bloco em `05-temas.css`, adicione a entrada em `BL_TEMAS` no `src/00-head.html` e rode `sh build.sh`.
 
-## Estatísticas (overall e gráfico)
+## Estatísticas (carta, overall e gráfico)
 
-Na aba Ficha, a seção **Estatísticas** mostra o overall e um radar de 8 pontas (os 8 atributos), com nota de 1 a 99 e letra (S 90+, A 80+, B 70+, C 60+, D 50+, E abaixo).
-- Regra do teste (#sistema › Atributos e Perícias, confirmada pelo mestre): o atributo só define quantos d20 rolar (1 a cada 4 pontos); rola todos, fica com o maior e soma a perícia.
-- Valor esperado de cada atributo = maior de N d20 + média das perícias dele.
-- Nota = 40 + 3,5 × (valor − 10,5). 1 dado sem perícia vale 40.
-- Overall = média entre a média dos 8 atributos e a média dos 3 melhores (a "arma" do jogador pesa mais).
+Na aba Ficha, a seção **Estatísticas** mostra a carta do jogador (OVR, perna, retrato com tratamento de mangá, nome em faixa) e um radar de 6 pontas com os stats da carta: VEL, CHU, PAS, DRI, DEF, FIS. Nota de 1 a 99 e letra (S 90+, A 80+, B 70+, C 60+, D 50+, E abaixo). "Como cada número é calculado" abre a tabela com a conta de cada stat.
+- Teste de perícia = maior dos N d20 do atributo (1 dado a cada 4 pontos) + perícia.
+- Cada stat junta perícias com peso:
+  - VEL: Corrida 60%, Reflexo 25%, Furtividade 15%.
+  - CHU: Chute 60%, Cabeceio 20%, Precisão 20%.
+  - PAS: Passe 60%, Visão de Jogo 20%, Precisão 20%.
+  - DRI: Drible 60%, Domínio 25%, Equilíbrio 15%.
+  - DEF: Roubo 30%, Interceptação 30%, Carrinho 15%, Reflexo 15%, Posicionamento 10%.
+  - FIS: Força 35%, Investida 35%, Salto 15%, Equilíbrio 15%.
+- Apoio (+3): antes do teste principal o jogador pode tentar uma perícia de apoio (ex.: Visão de Jogo antes de Roubo de Bola). Conta a chance de passar DT 15 (DT 20 para Visão → Corrida) × 3, pegando o melhor apoio.
+- Habilidades numa partida de 3h: o Fôlego da partida é o máximo × 2 (o intervalo enche de novo). Toda habilidade é usada pelo menos 1 vez; o Fôlego que sobra vira usos extras. O bônus "+N em X" conta proporcional a usos ÷ 5 testes por partida. Linhas condicionais ("Se…", "Caso…", "Após…") valem metade; "ou" divide o bônus entre as opções; "+Nd" vira o ganho de rolar mais dados.
+- Nota = 40 + 3,5 × (valor − 10,5). OVR = média entre a média dos 6 stats e a média dos 3 melhores.
+- Não entram na conta: textos especiais que não seguem "+N em perícia" (ex.: "25% da Corrida no Chute"), posição e tipo de chute/passe.
 
-Balanceamento das 56 classes: todas dão exatamente +9 em atributos e +21 em perícias, então o total é igual. A diferença está na distribuição: Velocidade aparece em quase todas, Técnica em muitas, e **Controle não recebe bônus de nenhuma classe** (só as perícias dele). Por isso Controle tende a ser o ponto baixo do gráfico.
+Balanceamento das 56 classes: todas dão exatamente +9 em atributos e +21 em perícias, então o total é igual. A diferença está na distribuição: Velocidade aparece em quase todas, Técnica em muitas, e **Controle não recebe bônus de nenhuma classe** (só as perícias dele). Controle não tem stat próprio na carta.
 
 ## Torneio (área do mestre)
 
