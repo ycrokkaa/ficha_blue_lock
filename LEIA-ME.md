@@ -29,7 +29,7 @@ Cada classe tem número, emoji, imagem, bônus em atributos, bônus em perícias
 ## Regras em aberto (e o que o site faz)
 
 1. **Salto** existe em Físico e em Agilidade. Um bônus de classe em “Salto” soma nos dois e o site avisa.
-2. **Perícia não soma o atributo.** O total da perícia é base + classe (+ passiva). Se a mesa somar o atributo, é só mudar `calc` em `src/js/03-calculos.js`.
+2. **Teste (resolvido):** rola os d20 do atributo, fica com o maior e soma a perícia. O bônus do atributo só serve para contar os dados (#sistema › Atributos e Perícias › Evolução dos Atributos).
 3. **Bônus com escolha** (“+3 em Precisão, Equilíbrio ou Posicionamento”): a ficha mostra “Escolhas da classe” e só soma depois que o jogador escolhe.
 4. **Perícias novas da classe** (Malícia do Diabrete, Predação do Predador, Finalização do Cyborg) aparecem num grupo “Da classe”.
 5. **Bônus “???”** (Camaleão, Coringa, Comandante) ficam de fora até o mestre preencher.
@@ -76,10 +76,10 @@ Novo tema: copie um bloco em `05-temas.css`, adicione a entrada em `BL_TEMAS` no
 ## Estatísticas (overall e gráfico)
 
 Na aba Ficha, a seção **Estatísticas** mostra o overall e um radar de 8 pontas (os 8 atributos), com nota de 1 a 99 e letra (S 90+, A 80+, B 70+, C 60+, D 50+, E abaixo).
-- Valor esperado de cada atributo = maior de N d20 (N = dados do atributo) + total do atributo + média das perícias dele.
-- Nota = 40 + 2,4 × (valor − 11,5). Atributo +1 sem perícia vale 40.
+- Regra do teste (#sistema › Atributos e Perícias, confirmada pelo mestre): o atributo só define quantos d20 rolar (1 a cada 4 pontos); rola todos, fica com o maior e soma a perícia.
+- Valor esperado de cada atributo = maior de N d20 + média das perícias dele.
+- Nota = 40 + 3,5 × (valor − 10,5). 1 dado sem perícia vale 40.
 - Overall = média entre a média dos 8 atributos e a média dos 3 melhores (a "arma" do jogador pesa mais).
-- Suposição: no teste o jogador rola os dados do atributo e fica com o maior, como em sistemas de "N d20, pega o maior". Se a mesa usar outra regra, mude `EMAX` em `src/js/18-overall.js`.
 
 Balanceamento das 56 classes: todas dão exatamente +9 em atributos e +21 em perícias, então o total é igual. A diferença está na distribuição: Velocidade aparece em quase todas, Técnica em muitas, e **Controle não recebe bônus de nenhuma classe** (só as perícias dele). Por isso Controle tende a ser o ponto baixo do gráfico.
 

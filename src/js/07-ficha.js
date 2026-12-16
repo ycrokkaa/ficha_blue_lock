@@ -16,7 +16,7 @@ function vFicha() {
       <td class="tot">${cv('a' + a.k, sg(C.A[a.k].t))}</td>
       <td><input data-p="atr.${a.k}.dado" value="${esc(S.atr[a.k].dado)}" placeholder="${C.A[a.k].auto}" title="Vazio = automático (1 dado a cada 4 pontos). Escreva para trocar, ex.: 3d por uma passiva." aria-label="${a.n}: dado (vazio = ${C.A[a.k].auto})" class="dado" data-k="ad${a.k}" data-ph></td>
       <td class="src"><small data-k="as${a.k}">${esc(partsTxt(C.A[a.k].parts))}</small></td></tr>`).join('');
-  const pers = ATRS.map(a => `<div class="pgrp"><h3><span aria-hidden="true">${a.e}</span> ${a.n}</h3>
+  const pers = ATRS.map(a => `<div class="pgrp"><h3><span aria-hidden="true">${a.e}</span> ${a.n} <small>rola ${cv('dd' + a.k, C.A[a.k].dado)}20, fica com o maior + perícia</small></h3>
       ${PERS[a.k].map(p => `<div class="per"><span>${p.n}</span>
         <input type="number" data-p="per.${p.k}" value="${esc(S.per[p.k])}" aria-label="${p.n} (${a.n}): base">
         <b>${cv('p' + p.k, sg(C.P[p.k].t))}</b>
@@ -59,7 +59,7 @@ function vFicha() {
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>
   <section class="p c12"><h2>Estatísticas <small>overall e gráfico calculados pela ficha</small></h2><div id="statsBox">${statsHtml(C, S)}</div></section>
-  <section class="p c12"><h2>Perícias <small>o total não soma o atributo: regra em aberto</small></h2><div class="pgrid">${pers}${extras}</div></section>
+  <section class="p c12"><h2>Perícias <small>teste = maior dos d20 do atributo + perícia (o bônus do atributo só conta os dados)</small></h2><div class="pgrid">${pers}${extras}</div></section>
   ${escolhas}
   <section class="p c6"><h2>👕 Posição</h2>${ta('posicaoTxt', 'Como joga, onde fica em campo…')}</section>
   <section class="p c6"><h2>⭐ Especialidades</h2><p class="note">Chute, passe ou cabeceio especial.</p>${ta('especialidades')}</section>

@@ -1,18 +1,18 @@
 /* ================= OVERALL E GRÁFICO DE ESTATÍSTICAS ================= */
-// Cálculo baseado no sistema:
-//  • cada atributo rola N d20 e fica com o MAIOR (N = 1 dado a cada 4 pontos) e soma o bônus total;
-//  • a perícia do teste soma em cima. Para o gráfico, usamos a média das perícias daquele atributo.
-//  Valor esperado do teste: V = E[maior de N d20] + total do atributo + média das perícias dele.
-//  Nota (0–99) = 40 + 2,4 × (V − 11,5). Um atributo +1 sem perícia (V = 11,5) vale 40.
+// Cálculo baseado no sistema (#sistema › Atributos e Perícias › Evolução dos Atributos, confirmado pelo mestre):
+//  • o atributo só define quantos d20 rolar (1 dado a cada 4 pontos); rola todos e fica com o MAIOR;
+//  • soma a perícia do teste. Para o gráfico, usamos a média das perícias daquele atributo.
+//  Valor esperado do teste: V = E[maior de N d20] + média das perícias dele.
+//  Nota (1–99) = 40 + 3,5 × (V − 10,5). 1 dado sem perícia (V = 10,5) vale 40.
 //  Overall = metade média dos 8 atributos + metade média dos 3 melhores (no Blue Lock, a "arma" pesa).
 const EMAX = n => { let s = 0; for (let k = 1; k <= 20; k++) s += 1 - Math.pow((k - 1) / 20, n); return s; };
 const nDados = (dado, t) => { const m = String(dado || '').match(/(\d+)\s*d/i); return m ? +m[1] : Math.max(1, Math.floor(num(t) / 4) + 1); };
-const NOTA = v => Math.max(1, Math.min(99, Math.round(40 + 2.4 * (v - 11.5))));
+const NOTA = v => Math.max(1, Math.min(99, Math.round(40 + 3.5 * (v - 10.5))));
 const GRAU = n => n >= 90 ? 'S' : n >= 80 ? 'A' : n >= 70 ? 'B' : n >= 60 ? 'C' : n >= 50 ? 'D' : 'E';
 function overallDe(c) {
   const ax = ATRS.map(a => {
     const A = c.A[a.k], ps = PERS[a.k].map(p => c.P[p.k].t), mp = ps.reduce((x, y) => x + y, 0) / ps.length;
-    const n = nDados(A.dado, A.t), v = EMAX(n) + A.t + mp, nota = NOTA(v);
+    const n = nDados(A.dado, A.t), v = EMAX(n) + mp, nota = NOTA(v);
     return {k: a.k, n: a.n, e: a.e, nota, g: GRAU(nota), v, dados: n};
   });
   const ord = ax.map(x => x.nota).sort((a, b) => b - a);
@@ -43,7 +43,7 @@ function statsHtml(c, s) {
     <div class="ovr"><b class="ovn">${esc(s.nome || 'Jogador')}</b>${s.imagem ? `<img src="${esc(s.imagem)}" alt="">` : ''}<small>OVERALL</small><strong>${o.ovr}</strong><span class="big g${o.g}">${o.g}</span></div>
     ${radarSvg(o)}
     <details class="como"><summary>Como o overall é calculado</summary>
-      <p class="note">Cada atributo vira uma nota de 1 a 99 pelo valor esperado do teste: maior de N d20 (N = dados do atributo) + total do atributo + média das perícias dele. Nota = 40 + 2,4 × (valor − 11,5). O overall é a média entre a média dos 8 atributos (${o.media}) e a média dos 3 melhores (${o.top}). Notas: S 90+, A 80+, B 70+, C 60+, D 50+, E abaixo.</p>
+      <p class="note">Cada atributo vira uma nota de 1 a 99 pelo valor esperado do teste: maior de N d20 (N = dados do atributo, 1 a cada 4 pontos) + média das perícias dele. Nota = 40 + 3,5 × (valor − 10,5). O overall é a média entre a média dos 8 atributos (${o.media}) e a média dos 3 melhores (${o.top}). Notas: S 90+, A 80+, B 70+, C 60+, D 50+, E abaixo.</p>
       <table class="ini"><tr><th>Atributo</th><th>Dados</th><th>Valor esperado</th><th>Nota</th></tr>${o.ax.map(a => `<tr><td>${a.e} ${esc(a.n)}</td><td>${a.dados}d</td><td>${a.v.toFixed(1)}</td><td>${a.nota} (${a.g})</td></tr>`).join('')}</table>
     </details></div>`;
 }
