@@ -44,7 +44,24 @@ const TIPOS_OF = {
 const TKEY_TIPOS = 'bl-tipos-v1';
 const tiposMeus = () => { try { return Object.assign({posicao: [], chute: [], passe: []}, JSON.parse(localStorage.getItem(TKEY_TIPOS) || '{}')); } catch (e) { return {posicao: [], chute: [], passe: []}; } };
 const tiposSave = m => { try { localStorage.setItem(TKEY_TIPOS, JSON.stringify(m)); } catch (e) {} };
-const tiposDe = cat => [...TIPOS_OF[cat], ...tiposMeus()[cat].map(x => ({...x, g: 'Criados pela mesa', meu: 1}))];
+let TIPOS_CAMP = {};  // campId → {posicao: [{n, d}], chute: [...], passe: [...]} (coluna campanhas.tipos)
+const tiposCampsVis = () => [...new Set([S && S.campId, ...(CAMPS || []).map(x => x.id)].filter(Boolean))];
+const tiposDe = cat => [...TIPOS_OF[cat],
+  ...tiposCampsVis().flatMap(cid => ((TIPOS_CAMP[cid] || {})[cat] || []).map((x, i) => ({...x, g: 'Da campanha ' + ((CINFO[cid] || {}).nome || ''), cid, i}))),
+  ...tiposMeus()[cat].map((x, i) => ({...x, g: 'Criados neste navegador', meu: 1, i}))];
+async function salvaTiposCamp(cid, T) {
+  const {error} = await SB.from('campanhas').update({tipos: T}).eq('id', cid);
+  if (error) { toast(/tipos/.test(error.message || '') ? 'Rode o supabase.sql de novo no Supabase (falta a coluna de tipos).' : 'Não consegui salvar o tipo: ' + error.message); return false; }
+  TIPOS_CAMP[cid] = T; const cp = (CAMPS || []).find(c => c.id === cid); if (cp) cp.tipos = T; if (CINFO[cid]) CINFO[cid].tipos = T; return true;
+}
+async function tipoNovo(dest, cat, n, d) {
+  if (dest === 'local') { const m = tiposMeus(); m[cat].push({n, d}); tiposSave(m); return true; }
+  const T = JSON.parse(JSON.stringify(TIPOS_CAMP[dest] || {})); (T[cat] = T[cat] || []).push({n, d}); return salvaTiposCamp(dest, T);
+}
+async function tipoApaga(dest, cat, i) {
+  if (dest === 'local') { const m = tiposMeus(); m[cat].splice(i, 1); tiposSave(m); return true; }
+  const T = JSON.parse(JSON.stringify(TIPOS_CAMP[dest] || {})); (T[cat] || []).splice(i, 1); return salvaTiposCamp(dest, T);
+}
 function tiposHtml() {
   const sel = S.tipos || {};
   return `<div class="tipos">${Object.entries(TIPO_CATS).map(([cat, C0]) => {
@@ -58,10 +75,11 @@ function tiposHtml() {
   }).join('')}</div>
   <details class="tnovo"><summary>Criar ou apagar um tipo</summary>
     <div class="row" style="align-items:end;margin-top:8px">
+      <label style="flex:0 1 220px">Salvar em<select id="tnDest">${(CAMPS || []).map(c => `<option value="${esc(c.id)}" ${c.id === ESC.camp ? 'selected' : ''}>Campanha ${esc(c.nome)}</option>`).join('')}<option value="local">Só neste navegador</option></select></label>
       <label style="flex:0 1 220px">Categoria<select id="tnCat">${Object.entries(TIPO_CATS).map(([k, x]) => `<option value="${k}">${x.n}</option>`).join('')}</select></label>
       <label style="flex:1 1 200px">Nome<input id="tnNome" placeholder="ex.: Chute de Trivela"></label></div>
     <label style="margin-top:8px">O que dá (efeitos e condições)<textarea id="tnDesc" rows="3"></textarea></label>
     <div class="row" style="margin-top:8px"><button class="sm" data-act="tipoNovo">Criar tipo</button></div>
-    ${Object.keys(TIPO_CATS).flatMap(cat => tiposMeus()[cat].map((x, i) => `<p class="note">${TIPO_CATS[cat].e} ${esc(x.n)} <button class="sm ghost" data-act="tipoDel" data-cat="${cat}" data-i="${i}">Apagar</button></p>`)).join('')}
-    <p class="note">Tipos criados ficam neste navegador. A ficha guarda uma cópia do texto escolhido, então o mestre vê mesmo sem ter o tipo.</p></details>`;
+    ${Object.keys(TIPO_CATS).flatMap(cat => tiposDe(cat).filter(x => x.meu || (x.cid && souMestre(x.cid))).map(x => `<p class="note">${TIPO_CATS[cat].e} ${esc(x.n)} <small>(${esc(x.g)})</small> <button class="sm ghost" data-act="tipoDel" data-cat="${cat}" data-i="${x.i}" data-dest="${esc(x.meu ? 'local' : x.cid)}">Apagar</button></p>`)).join('')}
+    <p class="note">Tipos salvos na campanha aparecem para todos os jogadores dela (só o mestre cria e apaga). A ficha guarda uma cópia do texto escolhido.</p></details>`;
 }

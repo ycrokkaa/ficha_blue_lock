@@ -33,8 +33,8 @@ main.addEventListener('click', async e => {
   // ações que não mexem na ficha aberta
   if (a === 'hNova') { await saveNow(); S = blank(); await saveNow(); location.hash = '#ficha'; render(); refreshChars(); return; }
   if (a === 'hImp') { $('#bIO').click(); return; }
-  if (a === 'tipoNovo') { const cat = $('#tnCat').value, n = $('#tnNome').value.trim(), d = $('#tnDesc').value.trim(); if (!n) { toast('Dê um nome ao tipo.'); return; } const m = tiposMeus(); if (tiposDe(cat).some(x => norm(x.n) === norm(n))) { toast('Já existe um tipo com esse nome.'); return; } m[cat].push({n, d}); tiposSave(m); keepScroll(render); toast('Tipo “' + n + '” criado.'); return; }
-  if (a === 'tipoDel') { const m = tiposMeus(); m[b.dataset.cat].splice(i, 1); tiposSave(m); keepScroll(render); return; }
+  if (a === 'tipoNovo') { const dest = $('#tnDest').value, cat = $('#tnCat').value, n = $('#tnNome').value.trim(), d = $('#tnDesc').value.trim(); if (!n) { toast('Dê um nome ao tipo.'); return; } if (tiposDe(cat).some(x => norm(x.n) === norm(n))) { toast('Já existe um tipo com esse nome.'); return; } if (await tipoNovo(dest, cat, n, d)) { keepScroll(render); toast('Tipo “' + n + '” criado' + (dest === 'local' ? ' neste navegador.' : ' na campanha.')); } return; }
+  if (a === 'tipoDel') { armDel(b, 'Apagar?', async () => { if (await tipoApaga(b.dataset.dest, b.dataset.cat, i)) keepScroll(render); }); return; }
   if (a === 'tipoAtual') { const cat = b.dataset.cat, x = tiposDe(cat).find(t => t.n === S.tipos[cat].n); if (x) { S.tipos[cat] = {n: x.n, d: x.d}; queueSave(); keepScroll(render); } return; }
   if (a === 'hClasses') { location.hash = '#classes'; return; }
   if (a === 'hCamp') { location.hash = '#campanhas'; return; }
@@ -69,7 +69,7 @@ async function campAct(a, b) {
     const nome = ($('#campNome').value || '').trim() || 'Minha campanha';
     const {data, error} = await SB.from('campanhas').insert({nome}).select('id,nome,classes').single();
     if (error) { campMsg = faltaTabela(String(error.message || error.code)) ? 'O banco não tem a tabela de campanhas: rode o arquivo supabase.sql no SQL Editor do Supabase.' : 'Não consegui criar: ' + error.message; render(); return; }
-    (CAMPS = CAMPS || []).push(data); CINFO[data.id] = {nome: data.nome, sou_mestre: true, classes: []}; CLS_CAMP[data.id] = [];
+    (CAMPS = CAMPS || []).push(data); CINFO[data.id] = {nome: data.nome, sou_mestre: true, classes: []}; CLS_CAMP[data.id] = []; TIPOS_CAMP[data.id] = {};
     ESC.camp = data.id; CAMP_FICHAS = []; campMsg = 'Campanha criada. Copie o link e mande para os jogadores.';
   }
   else if (a === 'campCopy') { const l = $('#campLink').textContent; if (!await copia(l, 'Link copiado.')) { const r = document.createRange(); r.selectNodeContents($('#campLink')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Link selecionado: copie com Ctrl+C.'); } return; }

@@ -813,7 +813,7 @@ async function onSession(ses) {
     RB = null;
     acct(`<button class="sm pri" id="bIn">Entrar com Google</button>`);
     if (!lsGet('bl-semconta') || lsGet('bl-convite')) $('#dlgLogin').showModal();
-    CAMPS = null; CLS_CAMP = {}; campTimer(false);
+    CAMPS = null; CLS_CAMP = {}; TIPOS_CAMP = {}; campTimer(false);
     status('sem conta: salvo só neste navegador');
   }
 }
@@ -1048,7 +1048,24 @@ const TIPOS_OF = {
 const TKEY_TIPOS = 'bl-tipos-v1';
 const tiposMeus = () => { try { return Object.assign({posicao: [], chute: [], passe: []}, JSON.parse(localStorage.getItem(TKEY_TIPOS) || '{}')); } catch (e) { return {posicao: [], chute: [], passe: []}; } };
 const tiposSave = m => { try { localStorage.setItem(TKEY_TIPOS, JSON.stringify(m)); } catch (e) {} };
-const tiposDe = cat => [...TIPOS_OF[cat], ...tiposMeus()[cat].map(x => ({...x, g: 'Criados pela mesa', meu: 1}))];
+let TIPOS_CAMP = {};  // campId → {posicao: [{n, d}], chute: [...], passe: [...]} (coluna campanhas.tipos)
+const tiposCampsVis = () => [...new Set([S && S.campId, ...(CAMPS || []).map(x => x.id)].filter(Boolean))];
+const tiposDe = cat => [...TIPOS_OF[cat],
+  ...tiposCampsVis().flatMap(cid => ((TIPOS_CAMP[cid] || {})[cat] || []).map((x, i) => ({...x, g: 'Da campanha ' + ((CINFO[cid] || {}).nome || ''), cid, i}))),
+  ...tiposMeus()[cat].map((x, i) => ({...x, g: 'Criados neste navegador', meu: 1, i}))];
+async function salvaTiposCamp(cid, T) {
+  const {error} = await SB.from('campanhas').update({tipos: T}).eq('id', cid);
+  if (error) { toast(/tipos/.test(error.message || '') ? 'Rode o supabase.sql de novo no Supabase (falta a coluna de tipos).' : 'Não consegui salvar o tipo: ' + error.message); return false; }
+  TIPOS_CAMP[cid] = T; const cp = (CAMPS || []).find(c => c.id === cid); if (cp) cp.tipos = T; if (CINFO[cid]) CINFO[cid].tipos = T; return true;
+}
+async function tipoNovo(dest, cat, n, d) {
+  if (dest === 'local') { const m = tiposMeus(); m[cat].push({n, d}); tiposSave(m); return true; }
+  const T = JSON.parse(JSON.stringify(TIPOS_CAMP[dest] || {})); (T[cat] = T[cat] || []).push({n, d}); return salvaTiposCamp(dest, T);
+}
+async function tipoApaga(dest, cat, i) {
+  if (dest === 'local') { const m = tiposMeus(); m[cat].splice(i, 1); tiposSave(m); return true; }
+  const T = JSON.parse(JSON.stringify(TIPOS_CAMP[dest] || {})); (T[cat] || []).splice(i, 1); return salvaTiposCamp(dest, T);
+}
 function tiposHtml() {
   const sel = S.tipos || {};
   return `<div class="tipos">${Object.entries(TIPO_CATS).map(([cat, C0]) => {
@@ -1062,12 +1079,13 @@ function tiposHtml() {
   }).join('')}</div>
   <details class="tnovo"><summary>Criar ou apagar um tipo</summary>
     <div class="row" style="align-items:end;margin-top:8px">
+      <label style="flex:0 1 220px">Salvar em<select id="tnDest">${(CAMPS || []).map(c => `<option value="${esc(c.id)}" ${c.id === ESC.camp ? 'selected' : ''}>Campanha ${esc(c.nome)}</option>`).join('')}<option value="local">Só neste navegador</option></select></label>
       <label style="flex:0 1 220px">Categoria<select id="tnCat">${Object.entries(TIPO_CATS).map(([k, x]) => `<option value="${k}">${x.n}</option>`).join('')}</select></label>
       <label style="flex:1 1 200px">Nome<input id="tnNome" placeholder="ex.: Chute de Trivela"></label></div>
     <label style="margin-top:8px">O que dá (efeitos e condições)<textarea id="tnDesc" rows="3"></textarea></label>
     <div class="row" style="margin-top:8px"><button class="sm" data-act="tipoNovo">Criar tipo</button></div>
-    ${Object.keys(TIPO_CATS).flatMap(cat => tiposMeus()[cat].map((x, i) => `<p class="note">${TIPO_CATS[cat].e} ${esc(x.n)} <button class="sm ghost" data-act="tipoDel" data-cat="${cat}" data-i="${i}">Apagar</button></p>`)).join('')}
-    <p class="note">Tipos criados ficam neste navegador. A ficha guarda uma cópia do texto escolhido, então o mestre vê mesmo sem ter o tipo.</p></details>`;
+    ${Object.keys(TIPO_CATS).flatMap(cat => tiposDe(cat).filter(x => x.meu || (x.cid && souMestre(x.cid))).map(x => `<p class="note">${TIPO_CATS[cat].e} ${esc(x.n)} <small>(${esc(x.g)})</small> <button class="sm ghost" data-act="tipoDel" data-cat="${cat}" data-i="${x.i}" data-dest="${esc(x.meu ? 'local' : x.cid)}">Apagar</button></p>`)).join('')}
+    <p class="note">Tipos salvos na campanha aparecem para todos os jogadores dela (só o mestre cria e apaga). A ficha guarda uma cópia do texto escolhido.</p></details>`;
 }
 /* ================= CLASSES ================= */
 // Três origens:
@@ -1095,7 +1113,7 @@ const podeEditar = x => x.origem === 'minha' || (x.origem === 'campanha' && souM
 async function loadClassesCamp() {
   if (!SB || !RB) return;
   for (const c of CAMPS || []) CLS_CAMP[c.id] = (c.classes || []).map(migraClasse);
-  for (const f of fichas()) if (f.campId && !CLS_CAMP[f.campId]) { const i = await campInfo(f.campId); if (i) CLS_CAMP[f.campId] = (i.classes || []).map(migraClasse); }
+  for (const f of fichas()) if (f.campId && !CLS_CAMP[f.campId]) { const i = await campInfo(f.campId); if (i) { CLS_CAMP[f.campId] = (i.classes || []).map(migraClasse); TIPOS_CAMP[f.campId] = i.tipos || {}; } }
 }
 async function salvaClassesCamp(cid, L) {
   const {error} = await SB.from('campanhas').update({classes: L}).eq('id', cid);
@@ -1330,9 +1348,10 @@ async function campInfo(id) {
 }
 async function loadCamps() {
   if (!SB || !RB) return;
-  const {data, error} = await SB.from('campanhas').select('id,nome,classes').order('criada_em');
+  let {data, error} = await SB.from('campanhas').select('id,nome,classes,tipos').order('criada_em');
+  if (error && /tipos/.test(error.message || '')) ({data, error} = await SB.from('campanhas').select('id,nome,classes').order('criada_em'));
   if (error) { campMsg = faltaTabela(String(error.message || error.code)) ? 'O banco não tem a tabela de campanhas: rode o arquivo supabase.sql no SQL Editor do Supabase.' : 'Não consegui ler suas campanhas: ' + error.message; CAMPS = []; return; }
-  CAMPS = data || []; for (const c of CAMPS) CINFO[c.id] = {nome: c.nome, sou_mestre: true, classes: c.classes || []};
+  CAMPS = data || []; for (const c of CAMPS) { CINFO[c.id] = {nome: c.nome, sou_mestre: true, classes: c.classes || [], tipos: c.tipos || {}}; TIPOS_CAMP[c.id] = c.tipos || {}; }
   if (!CAMPS.find(c => c.id === ESC.camp)) { ESC.camp = CAMPS[0] ? CAMPS[0].id : ''; escSave(); }
   for (const f of fichas()) if (f.campId && !CINFO[f.campId]) await campInfo(f.campId);
 }
@@ -1429,7 +1448,7 @@ async function handleInvite() {
   const id = lsGet('bl-convite'); if (!id || !SB || !RB) return;
   const info = await campInfo(id);
   if (!info) { localStorage.removeItem('bl-convite'); toast('Convite inválido ou campanha apagada.'); return; }
-  CLS_CAMP[id] = (info.classes || []).map(migraClasse);
+  CLS_CAMP[id] = (info.classes || []).map(migraClasse); TIPOS_CAMP[id] = info.tipos || {};
   if (info.sou_mestre) { localStorage.removeItem('bl-convite'); ESC.camp = id; escSave(); location.hash = '#campanhas'; return; }
   const fs = fichas();
   $('#dlgConv').innerHTML = `<h2>Convite para a campanha</h2><p>Você foi chamado para <b>${esc(info.nome)}</b>. Qual ficha entra nela?</p>
@@ -1481,8 +1500,8 @@ main.addEventListener('click', async e => {
   // ações que não mexem na ficha aberta
   if (a === 'hNova') { await saveNow(); S = blank(); await saveNow(); location.hash = '#ficha'; render(); refreshChars(); return; }
   if (a === 'hImp') { $('#bIO').click(); return; }
-  if (a === 'tipoNovo') { const cat = $('#tnCat').value, n = $('#tnNome').value.trim(), d = $('#tnDesc').value.trim(); if (!n) { toast('Dê um nome ao tipo.'); return; } const m = tiposMeus(); if (tiposDe(cat).some(x => norm(x.n) === norm(n))) { toast('Já existe um tipo com esse nome.'); return; } m[cat].push({n, d}); tiposSave(m); keepScroll(render); toast('Tipo “' + n + '” criado.'); return; }
-  if (a === 'tipoDel') { const m = tiposMeus(); m[b.dataset.cat].splice(i, 1); tiposSave(m); keepScroll(render); return; }
+  if (a === 'tipoNovo') { const dest = $('#tnDest').value, cat = $('#tnCat').value, n = $('#tnNome').value.trim(), d = $('#tnDesc').value.trim(); if (!n) { toast('Dê um nome ao tipo.'); return; } if (tiposDe(cat).some(x => norm(x.n) === norm(n))) { toast('Já existe um tipo com esse nome.'); return; } if (await tipoNovo(dest, cat, n, d)) { keepScroll(render); toast('Tipo “' + n + '” criado' + (dest === 'local' ? ' neste navegador.' : ' na campanha.')); } return; }
+  if (a === 'tipoDel') { armDel(b, 'Apagar?', async () => { if (await tipoApaga(b.dataset.dest, b.dataset.cat, i)) keepScroll(render); }); return; }
   if (a === 'tipoAtual') { const cat = b.dataset.cat, x = tiposDe(cat).find(t => t.n === S.tipos[cat].n); if (x) { S.tipos[cat] = {n: x.n, d: x.d}; queueSave(); keepScroll(render); } return; }
   if (a === 'hClasses') { location.hash = '#classes'; return; }
   if (a === 'hCamp') { location.hash = '#campanhas'; return; }
@@ -1517,7 +1536,7 @@ async function campAct(a, b) {
     const nome = ($('#campNome').value || '').trim() || 'Minha campanha';
     const {data, error} = await SB.from('campanhas').insert({nome}).select('id,nome,classes').single();
     if (error) { campMsg = faltaTabela(String(error.message || error.code)) ? 'O banco não tem a tabela de campanhas: rode o arquivo supabase.sql no SQL Editor do Supabase.' : 'Não consegui criar: ' + error.message; render(); return; }
-    (CAMPS = CAMPS || []).push(data); CINFO[data.id] = {nome: data.nome, sou_mestre: true, classes: []}; CLS_CAMP[data.id] = [];
+    (CAMPS = CAMPS || []).push(data); CINFO[data.id] = {nome: data.nome, sou_mestre: true, classes: []}; CLS_CAMP[data.id] = []; TIPOS_CAMP[data.id] = {};
     ESC.camp = data.id; CAMP_FICHAS = []; campMsg = 'Campanha criada. Copie o link e mande para os jogadores.';
   }
   else if (a === 'campCopy') { const l = $('#campLink').textContent; if (!await copia(l, 'Link copiado.')) { const r = document.createRange(); r.selectNodeContents($('#campLink')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Link selecionado: copie com Ctrl+C.'); } return; }

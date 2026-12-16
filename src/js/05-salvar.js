@@ -89,7 +89,7 @@ async function onSession(ses) {
     RB = null;
     acct(`<button class="sm pri" id="bIn">Entrar com Google</button>`);
     if (!lsGet('bl-semconta') || lsGet('bl-convite')) $('#dlgLogin').showModal();
-    CAMPS = null; CLS_CAMP = {}; campTimer(false);
+    CAMPS = null; CLS_CAMP = {}; TIPOS_CAMP = {}; campTimer(false);
     status('sem conta: salvo só neste navegador');
   }
 }

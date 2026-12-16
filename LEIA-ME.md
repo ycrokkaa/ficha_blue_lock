@@ -94,4 +94,4 @@ Cada partida encerrada gera um **cartão de resultado** (PNG 1080×1080 com as c
 
 ## Posição, tipo de chute e tipo de passe
 
-Na Ficha, a seção **Posição e especialidades** tem três escolhas com os textos do Discord (#sistema › Posições, Finalizações, Passes). O texto escolhido fica destacado e a ficha guarda uma cópia dele. **Os bônus não somam sozinhos**: o jogador lança na ficha. Em "Criar ou apagar um tipo" dá para criar posições e variações novas (ficam no navegador de quem criou). Os textos oficiais estão em `src/js/08b-tipos.js`.
+Na Ficha, a seção **Posição e especialidades** tem três escolhas com os textos do Discord (#sistema › Posições, Finalizações, Passes). O texto escolhido fica destacado e a ficha guarda uma cópia dele. **Os bônus não somam sozinhos**: o jogador lança na ficha. Em "Criar ou apagar um tipo" o mestre cria posições e variações novas na campanha (coluna `campanhas.tipos`, todos os jogadores da campanha veem) ou só no navegador. Os textos oficiais estão em `src/js/08b-tipos.js`.

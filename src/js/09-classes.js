@@ -24,7 +24,7 @@ const podeEditar = x => x.origem === 'minha' || (x.origem === 'campanha' && souM
 async function loadClassesCamp() {
   if (!SB || !RB) return;
   for (const c of CAMPS || []) CLS_CAMP[c.id] = (c.classes || []).map(migraClasse);
-  for (const f of fichas()) if (f.campId && !CLS_CAMP[f.campId]) { const i = await campInfo(f.campId); if (i) CLS_CAMP[f.campId] = (i.classes || []).map(migraClasse); }
+  for (const f of fichas()) if (f.campId && !CLS_CAMP[f.campId]) { const i = await campInfo(f.campId); if (i) { CLS_CAMP[f.campId] = (i.classes || []).map(migraClasse); TIPOS_CAMP[f.campId] = i.tipos || {}; } }
 }
 async function salvaClassesCamp(cid, L) {
   const {error} = await SB.from('campanhas').update({classes: L}).eq('id', cid);

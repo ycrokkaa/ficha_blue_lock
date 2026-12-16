@@ -12,9 +12,10 @@ async function campInfo(id) {
 }
 async function loadCamps() {
   if (!SB || !RB) return;
-  const {data, error} = await SB.from('campanhas').select('id,nome,classes').order('criada_em');
+  let {data, error} = await SB.from('campanhas').select('id,nome,classes,tipos').order('criada_em');
+  if (error && /tipos/.test(error.message || '')) ({data, error} = await SB.from('campanhas').select('id,nome,classes').order('criada_em'));
   if (error) { campMsg = faltaTabela(String(error.message || error.code)) ? 'O banco não tem a tabela de campanhas: rode o arquivo supabase.sql no SQL Editor do Supabase.' : 'Não consegui ler suas campanhas: ' + error.message; CAMPS = []; return; }
-  CAMPS = data || []; for (const c of CAMPS) CINFO[c.id] = {nome: c.nome, sou_mestre: true, classes: c.classes || []};
+  CAMPS = data || []; for (const c of CAMPS) { CINFO[c.id] = {nome: c.nome, sou_mestre: true, classes: c.classes || [], tipos: c.tipos || {}}; TIPOS_CAMP[c.id] = c.tipos || {}; }
   if (!CAMPS.find(c => c.id === ESC.camp)) { ESC.camp = CAMPS[0] ? CAMPS[0].id : ''; escSave(); }
   for (const f of fichas()) if (f.campId && !CINFO[f.campId]) await campInfo(f.campId);
 }
@@ -111,7 +112,7 @@ async function handleInvite() {
   const id = lsGet('bl-convite'); if (!id || !SB || !RB) return;
   const info = await campInfo(id);
   if (!info) { localStorage.removeItem('bl-convite'); toast('Convite inválido ou campanha apagada.'); return; }
-  CLS_CAMP[id] = (info.classes || []).map(migraClasse);
+  CLS_CAMP[id] = (info.classes || []).map(migraClasse); TIPOS_CAMP[id] = info.tipos || {};
   if (info.sou_mestre) { localStorage.removeItem('bl-convite'); ESC.camp = id; escSave(); location.hash = '#campanhas'; return; }
   const fs = fichas();
   $('#dlgConv').innerHTML = `<h2>Convite para a campanha</h2><p>Você foi chamado para <b>${esc(info.nome)}</b>. Qual ficha entra nela?</p>

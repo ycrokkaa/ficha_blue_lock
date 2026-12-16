@@ -44,6 +44,7 @@ create table if not exists public.campanhas (
   criada_em timestamptz not null default now()
 );
 alter table public.campanhas add column if not exists classes jsonb not null default '[]'::jsonb;
+alter table public.campanhas add column if not exists tipos jsonb not null default '{}'::jsonb;  -- posições e tipos de chute/passe criados pelo mestre
 alter table public.campanhas add column if not exists torneio jsonb not null default '{}'::jsonb;  -- torneio por fases (só o mestre, pela RLS da tabela)
 alter table public.campanhas enable row level security;
 
@@ -64,13 +65,13 @@ create policy "mestre lê as fichas da campanha" on public.fichas
   for select to authenticated
   using (campanha_id in (select c.id from public.campanhas c where c.mestre_id = (select auth.uid())));
 
--- Quem tem o link descobre o nome da campanha, se é o mestre dela e as classes que ela usa.
+-- Quem tem o link descobre o nome da campanha, se é o mestre dela e as classes e tipos que ela usa.
 drop function if exists public.campanha_info(uuid);
 create or replace function public.campanha_info(cid uuid)
-returns table (nome text, sou_mestre boolean, classes jsonb)
+returns table (nome text, sou_mestre boolean, classes jsonb, tipos jsonb)
 language sql stable security definer set search_path = ''
 as $$
-  select c.nome, c.mestre_id = auth.uid(), c.classes from public.campanhas c where c.id = cid;
+  select c.nome, c.mestre_id = auth.uid(), c.classes, c.tipos from public.campanhas c where c.id = cid;
 $$;
 revoke all on function public.campanha_info(uuid) from public, anon;
 grant execute on function public.campanha_info(uuid) to authenticated;
