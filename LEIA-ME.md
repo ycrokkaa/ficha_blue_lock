@@ -90,4 +90,4 @@ Aba **Torneio**. Salva na campanha selecionada (coluna `campanhas.torneio`, só 
 - **Rouba-jogador**: quem vence escolhe um jogador do perdedor. O time que chega ao tamanho-alvo se classifica; abaixo do mínimo, cai.
 - **Desafio individual**: meta de gols por jogador.
 - **Mata-mata**: partidas avulsas, quem vence passa.
-Cada partida encerrada gera um **cartão de resultado** (PNG 1080×1080 com as cores dos times, placar, pontos e gols com BL) para baixar. O ranking soma BL por gol e por vitória (valores configuráveis).
+Cada partida encerrada gera um **cartão de resultado** (PNG 1080×1080 com as cores dos times, placar, pontos, gols e assistências com BL) para baixar. O ranking soma BL por gol (300), por assistência (150) e por vitória (0), todos configuráveis.

@@ -420,8 +420,9 @@ b.ok{color:var(--ok)}b.cai{color:var(--hot)}
 .ph .x{font:400 20px var(--fd);color:var(--mut)}
 .gols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
 .gl{display:flex;flex-direction:column;gap:4px}
-.gl label{flex:none;color:var(--ink);font-size:13px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
-.gl input{width:70px}
+.glr,.glh{display:grid;grid-template-columns:1fr 64px 64px;gap:6px;align-items:center;font-size:13px;font-weight:600}
+.glh{font:700 10px var(--fm);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}.glh::before{content:''}
+.glh span{text-align:center}
 .avanca{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 img.cartao{width:100%;height:auto;display:block;border-radius:var(--r)}
 </style>
@@ -1578,7 +1579,7 @@ function statsHtml(c, s) {
    • Desafio individual (1ª etapa da 2ª seleção): cada jogador precisa marcar a meta de gols sozinho.
    • Mata-mata (jogo decisivo): partidas avulsas, quem vence passa.
    Salva na campanha (só o mestre lê e escreve, pela RLS) ou, sem login, neste navegador. */
-const T0 = () => ({nome: 'Torneio Blue Lock', blGol: 300, blVit: 0, times: [], fases: [], fase: ''});
+const T0 = () => ({nome: 'Torneio Blue Lock', blGol: 300, blAst: 150, blVit: 0, times: [], fases: [], fase: ''});
 const FTIPOS = {
   liga: {n: 'Pontos corridos', d: 'Todos contra todos. Vitória 3, empate 1, derrota 0. Os primeiros avançam e o artilheiro de cada time eliminado também (como na 1ª seleção).'},
   rouba: {n: 'Rouba-jogador', d: 'Quem vence escolhe um jogador do time perdedor. O time que chega ao tamanho-alvo se classifica; quem fica abaixo do mínimo é eliminado (como na 2ª seleção).'},
@@ -1650,12 +1651,13 @@ function classificados(f) {
 }
 function ranking() {
   const R = {};
-  const add = (id, k, v) => { R[id] = R[id] || {id, g: 0, j: 0, v: 0, bl: 0}; R[id][k] += v; };
+  const add = (id, k, v) => { R[id] = R[id] || {id, g: 0, a: 0, j: 0, v: 0, bl: 0}; R[id][k] += v; };
   for (const f of T.fases) {
     for (const p of f.partidas) {
       if (!p.feita) continue; const w = venc(p);
       for (const [lado, tid] of [['ra', p.a], ['rb', p.b]]) for (const jid of p[lado] || []) { add(jid, 'j', 1); if (w === tid) { add(jid, 'v', 1); add(jid, 'bl', num(T.blVit)); } }
       for (const x of p.gols || []) { add(x.j, 'g', num(x.q)); add(x.j, 'bl', num(x.q) * num(T.blGol)); }
+      for (const x of p.ast || []) { add(x.j, 'a', num(x.q)); add(x.j, 'bl', num(x.q) * num(T.blAst)); }
     }
     if (f.tipo === 'solo') for (const [jid, v] of Object.entries(f.solo || {})) { add(jid, 'g', num(v)); add(jid, 'bl', num(v) * num(T.blGol)); }
   }
@@ -1674,6 +1676,7 @@ function vTorneio() {
       ${ms.length ? `<label style="flex:1 1 200px">Campanha<select id="tCampSel">${ms.map(m => `<option value="${esc(m.id)}" ${m.id === ESC.camp ? 'selected' : ''}>${esc(m.nome)}</option>`).join('')}</select></label>` : ''}
       <label style="flex:2 1 220px">Nome do torneio${tIn('nome', T.nome)}</label>
       <label style="flex:0 1 130px">BL por gol${tIn('blGol', T.blGol, 'type="number"')}</label>
+      <label style="flex:0 1 150px">BL por assistência${tIn('blAst', T.blAst, 'type="number"')}</label>
       <label style="flex:0 1 150px">BL por vitória${tIn('blVit', T.blVit, 'type="number"')}</label></div>
     <p class="note">${onde} <span id="tMsg">${esc(tMsg)}</span></p></section>
   <section class="p c12"><h2>Times <small>${T.times.length}</small></h2>
@@ -1729,8 +1732,8 @@ function vFase(f) {
 function vPartidaT(f, i, p, k) {
   const ts = f.times.map(id => tTime(id)).filter(Boolean), A = tTime(p.a), B = tTime(p.b), base = `fases.${i}.partidas.${k}`;
   const opt = sel => `<option value="">— time —</option>${ts.map(t => `<option value="${esc(t.id)}" ${t.id === sel ? 'selected' : ''}>${esc(t.n)}</option>`).join('')}`;
-  const gq = jid => ((p.gols || []).find(x => x.j === jid) || {}).q || '';
-  const lado = (t, lbl) => t ? `<div class="gl"><b>${lbl} · ${esc(t.n)}</b>${t.jog.map(j => `<label>${esc(j.n)}<input type="number" min="0" data-tgol="${esc(j.id)}" data-pi="${i}.${k}" data-tid="${esc(t.id)}" value="${esc(gq(j.id))}" aria-label="Gols de ${esc(j.n)}"></label>`).join('')}</div>` : '';
+  const gq = (jid, l = 'gols') => ((p[l] || []).find(x => x.j === jid) || {}).q || '';
+  const lado = (t, lbl) => t ? `<div class="gl"><b>${lbl} · ${esc(t.n)}</b><span class="glh"><span>Gols</span><span>Assist.</span></span>${t.jog.map(j => `<div class="glr"><span>${esc(j.n)}</span><input type="number" min="0" data-tgol="${esc(j.id)}" data-l="gols" data-pi="${i}.${k}" data-tid="${esc(t.id)}" value="${esc(gq(j.id))}" aria-label="Gols de ${esc(j.n)}"><input type="number" min="0" data-tgol="${esc(j.id)}" data-l="ast" data-pi="${i}.${k}" data-tid="${esc(t.id)}" value="${esc(gq(j.id, 'ast'))}" aria-label="Assistências de ${esc(j.n)}"></div>`).join('')}</div>` : '';
   const soma = (p.gols || []).reduce((s, x) => s + (x.t === p.a ? num(x.q) : 0), 0), somb = (p.gols || []).reduce((s, x) => s + (x.t === p.b ? num(x.q) : 0), 0);
   const aviso = p.feita && (soma !== num(p.ga) || somb !== num(p.gb)) ? `<p class="warn">Os gols por jogador (${soma} × ${somb}) não batem com o placar.</p>` : '';
   const w = venc(p), perd = w && w !== 'empate' ? (w === p.a ? B : A) : null;
@@ -1740,7 +1743,7 @@ function vPartidaT(f, i, p, k) {
       <input type="number" min="0" data-t="${base}.ga" value="${esc(p.ga)}" aria-label="Gols do time A" class="g"><span class="x">×</span><input type="number" min="0" data-t="${base}.gb" value="${esc(p.gb)}" aria-label="Gols do time B" class="g">
       <select data-t="${base}.b" data-tr aria-label="Time B">${opt(p.b)}</select>
       <input type="date" data-t="${base}.data" value="${esc(p.data)}" aria-label="Data"></div>
-    <details><summary>Gols por jogador${(p.gols || []).length ? ` (${(p.gols || []).map(x => `${esc(nomeJ(x.j))}${num(x.q) > 1 ? ' ×' + num(x.q) : ''}`).join(', ')})` : ''}</summary><div class="gols">${lado(A, 'A')}${lado(B, 'B')}</div></details>
+    <details><summary>Gols e assistências${(p.gols || []).length ? ` (${(p.gols || []).map(x => `${esc(nomeJ(x.j))}${num(x.q) > 1 ? ' ×' + num(x.q) : ''}`).join(', ')})` : ''}</summary><div class="gols">${lado(A, 'A')}${lado(B, 'B')}</div></details>
     ${aviso}<div class="row" style="align-items:end;gap:8px">
       <label class="chk"><input type="checkbox" data-t="${base}.feita" ${p.feita ? 'checked' : ''} data-tr data-tfeita="${i}.${k}"> Partida encerrada</label>${roubo}
       ${p.feita && A && B ? `<button class="sm pri" data-ta="cartao" data-pi="${i}.${k}">Ver resultado</button>` : ''}
@@ -1749,8 +1752,8 @@ function vPartidaT(f, i, p, k) {
 function vRanking() {
   const R = ranking(); if (!R.length) return '';
   return `<section class="p c12"><h2>Ranking dos jogadores <small>BL acumulado no torneio</small></h2>
-    <div class="scroll"><table class="liga"><tr><th>#</th><th>Jogador</th><th>Time</th><th>Jogos</th><th>Vitórias</th><th>Gols</th><th>BL</th></tr>
-    ${R.map((r, k) => { const x = tJog(r.id); return `<tr><td>${k + 1}</td><td>${esc(x.j.n)}</td><td>${chipT(x.t.id)}</td><td>${r.j}</td><td>${r.v}</td><td>${r.g}</td><td><b>${r.bl.toLocaleString('pt-BR')}</b></td></tr>`; }).join('')}</table></div></section>`;
+    <div class="scroll"><table class="liga"><tr><th>#</th><th>Jogador</th><th>Time</th><th>Jogos</th><th>Vitórias</th><th>Gols</th><th>Assist.</th><th>BL</th></tr>
+    ${R.map((r, k) => { const x = tJog(r.id); return `<tr><td>${k + 1}</td><td>${esc(x.j.n)}</td><td>${chipT(x.t.id)}</td><td>${r.j}</td><td>${r.v}</td><td>${r.g}</td><td>${r.a}</td><td><b>${r.bl.toLocaleString('pt-BR')}</b></td></tr>`; }).join('')}</table></div></section>`;
 }
 /* ---------- cartão de resultado (canvas, baixa como PNG) ---------- */
 function cartao(f, p) {
@@ -1775,7 +1778,9 @@ function cartao(f, p) {
     txt(lbl(t), x, 626, `700 30px ${fb}`, '#fff');
   }
   txt('VS', W / 2, 552, `56px ${fd}`);
-  const lista = t => (p.gols || []).filter(x => x.t === t.id && num(x.q) > 0).map(x => `${nomeJ(x.j).toUpperCase()}${num(x.q) > 1 ? ' ×' + num(x.q) : ''}${num(T.blGol) ? ` (+${(num(x.q) * num(T.blGol)).toLocaleString('pt-BR')} BL)` : ''}`);
+  const bl = v => v ? ` (+${v.toLocaleString('pt-BR')} BL)` : '';
+  const lista = t => [...(p.gols || []).filter(x => x.t === t.id && num(x.q) > 0).map(x => `⚽ ${nomeJ(x.j).toUpperCase()}${num(x.q) > 1 ? ' ×' + num(x.q) : ''}${bl(num(x.q) * num(T.blGol))}`),
+    ...(p.ast || []).filter(x => x.t === t.id && num(x.q) > 0).map(x => `${nomeJ(x.j).toUpperCase()} · ASSIST.${num(x.q) > 1 ? ' ×' + num(x.q) : ''}${bl(num(x.q) * num(T.blAst))}`)];
   for (const [t, x] of [[A, W * 0.26], [B, W * 0.74]]) lista(t).slice(0, 8).forEach((s, k) => { let z = 34; g.font = `700 ${z}px ${fb}`; while (g.measureText(s).width > 440 && z > 18) { z -= 2; g.font = `700 ${z}px ${fb}`; } g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(s, x, 700 + k * 46); });
   if (f.tipo === 'rouba' && p.roubo && w && w !== 'empate') txt(`${tTime(w).n.toUpperCase()} LEVA ${nomeJ(p.roubo).toUpperCase()}`, W / 2, 1040, `700 30px ${fb}`, '#fff');
   return cv;
@@ -1833,7 +1838,8 @@ main.addEventListener('input', e => {
   }
   if (t.dataset.tgol) {
     const [fi, pi] = t.dataset.pi.split('.').map(Number), p = T.fases[fi].partidas[pi];
-    p.gols = (p.gols || []).filter(x => x.j !== t.dataset.tgol); if (num(t.value) > 0) p.gols.push({j: t.dataset.tgol, t: t.dataset.tid, q: num(t.value)});
+    const l = t.dataset.l === 'ast' ? 'ast' : 'gols';
+    p[l] = (p[l] || []).filter(x => x.j !== t.dataset.tgol); if (num(t.value) > 0) p[l].push({j: t.dataset.tgol, t: t.dataset.tid, q: num(t.value)});
     tSave();
   }
 });
