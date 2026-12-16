@@ -72,3 +72,22 @@ Todas as cores, fontes, raios e sombras são variáveis CSS em `:root` (`src/css
 
 Contraste: todos os pares de texto passam WCAG AA (4,5:1) e bordas de campo 3:1. Com `prefers-reduced-motion`, animações e transições são desligadas.
 Novo tema: copie um bloco em `05-temas.css`, adicione a entrada em `BL_TEMAS` no `src/00-head.html` e rode `sh build.sh`.
+
+## Estatísticas (overall e gráfico)
+
+Na aba Ficha, a seção **Estatísticas** mostra o overall e um radar de 8 pontas (os 8 atributos), com nota de 1 a 99 e letra (S 90+, A 80+, B 70+, C 60+, D 50+, E abaixo).
+- Valor esperado de cada atributo = maior de N d20 (N = dados do atributo) + total do atributo + média das perícias dele.
+- Nota = 40 + 2,4 × (valor − 11,5). Atributo +1 sem perícia vale 40.
+- Overall = média entre a média dos 8 atributos e a média dos 3 melhores (a "arma" do jogador pesa mais).
+- Suposição: no teste o jogador rola os dados do atributo e fica com o maior, como em sistemas de "N d20, pega o maior". Se a mesa usar outra regra, mude `EMAX` em `src/js/18-overall.js`.
+
+Balanceamento das 56 classes: todas dão exatamente +9 em atributos e +21 em perícias, então o total é igual. A diferença está na distribuição: Velocidade aparece em quase todas, Técnica em muitas, e **Controle não recebe bônus de nenhuma classe** (só as perícias dele). Por isso Controle tende a ser o ponto baixo do gráfico.
+
+## Torneio (área do mestre)
+
+Aba **Torneio**. Salva na campanha selecionada (coluna `campanhas.torneio`, só o mestre lê e escreve) ou, sem login, neste navegador. Times com nome, cor e jogadores (fichas da campanha ou NPCs). Fases com os formatos das seleções do anime:
+- **Pontos corridos**: todos contra todos, 3/1/0, desempate por vitórias, saldo e gols pró. Os N primeiros avançam e, se marcado, o artilheiro de cada time eliminado também.
+- **Rouba-jogador**: quem vence escolhe um jogador do perdedor. O time que chega ao tamanho-alvo se classifica; abaixo do mínimo, cai.
+- **Desafio individual**: meta de gols por jogador.
+- **Mata-mata**: partidas avulsas, quem vence passa.
+Cada partida encerrada gera um **cartão de resultado** (PNG 1080×1080 com as cores dos times, placar, pontos e gols com BL) para baixar. O ranking soma BL por gol e por vitória (valores configuráveis).

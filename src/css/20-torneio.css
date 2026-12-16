@@ -1,0 +1,38 @@
+/* ================= TORNEIO ================= */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tcard{border:var(--bw) solid var(--line2);border-top:6px solid var(--tc);border-radius:var(--r);background:var(--bg2);padding:10px;display:flex;flex-direction:column;gap:8px}
+.tch{display:flex;gap:6px;align-items:center}
+.tch input[type=color]{width:42px;height:34px;padding:2px;flex:none;cursor:pointer}
+.tch input:not([type=color]){font-family:var(--fd);text-transform:var(--fd-case);letter-spacing:var(--fd-track);font-size:16px}
+.tjog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.tjog li{display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:14px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.tjog li .del{margin-left:auto}
+.tchip{display:inline-block;padding:2px 9px;border-radius:var(--pill);background:var(--tc,var(--p2));color:var(--tt,var(--ink));font:700 12px var(--fb);border:1px solid var(--line2);white-space:nowrap}
+.tchip.solo{background:var(--gold);color:var(--on-gold)}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ftabs [role=tab]{padding:6px 12px}
+.ftabs [role=tab].on{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.fase{border-top:1px solid var(--line);padding-top:10px}
+.chk{flex:none;margin-top:0;display:inline-flex;align-items:center;gap:6px;flex-direction:row;font-weight:600}
+.chk input{width:18px;height:18px}
+table.liga{width:100%;border-collapse:collapse}
+table.liga th,table.liga td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
+table.liga th{font:700 11px var(--fm);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+table.liga td:nth-child(2),table.liga th:nth-child(2){text-align:left}
+table.liga tr.sobe td:first-child{box-shadow:inset 4px 0 0 var(--ok);font-weight:800}
+table.liga tr.cai td{color:var(--mut)}
+.tmini{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+b.ok{color:var(--ok)}b.cai{color:var(--hot)}
+.plist{display:flex;flex-direction:column;gap:10px}
+.part{border:var(--bw) solid var(--line2);border-left:6px solid var(--ca);border-right:6px solid var(--cb);border-radius:var(--r);padding:10px;background:var(--bg2);display:flex;flex-direction:column;gap:8px}
+.part.feita{background:var(--p)}
+.ph{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ph select{flex:1 1 140px}.ph input[type=date]{flex:0 1 160px}
+.ph .g{width:64px;text-align:center;font:400 22px var(--fd)}
+.ph .x{font:400 20px var(--fd);color:var(--mut)}
+.gols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+.gl{display:flex;flex-direction:column;gap:4px}
+.gl label{flex:none;color:var(--ink);font-size:13px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
+.gl input{width:70px}
+.avanca{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+img.cartao{width:100%;height:auto;display:block;border-radius:var(--r)}

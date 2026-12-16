@@ -44,6 +44,7 @@ create table if not exists public.campanhas (
   criada_em timestamptz not null default now()
 );
 alter table public.campanhas add column if not exists classes jsonb not null default '[]'::jsonb;
+alter table public.campanhas add column if not exists torneio jsonb not null default '{}'::jsonb;  -- torneio por fases (só o mestre, pela RLS da tabela)
 alter table public.campanhas enable row level security;
 
 drop policy if exists "mestre gerencia a campanha" on public.campanhas;

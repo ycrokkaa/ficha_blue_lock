@@ -58,6 +58,7 @@ function vFicha() {
     <div class="scroll"><table class="atr"><thead><tr><th>Atributo</th><th>Base</th><th>Total</th><th>Dado</th><th>De onde veio</th></tr></thead><tbody>${atrs}</tbody></table></div>
     ${cl ? `<label class="chk">${inp('togs.passiva', 'checkbox', 'data-r')} Somar nos totais os “+N em X” da passiva (${esc(cl.passiva.n || 'sem nome')})</label>` : ''}
   </section>
+  <section class="p c12"><h2>Estatísticas <small>overall e gráfico calculados pela ficha</small></h2><div id="statsBox">${statsHtml(C, S)}</div></section>
   <section class="p c12"><h2>Perícias <small>o total não soma o atributo: regra em aberto</small></h2><div class="pgrid">${pers}${extras}</div></section>
   ${escolhas}
   <section class="p c6"><h2>👕 Posição</h2>${ta('posicaoTxt', 'Como joga, onde fica em campo…')}</section>

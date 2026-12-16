@@ -1,7 +1,7 @@
 /* ================= RENDER ================= */
 let C = {A: {}, P: {}, avisos: []};
 const route = () => (location.hash || '#inicio').slice(1).split('?')[0];
-const VIEWS = () => ({inicio: vHome, ficha: vFicha, habilidades: vHabs, classes: vClasses, campanhas: vCamp});
+const VIEWS = () => ({inicio: vHome, ficha: vFicha, habilidades: vHabs, classes: vClasses, campanhas: vCamp, torneio: vTorneio});
 let rendering = false;
 function render() {
   if (rendering) return; rendering = true;
@@ -20,6 +20,7 @@ function render_() {
   const daFicha = ['ficha', 'habilidades'].includes(r);
   $('#main').innerHTML = S._vazia && daFicha ? vSemFicha() : (VIEWS()[r] || vHome)();
   if (r === 'campanhas') enterCamp(); else campTimer(false);
+  if (r === 'torneio') enterTorneio();
   upd();
 }
 function flat() {
@@ -34,5 +35,6 @@ function flat() {
 }
 function upd() {
   C = calc(S); const m = flat();
+  const sb = $('#statsBox'); if (sb) { const op = sb.querySelector('details[open]'); sb.innerHTML = statsHtml(C, S); if (op) sb.querySelector('details').open = true; }
   document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; if (!(k in m)) return; if (el.dataset.ph !== undefined) el.placeholder = m[k]; else el.textContent = m[k]; });
 }

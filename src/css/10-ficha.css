@@ -120,3 +120,22 @@ details.hab.own label{margin-top:6px}
 table.ini{width:100%;border-collapse:collapse;margin-top:4px}
 table.ini th,table.ini td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
 table.ini th{color:var(--mut);font:700 11px var(--fm);letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- estatísticas (overall + radar) ---------- */
+.stats{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,420px) 1fr;gap:18px;align-items:center}
+.ovr{display:flex;flex-direction:column;align-items:center;gap:4px;border:var(--bw) solid var(--line2);border-radius:var(--r);background:var(--bg2);padding:14px 10px;text-align:center}
+.ovr .ovn{font:var(--fd);font-family:var(--fd);font-size:20px;text-transform:var(--fd-case);letter-spacing:var(--fd-track);line-height:1.05}
+.ovr img{width:72px;height:72px;object-fit:cover;border-radius:var(--r);border:1px solid var(--line2)}
+.ovr small{font:700 11px var(--fm);letter-spacing:.14em;color:var(--mut)}
+.ovr strong{font:400 40px/1 var(--fd);color:var(--ink)}
+.ovr .big{font:400 64px/1 var(--fd)}
+.radar{width:100%;height:auto;display:block;overflow:visible}
+.radar .rg{fill:none;stroke:var(--line2);stroke-width:1}
+.radar .rv{fill:var(--tint);stroke:var(--acc2);stroke-width:2.5;stroke-linejoin:round}
+.radar text{text-anchor:middle;fill:var(--ink)}
+.radar .rl{font:700 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;fill:var(--mut)}
+.radar .rgr{font:400 20px var(--fd)}
+.radar .rn{font:700 10px var(--fm);fill:var(--ink2)}
+.gS{color:var(--hot);fill:var(--hot)}.gA{color:var(--acc2);fill:var(--acc2)}.gB{color:var(--ok);fill:var(--ok)}.gC{color:var(--gold-ink);fill:var(--gold-ink)}.gD,.gE{color:var(--mut);fill:var(--mut)}
+.como{align-self:start}
+@media (max-width:860px){.stats{grid-template-columns:1fr}.ovr{flex-direction:row;flex-wrap:wrap;justify-content:center}}
