@@ -1,7 +1,7 @@
 /* ================= RENDER ================= */
 let C = {A: {}, P: {}, avisos: []};
 const route = () => (location.hash || '#inicio').slice(1).split('?')[0];
-const VIEWS = () => ({inicio: vHome, ficha: vFicha, habilidades: vHabs, classes: vClasses, campanhas: vCamp, torneio: vTorneio});
+const VIEWS = () => ({inicio: vHome, ficha: vFicha, jogo: vJogo, habilidades: vHabs, classes: vClasses, campanhas: vCamp, torneio: vTorneio});
 let rendering = false;
 function render() {
   if (rendering) return; rendering = true;
@@ -15,9 +15,9 @@ function vSemFicha() {
     <div class="row" style="margin-top:10px"><button class="pri" data-act="hNova">Criar ficha</button><button class="ghost" data-act="hImp">Importar ficha</button></div></section></div>`;
 }
 function render_() {
-  C = calc(S); const r = route();
+  C = calc(S); const r = route(); document.body.dataset.aba = r;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.getAttribute('href') === '#' + r; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const daFicha = ['ficha', 'habilidades'].includes(r);
+  const daFicha = ['ficha', 'jogo', 'habilidades'].includes(r);
   $('#main').innerHTML = S._vazia && daFicha ? vSemFicha() : (VIEWS()[r] || vHome)();
   if (r === 'campanhas') enterCamp(); else campTimer(false);
   if (r === 'torneio') enterTorneio();

@@ -36,6 +36,10 @@ Cada classe tem número, emoji, imagem, bônus em atributos, bônus em perícias
 6. **Passiva:** linhas `+3 em Cabeceio` (e `+3 em X e +3 em Y`) somam sozinhas (dá para desligar na ficha). Linhas com escolha e habilidades ativas não somam: são situacionais.
 7. **Custo “10/12 FOL”:** cada número vira um botão (“Usar −10”, “Usar −12”). Custo “X+2” não vira botão: use o campo Gastar.
 
+## Aba Jogo (escudo do jogador)
+
+Consulta rápida durante a partida: Fôlego grande com os botões de gastar e recuperar, e cada perícia com a rolagem pronta (`2d20+7`). Usa os mesmos cálculos da Ficha e não edita nada além do Fôlego. Perícias “Da classe” mostram só o bônus, porque não têm atributo definido. A exaustão aparece como aviso e não é descontada das rolagens.
+
 ## Escudo do mestre
 
 Na aba **Campanhas**, o mestre vê as fichas da campanha ao vivo (atualiza a cada 10 s): Fôlego com barra, últimas habilidades usadas, Ego, Despertar, atributos e perícias. Embaixo, a **Partida**: placar, rodada e adversários/NPCs com Fôlego próprio. Placar e adversários ficam no navegador do mestre.
