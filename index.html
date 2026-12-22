@@ -409,6 +409,44 @@ table.ini th{color:var(--mut);font:700 11px var(--fm);letter-spacing:.08em;text-
 .tdest b{font-family:var(--fd);text-transform:var(--fd-case);letter-spacing:var(--fd-track);font-size:17px;color:var(--ink)}
 .tdest p{margin:6px 0 0;font-size:13px;color:var(--ink)}
 .tnovo{margin-top:14px}
+
+/* ================= ABA JOGO (escudo do jogador) ================= */
+.jfl{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.jnum{margin:0 auto 0 0;font-family:var(--fm);white-space:nowrap;line-height:1}
+.jnum b{font-size:60px;color:var(--acc2)}.jnum span{font-size:24px;color:var(--mut)}
+.jfol.baixo .jnum b{color:var(--hot)}.jfol.baixo::before{background:var(--hot)}
+.jfol .bar{height:14px;margin-top:12px}
+.jbt{display:flex;gap:6px}.jbt button{min-height:44px}.jbt input{width:68px;text-align:center}
+.jhs{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start;margin-top:12px}
+.jh{border-top:1px solid var(--line)}
+.jh summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;cursor:pointer;list-style:none}
+.jh summary::-webkit-details-marker{display:none}
+.jh summary > span{margin-right:auto;font-weight:700}
+.jh summary > span::before{content:'▸ ';color:var(--acc2)}.jh[open] summary > span::before{content:'▾ '}
+.jh summary button{min-width:52px;min-height:40px;justify-content:center;padding:6px 10px;font:700 16px var(--fm);border-color:var(--acc);color:var(--acc2)}
+.jh summary small{color:var(--mut)}
+.jh p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+.jgs{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}
+.jg h3{font-size:16px;margin:0 0 4px;padding-bottom:5px;border-bottom:2px solid var(--line2)}
+.jg ul{list-style:none;margin:0;padding:0}
+.jg li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:600}
+.jg li:last-child{border-bottom:0}
+.jg li b{font:700 18px var(--fm);white-space:nowrap;margin-left:auto}
+.jg li i{font-style:normal;color:var(--acc2)}
+.jg li.zero b,.jg li.zero i{color:var(--mut)}
+@media (max-width:1100px){.jgs{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  .jogo{gap:10px}.jogo .p{padding:12px}
+  .jhs{grid-template-columns:1fr}
+  .jgs{grid-template-columns:1fr 1fr;gap:14px 16px}
+  .jg li{font-size:13px;padding:5px 0}.jg li b{font-size:14px}
+  .jg h3{font-size:14px;letter-spacing:0;white-space:nowrap}
+  /* no celular o topo ocupa um terço da tela: aqui ele rola junto e esconde os botões de gerenciar ficha */
+  body[data-aba=jogo] > header{position:static}
+  body[data-aba=jogo] :is(#bNew,#bDup,#bIO,#bDelTop){display:none}
+  .jnum b{font-size:48px}.jfl{gap:8px}
+}
+@media (max-width:359px){.jgs{grid-template-columns:1fr}}
 /* ================= TORNEIO ================= */
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .tcard{border:var(--bw) solid var(--line2);border-top:6px solid var(--tc);border-radius:var(--r);background:var(--bg2);padding:10px;display:flex;flex-direction:column;gap:8px}
@@ -469,7 +507,7 @@ img.cartao{width:100%;height:auto;display:block;border-radius:var(--r)}
     </div>
   </div>
   <nav id="nav" aria-label="Seções">
-    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#classes">Classes</a><a href="#campanhas">Campanhas</a><a href="#torneio">Torneio</a>
+    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#jogo">Jogo</a><a href="#habilidades">Habilidades</a><a href="#classes">Classes</a><a href="#campanhas">Campanhas</a><a href="#torneio">Torneio</a>
   </nav>
 </header>
 <main id="main" tabindex="-1"><p class="muted">Carregando…</p></main>
@@ -860,7 +898,7 @@ function delFicha(id) {
 /* ================= RENDER ================= */
 let C = {A: {}, P: {}, avisos: []};
 const route = () => (location.hash || '#inicio').slice(1).split('?')[0];
-const VIEWS = () => ({inicio: vHome, ficha: vFicha, habilidades: vHabs, classes: vClasses, campanhas: vCamp, torneio: vTorneio});
+const VIEWS = () => ({inicio: vHome, ficha: vFicha, jogo: vJogo, habilidades: vHabs, classes: vClasses, campanhas: vCamp, torneio: vTorneio});
 let rendering = false;
 function render() {
   if (rendering) return; rendering = true;
@@ -874,9 +912,9 @@ function vSemFicha() {
     <div class="row" style="margin-top:10px"><button class="pri" data-act="hNova">Criar ficha</button><button class="ghost" data-act="hImp">Importar ficha</button></div></section></div>`;
 }
 function render_() {
-  C = calc(S); const r = route();
+  C = calc(S); const r = route(); document.body.dataset.aba = r;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.getAttribute('href') === '#' + r; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const daFicha = ['ficha', 'habilidades'].includes(r);
+  const daFicha = ['ficha', 'jogo', 'habilidades'].includes(r);
   $('#main').innerHTML = S._vazia && daFicha ? vSemFicha() : (VIEWS()[r] || vHome)();
   if (r === 'campanhas') enterCamp(); else campTimer(false);
   if (r === 'torneio') enterTorneio();
@@ -966,6 +1004,41 @@ function vFicha() {
   </div>`;
 }
 const semMeta = c => { if (!c) return null; const {ref, id, ...r} = c; return r; };
+/* ================= ABA JOGO (escudo do jogador) ================= */
+// Só o que se consulta durante a partida: Fôlego, habilidades da classe e o que rolar em cada perícia. Nada aqui edita a ficha além do Fôlego.
+// "3d" → "3d20". O campo Dado da ficha é livre, então também aceita "3" e "3d20".
+const d20De = dado => { const m = String(dado).trim().match(/^(\d+)\s*(?:d(?:20)?)?$/i); return m ? m[1] + 'd20' : /d$/i.test(dado) ? dado + '20' : String(dado); };
+// Habilidades da classe: um botão por custo. Tocar no nome abre o efeito. Custo com X ou ?? não vira botão: vai pelo campo Gastar.
+function jogoHabs() {
+  const L = S.classe ? S.classe.habs.filter(h => h.n || h.d) : [];
+  if (!L.length) return '';
+  return `<div class="jhs">${L.map(h => `<details class="jh"><summary><span>${esc(h.n || 'Sem nome')}</span>${custos(/x\s*\+/i.test(h.custo) ? '' : h.custo).map(n => `<button data-act="usar" data-c="${n}" data-n="${esc(h.n || 'habilidade')}" aria-label="Usar ${esc(h.n || 'habilidade')}: gasta ${n} de Fôlego">−${n}</button>`).join('')}${/x|\?/i.test(h.custo) ? `<small>${(h.custo.match(/x\s*\+\s*\d+/i) || h.custo.match(/x|\?+/i))[0]}: use Gastar</small>` : ''}</summary><p>${txt(h.d)}</p></details>`).join('')}</div>`;
+}
+function jogoFolego() {
+  const {atual, max} = S.folego, a = num(atual);
+  if (atual === '') return `<section class="p c12 jfol"><h2>Fôlego</h2>${max === ''
+    ? '<p>Preencha o Fôlego máximo na <a href="#ficha">Ficha</a> para controlar o gasto por aqui.</p>'
+    : `<p>O Fôlego atual está vazio na ficha.</p><button class="pri" data-act="folCheio">Começar com ${num(max)}</button>`}</section>`;
+  return `<section class="p c12 jfol ${a <= 0 ? 'baixo' : ''}"><h2>Fôlego</h2>
+    <div class="jfl"><p class="jnum"><b>${a}</b>${max === '' ? '' : `<span> / ${num(max)}</span>`}</p>
+      <div class="jbt"><button class="ghost" data-act="fol" data-d="-1" aria-label="Fôlego −1">−1</button><button class="ghost" data-act="fol" data-d="1" aria-label="Fôlego +1">+1</button></div>
+      <div class="jbt"><input type="number" id="folQ" value="1" min="1" aria-label="Quanto gastar ou recuperar"><button class="ghost" data-act="folGasta">Gastar</button><button class="ghost" data-act="folRecupera">Recuperar</button></div>
+      <div class="jbt"><button class="ghost" data-act="folGol">Gol +5</button>${max === '' ? '' : '<button class="ghost" data-act="folCheio">Intervalo (encher)</button>'}</div></div>
+    ${max === '' ? '' : bar(a, num(max))}
+    ${exaustao(a) ? `<p class="warn">${exaustao(a)}</p>` : ''}
+    ${jogoHabs()}</section>`;
+}
+function vJogo() {
+  const linha = (n, dado, t) => `<li class="${t ? '' : 'zero'}"><span>${esc(n)}</span><b>${dado ? esc(dado) : ''}<i>${sg(t)}</i></b></li>`;
+  const grupo = (e, n, L) => `<section class="jg"><h3><span aria-hidden="true">${esc(e)}</span> ${n}</h3><ul>${L}</ul></section>`;
+  const xs = Object.values(C.X || {});
+  const falta = escolhasDe(S.classe).some(e => !e.ops.includes((S.escolhas || {})[e.key]));
+  return `<div class="grid jogo">${jogoFolego()}
+  <section class="p c12"><h2>Perícias <small>role os d20, fique com o maior e some o bônus</small></h2>
+    ${falta ? '<p class="warn">Falta escolher um bônus da classe na <a href="#ficha">Ficha</a>. Até lá ele não entra na soma.</p>' : ''}
+    <div class="jgs">${ATRS.map(a => grupo(a.e, a.n, PERS[a.k].map(p => linha(p.n, d20De(C.A[a.k].dado), C.P[p.k].t)).join(''))).join('')}
+    ${xs.length ? grupo(S.classe.emoji || '🏆', 'Da classe <small>só o bônus</small>', xs.map(x => linha(x.n, '', x.t)).join('')) : ''}</div></section></div>`;
+}
 /* ================= ABA HABILIDADES ================= */
 // Fôlego: barra, botões e as últimas habilidades usadas
 function folegoBox() {
