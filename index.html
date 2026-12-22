@@ -417,6 +417,15 @@ table.ini th{color:var(--mut);font:700 11px var(--fm);letter-spacing:.08em;text-
 .jfol.baixo .jnum b{color:var(--hot)}.jfol.baixo::before{background:var(--hot)}
 .jfol .bar{height:14px;margin-top:12px}
 .jbt{display:flex;gap:6px}.jbt button{min-height:44px}.jbt input{width:68px;text-align:center}
+.jhs{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start;margin-top:12px}
+.jh{border-top:1px solid var(--line)}
+.jh summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;cursor:pointer;list-style:none}
+.jh summary::-webkit-details-marker{display:none}
+.jh summary > span{margin-right:auto;font-weight:700}
+.jh summary > span::before{content:'▸ ';color:var(--acc2)}.jh[open] summary > span::before{content:'▾ '}
+.jh summary button{min-width:52px;min-height:40px;justify-content:center;padding:6px 10px;font:700 16px var(--fm);border-color:var(--acc);color:var(--acc2)}
+.jh summary small{color:var(--mut)}
+.jh p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
 .jgs{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}
 .jg h3{font-size:16px;margin:0 0 4px;padding-bottom:5px;border-bottom:2px solid var(--line2)}
 .jg ul{list-style:none;margin:0;padding:0}
@@ -428,6 +437,7 @@ table.ini th{color:var(--mut);font:700 11px var(--fm);letter-spacing:.08em;text-
 @media (max-width:1100px){.jgs{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
   .jogo{gap:10px}.jogo .p{padding:12px}
+  .jhs{grid-template-columns:1fr}
   .jgs{grid-template-columns:1fr 1fr;gap:14px 16px}
   .jg li{font-size:13px;padding:5px 0}.jg li b{font-size:14px}
   .jg h3{font-size:14px;letter-spacing:0;white-space:nowrap}
@@ -995,9 +1005,15 @@ function vFicha() {
 }
 const semMeta = c => { if (!c) return null; const {ref, id, ...r} = c; return r; };
 /* ================= ABA JOGO (escudo do jogador) ================= */
-// Só o que se consulta durante a partida: Fôlego e o que rolar em cada perícia. Nada aqui edita a ficha além do Fôlego.
+// Só o que se consulta durante a partida: Fôlego, habilidades da classe e o que rolar em cada perícia. Nada aqui edita a ficha além do Fôlego.
 // "3d" → "3d20". O campo Dado da ficha é livre, então também aceita "3" e "3d20".
 const d20De = dado => { const m = String(dado).trim().match(/^(\d+)\s*(?:d(?:20)?)?$/i); return m ? m[1] + 'd20' : /d$/i.test(dado) ? dado + '20' : String(dado); };
+// Habilidades da classe: um botão por custo. Tocar no nome abre o efeito. Custo com X ou ?? não vira botão: vai pelo campo Gastar.
+function jogoHabs() {
+  const L = S.classe ? S.classe.habs.filter(h => h.n || h.d) : [];
+  if (!L.length) return '';
+  return `<div class="jhs">${L.map(h => `<details class="jh"><summary><span>${esc(h.n || 'Sem nome')}</span>${custos(/x\s*\+/i.test(h.custo) ? '' : h.custo).map(n => `<button data-act="usar" data-c="${n}" data-n="${esc(h.n || 'habilidade')}" aria-label="Usar ${esc(h.n || 'habilidade')}: gasta ${n} de Fôlego">−${n}</button>`).join('')}${/x|\?/i.test(h.custo) ? `<small>${(h.custo.match(/x\s*\+\s*\d+/i) || h.custo.match(/x|\?+/i))[0]}: use Gastar</small>` : ''}</summary><p>${txt(h.d)}</p></details>`).join('')}</div>`;
+}
 function jogoFolego() {
   const {atual, max} = S.folego, a = num(atual);
   if (atual === '') return `<section class="p c12 jfol"><h2>Fôlego</h2>${max === ''
@@ -1009,7 +1025,8 @@ function jogoFolego() {
       <div class="jbt"><input type="number" id="folQ" value="1" min="1" aria-label="Quanto gastar ou recuperar"><button class="ghost" data-act="folGasta">Gastar</button><button class="ghost" data-act="folRecupera">Recuperar</button></div>
       <div class="jbt"><button class="ghost" data-act="folGol">Gol +5</button>${max === '' ? '' : '<button class="ghost" data-act="folCheio">Intervalo (encher)</button>'}</div></div>
     ${max === '' ? '' : bar(a, num(max))}
-    ${exaustao(a) ? `<p class="warn">${exaustao(a)}</p>` : ''}</section>`;
+    ${exaustao(a) ? `<p class="warn">${exaustao(a)}</p>` : ''}
+    ${jogoHabs()}</section>`;
 }
 function vJogo() {
   const linha = (n, dado, t) => `<li class="${t ? '' : 'zero'}"><span>${esc(n)}</span><b>${dado ? esc(dado) : ''}<i>${sg(t)}</i></b></li>`;

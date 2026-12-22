@@ -38,7 +38,7 @@ Cada classe tem número, emoji, imagem, bônus em atributos, bônus em perícias
 
 ## Aba Jogo (escudo do jogador)
 
-Consulta rápida durante a partida: Fôlego grande com os botões de gastar e recuperar, e cada perícia com a rolagem pronta (`2d20+7`). Usa os mesmos cálculos da Ficha e não edita nada além do Fôlego. Perícias “Da classe” mostram só o bônus, porque não têm atributo definido. A exaustão aparece como aviso e não é descontada das rolagens.
+Consulta rápida durante a partida: Fôlego grande com os botões de gastar e recuperar, as habilidades da classe com um botão por custo (tocar no nome abre o efeito) e cada perícia com a rolagem pronta (`2d20+7`). Usa os mesmos cálculos da Ficha e não edita nada além do Fôlego. Perícias “Da classe” mostram só o bônus, porque não têm atributo definido. A exaustão aparece como aviso e não é descontada das rolagens.
 
 ## Escudo do mestre
 

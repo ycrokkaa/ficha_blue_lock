@@ -1,7 +1,13 @@
 /* ================= ABA JOGO (escudo do jogador) ================= */
-// Só o que se consulta durante a partida: Fôlego e o que rolar em cada perícia. Nada aqui edita a ficha além do Fôlego.
+// Só o que se consulta durante a partida: Fôlego, habilidades da classe e o que rolar em cada perícia. Nada aqui edita a ficha além do Fôlego.
 // "3d" → "3d20". O campo Dado da ficha é livre, então também aceita "3" e "3d20".
 const d20De = dado => { const m = String(dado).trim().match(/^(\d+)\s*(?:d(?:20)?)?$/i); return m ? m[1] + 'd20' : /d$/i.test(dado) ? dado + '20' : String(dado); };
+// Habilidades da classe: um botão por custo. Tocar no nome abre o efeito. Custo com X ou ?? não vira botão: vai pelo campo Gastar.
+function jogoHabs() {
+  const L = S.classe ? S.classe.habs.filter(h => h.n || h.d) : [];
+  if (!L.length) return '';
+  return `<div class="jhs">${L.map(h => `<details class="jh"><summary><span>${esc(h.n || 'Sem nome')}</span>${custos(/x\s*\+/i.test(h.custo) ? '' : h.custo).map(n => `<button data-act="usar" data-c="${n}" data-n="${esc(h.n || 'habilidade')}" aria-label="Usar ${esc(h.n || 'habilidade')}: gasta ${n} de Fôlego">−${n}</button>`).join('')}${/x|\?/i.test(h.custo) ? `<small>${(h.custo.match(/x\s*\+\s*\d+/i) || h.custo.match(/x|\?+/i))[0]}: use Gastar</small>` : ''}</summary><p>${txt(h.d)}</p></details>`).join('')}</div>`;
+}
 function jogoFolego() {
   const {atual, max} = S.folego, a = num(atual);
   if (atual === '') return `<section class="p c12 jfol"><h2>Fôlego</h2>${max === ''
@@ -13,7 +19,8 @@ function jogoFolego() {
       <div class="jbt"><input type="number" id="folQ" value="1" min="1" aria-label="Quanto gastar ou recuperar"><button class="ghost" data-act="folGasta">Gastar</button><button class="ghost" data-act="folRecupera">Recuperar</button></div>
       <div class="jbt"><button class="ghost" data-act="folGol">Gol +5</button>${max === '' ? '' : '<button class="ghost" data-act="folCheio">Intervalo (encher)</button>'}</div></div>
     ${max === '' ? '' : bar(a, num(max))}
-    ${exaustao(a) ? `<p class="warn">${exaustao(a)}</p>` : ''}</section>`;
+    ${exaustao(a) ? `<p class="warn">${exaustao(a)}</p>` : ''}
+    ${jogoHabs()}</section>`;
 }
 function vJogo() {
   const linha = (n, dado, t) => `<li class="${t ? '' : 'zero'}"><span>${esc(n)}</span><b>${dado ? esc(dado) : ''}<i>${sg(t)}</i></b></li>`;
